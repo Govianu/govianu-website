@@ -74,15 +74,6 @@
     <a href="<?php echo esc_url(gv_wa_link('Hi Govianu, I would like to know about your projects.')); ?>" target="_blank" rel="noopener" aria-label="WhatsApp"><?php echo gv_icon('wa'); ?><span>WhatsApp</span></a>
 </div>
 
-<div class="gv-chat" hidden>
-    <button type="button" class="gv-chat__x" aria-label="Close"><?php echo gv_icon('close'); ?></button>
-    <a href="<?php echo esc_url(gv_wa_link('Hi Govianu, I would like to know about your projects.')); ?>" target="_blank" rel="noopener">
-        <strong>We're online!</strong>
-        <span>How can we help you find your home? Chat with us on WhatsApp.</span>
-    </a>
-</div>
-<a class="gv-chatbtn" href="<?php echo esc_url(gv_wa_link('Hi Govianu, I would like to know about your projects.')); ?>" target="_blank" rel="noopener" aria-label="Chat with us"><?php echo gv_icon('chat'); ?><span>CHAT</span></a>
-
 <div class="gv-modal" id="gv-modal" hidden>
     <div class="gv-modal__box" role="dialog" aria-modal="true" aria-label="Enquire now">
         <button class="gv-modal__x" type="button" aria-label="Close"><?php echo gv_icon('close'); ?></button>

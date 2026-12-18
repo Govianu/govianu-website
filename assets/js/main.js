@@ -127,8 +127,11 @@
             city: hp.get('city') || finder.dataset.city || '',
             cat: hp.get('ptype') || finder.dataset.cat || '',
             status: hp.get('status') || finder.dataset.status || '',
-            hand: hp.get('hand') || '', bhk: hp.get('bhk') || '', price: hp.get('price') || '', avail: hp.get('avail') === '1'
+            hand: hp.get('hand') || '', bhk: hp.get('bhk') || '', price: hp.get('price') || '', avail: hp.get('avail') === '1',
+            q: hp.get('q') || ''
         };
+        var fq = $('.js-fq', finder);
+        if (fq) fq.value = st.q;
         var cards = $$('.js-fgrid .gv-card', finder);
         var match = function (c) {
             if (st.city && c.dataset.city !== st.city) return false;
@@ -137,6 +140,10 @@
             if (st.hand && c.dataset.hand !== st.hand) return false;
             if (st.bhk && c.dataset.bhk.split('|').indexOf(st.bhk) < 0) return false;
             if (st.avail && c.dataset.avail !== '1') return false;
+            if (st.q) {
+                var hay = c.dataset.q || '', words = st.q.toLowerCase().replace(/bhk/g, ' bhk').split(/\s+/).filter(Boolean);
+                for (var w = 0; w < words.length; w++) if (hay.replace(/\s+/g, ' ').indexOf(words[w]) < 0 && hay.replace(/\s+/g, '').indexOf(words[w]) < 0) return false;
+            }
             if (st.price) {
                 var r = st.price.split('-'), lo = +r[0], hi = +r[1], a = +c.dataset.pmin, b = +c.dataset.pmax || a;
                 if (!a || b < lo || a > hi) return false;
@@ -159,7 +166,8 @@
             $('.js-fwhere', finder).textContent = st.city ? 'in ' + st.city : '';
             $('.gv-empty', finder).hidden = n > 0;
             var more = $('.js-fmore', finder); if (more) more.parentNode.hidden = n <= shown;
-            var any = st.cat || st.status || st.hand || st.bhk || st.price || st.avail || st.city;
+            if (fq && fq.value !== st.q && document.activeElement !== fq) fq.value = st.q;
+            var any = st.hand || st.bhk || st.price || st.avail || st.q || st.cat !== (finder.dataset.cat || '') || st.status !== (finder.dataset.status || '') || st.city !== (finder.dataset.city || '');
             $$('.js-freset', finder).forEach(function (b) { if (b.closest('.gv-finder__bar')) b.hidden = !any; });
             // Keep the choice in the link after "#" (the server blocks links with "?").
             var q = new URLSearchParams();
@@ -170,20 +178,24 @@
             if (st.bhk) q.set('bhk', st.bhk);
             if (st.price) q.set('price', st.price);
             if (st.avail) q.set('avail', '1');
+            if (st.q) q.set('q', st.q);
             var h = q.toString();
-            if (h || /city=|ptype=|status=|hand=|bhk=|price=|avail=/.test(location.hash)) {
+            if (h || /city=|ptype=|status=|hand=|bhk=|price=|avail=|q=/.test(location.hash)) {
                 history.replaceState(null, '', location.pathname + (h ? '#' + h : ''));
             }
         };
         $$('.gv-citytabs button', finder).forEach(function (b) { on(b, 'click', function () { st.city = b.dataset.city; apply(); }); });
         $$('.gv-filters select', finder).forEach(function (s) { on(s, 'change', function () { st[s.dataset.f] = s.value; apply(); }); });
-        on($('.js-fsearch', finder), 'click', function () {
+        var qt;
+        on(fq, 'input', function () { clearTimeout(qt); qt = setTimeout(function () { st.q = fq.value.trim(); apply(); }, 150); });
+        on($('.gv-fsearch', finder), 'submit', function () {
+            if (fq) st.q = fq.value.trim();
             apply();
             var g = $('.gv-finder__bar', finder); if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
         on($('.js-favail', finder), 'change', function () { st.avail = this.checked; apply(); });
         $$('.js-freset', finder).forEach(function (b) {
-            on(b, 'click', function () { st = { city: '', cat: '', status: '', hand: '', bhk: '', price: '', avail: false }; apply(); });
+            on(b, 'click', function () { st = { city: finder.dataset.city || '', cat: finder.dataset.cat || '', status: finder.dataset.status || '', hand: '', bhk: '', price: '', avail: false, q: '' }; if (fq) fq.value = ''; apply(); });
         });
         on($('.js-fmore', finder), 'click', function () { shown += PAGE; apply(true); });
         apply();
@@ -311,12 +323,4 @@
         on(f, 'submit', function () { var b = $('button[type=submit]', f); if (b) { b.disabled = true; b.textContent = 'Sending...'; } });
     });
 
-    /* "We're online" bubble: shows once a visit after a few seconds, closable */
-    var chat = $('.gv-chat');
-    if (chat) {
-        var seen = false;
-        try { seen = sessionStorage.getItem('gvChat') === '1'; } catch (e) {}
-        if (!seen) setTimeout(function () { chat.hidden = false; }, 6000);
-        on($('.gv-chat__x', chat), 'click', function () { chat.hidden = true; try { sessionStorage.setItem('gvChat', '1'); } catch (e) {} });
-    }
 })();

@@ -6,7 +6,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('GV_VER', '2.6.0');
+define('GV_VER', '2.7.0');
 define('GV_PHONE', '+918088330330');
 define('GV_PHONE_TXT', '+91 80883 30330');
 define('GV_WA', '918069156374');
@@ -198,26 +198,48 @@ add_action('template_redirect', function () {
 }, 1);
 
 /* ---------- Menu ---------- */
+function gv_menu_current() {
+    if (is_front_page()) return 'home';
+    $f = sanitize_key(get_query_var('gv_status'));
+    $pg = get_query_var('gv_project') ? gv_project(get_query_var('gv_project')) : null;
+    if ($pg) $f = $pg['cat'];
+    if (get_query_var('gv_projects') || $pg) {
+        if (in_array($f, ['commercial', 'land'], true)) return $f;
+        if ($f === 'estate') return 'investors';
+        return 'residential';
+    }
+    if (is_page(['investment-partnership-opportunities', 'jv-property'])) return 'investors';
+    if (is_page('about-us')) return 'about';
+    if (is_page('contact-us')) return 'contact';
+    return '';
+}
 function gv_menu() {
     $ext = ' target="_blank" rel="noopener"';
+    $cur = gv_menu_current();
     $li = function ($url, $text, $attr = '') { return '<li><a href="' . esc_url($url) . '"' . $attr . '>' . esc_html($text) . '</a></li>'; };
+    $top = function ($key, $cls = '') use ($cur) {
+        $c = trim($cls . ($key === $cur ? ' is-current' : ''));
+        return '<li' . ($c ? ' class="' . $c . '"' : '') . '>';
+    };
+    $aria = function ($key) use ($cur) { return $key === $cur ? ' aria-current="page"' : ''; };
     echo '<ul class="gv-nav__list">';
-    echo '<li class="has-sub"><a href="' . esc_url(gv_url('residential')) . '">Residential</a><ul class="sub-menu">';
+    echo $top('home') . '<a href="' . esc_url(home_url('/')) . '"' . $aria('home') . '>Home</a></li>';
+    echo $top('residential', 'has-sub') . '<a href="' . esc_url(gv_url('residential')) . '"' . $aria('residential') . '>Residential</a><ul class="sub-menu">';
     echo $li(gv_url('ongoing'), 'Ongoing projects') . $li(gv_url('upcoming'), 'Upcoming projects') . $li(gv_url('completed'), 'Completed projects');
     foreach (gv_cities() as $c => $s) echo $li(gv_url($s), 'Projects in ' . $c);
     echo '</ul></li>';
-    echo '<li><a href="' . esc_url(gv_url('commercial')) . '">Commercial</a></li>';
-    echo '<li><a href="' . esc_url(gv_url('land')) . '">Plots &amp; Land</a></li>';
-    echo '<li class="has-sub"><a href="#ventures">Our Ventures</a><ul class="sub-menu">';
+    echo $top('commercial') . '<a href="' . esc_url(gv_url('commercial')) . '"' . $aria('commercial') . '>Commercial</a></li>';
+    echo $top('land') . '<a href="' . esc_url(gv_url('land')) . '"' . $aria('land') . '>Plots &amp; Land</a></li>';
+    echo '<li class="has-sub"><a href="' . esc_url(home_url('/#ventures')) . '">Our Ventures</a><ul class="sub-menu">';
     foreach (gv_ventures() as $v) echo $li($v['url'], $v['name'], $ext);
     echo '</ul></li>';
-    echo '<li class="has-sub"><a href="' . esc_url(home_url('/investment-partnership-opportunities/')) . '">Investors</a><ul class="sub-menu">';
+    echo $top('investors', 'has-sub') . '<a href="' . esc_url(home_url('/investment-partnership-opportunities/')) . '"' . $aria('investors') . '>Investors</a><ul class="sub-menu">';
     echo $li(home_url('/investment-partnership-opportunities/'), 'Investment partnership');
     echo $li(gv_url('svaasa'), 'Coffee estate, Chikmagalur');
     echo $li(home_url('/jv-property/'), 'Joint venture with land owners');
     echo '</ul></li>';
-    echo '<li class="gv-nav__more"><a href="' . esc_url(home_url('/about-us/')) . '">About</a></li>';
-    echo '<li class="gv-nav__more"><a href="' . esc_url(home_url('/contact-us/')) . '">Contact</a></li>';
+    echo $top('about', 'gv-nav__more') . '<a href="' . esc_url(home_url('/about-us/')) . '"' . $aria('about') . '>About</a></li>';
+    echo $top('contact', 'gv-nav__more') . '<a href="' . esc_url(home_url('/contact-us/')) . '"' . $aria('contact') . '>Contact</a></li>';
     echo '</ul>';
 }
 
@@ -320,8 +342,9 @@ add_action('manage_gv_enquiry_posts_custom_column', function ($col, $id) {
 function gv_card($p) {
     $img = gv_img($p, 0, true);
     $url = gv_url($p['slug']);
-    $price = gv_price_short($p); ?>
-    <article class="gv-card" data-status="<?php echo esc_attr($p['status']); ?>" data-cat="<?php echo esc_attr($p['cat']); ?>" data-city="<?php echo esc_attr($p['city']); ?>" data-hand="<?php echo esc_attr($p['handover']); ?>" data-bhk="<?php echo esc_attr(implode('|', $p['bhk'])); ?>" data-pmin="<?php echo esc_attr($p['pmin']); ?>" data-pmax="<?php echo esc_attr($p['pmax']); ?>" data-avail="<?php echo $p['available'] ? '1' : '0'; ?>">
+    $price = gv_price_short($p);
+    $q = strtolower(implode(' ', array_filter([$p['name'], $p['area'], $p['address'], $p['city'], $p['config'], implode(' ', $p['bhk']), $p['type'], gv_cat_label($p['cat']), gv_status_label($p['status']), $p['handover']]))); ?>
+    <article class="gv-card" data-q="<?php echo esc_attr($q); ?>" data-status="<?php echo esc_attr($p['status']); ?>" data-cat="<?php echo esc_attr($p['cat']); ?>" data-city="<?php echo esc_attr($p['city']); ?>" data-hand="<?php echo esc_attr($p['handover']); ?>" data-bhk="<?php echo esc_attr(implode('|', $p['bhk'])); ?>" data-pmin="<?php echo esc_attr($p['pmin']); ?>" data-pmax="<?php echo esc_attr($p['pmax']); ?>" data-avail="<?php echo $p['available'] ? '1' : '0'; ?>">
         <a class="gv-card__img" href="<?php echo esc_url($url); ?>" tabindex="-1">
             <?php if ($img) : ?><img src="<?php echo esc_url($img); ?>" alt="<?php echo esc_attr($p['name']); ?>" loading="lazy">
             <?php else : ?><span class="gv-card__ph"><img src="<?php echo esc_url(get_template_directory_uri() . '/assets/img/logo.png'); ?>" alt="" loading="lazy"><b><?php echo esc_html($p['area']); ?></b><i><?php echo esc_html($p['status'] === 'upcoming' ? 'Launching soon' : 'Photos coming soon'); ?></i></span><?php endif; ?>
@@ -355,53 +378,29 @@ function gv_finder($init = '', $title = 'Find a Home That Fits Your Life') {
         if ($x) return $x;
         return $order[$a['status']] <=> $order[$b['status']];
     });
-    $count = function ($city) use ($all) {
-        $n = 0; $av = 0;
-        foreach ($all as $p) if (!$city || $p['city'] === $city) { $n++; if ($p['available']) $av++; }
-        return [$n, $av];
-    };
     $cities = gv_cities();
     $initCity = '';
     foreach ($cities as $c => $s) if ($s === $init) $initCity = $c;
     $initStatus = in_array($init, ['ongoing', 'completed', 'upcoming'], true) ? $init : '';
     $initCat = in_array($init, ['residential', 'commercial', 'land', 'estate'], true) ? $init : '';
-    $bhks = ['2 BHK', '3 BHK', '4 BHK', 'Studio', 'Plots', 'Commercial', 'Estate'];
-    $hands = ['Ready to move', 'Under construction', 'Pre-launch', 'Coming soon', 'Ready to register', 'Delivered'];
-    $prices = ['0-100' => 'Under ₹1 Cr', '100-200' => '₹1 – 2 Cr', '200-300' => '₹2 – 3 Cr', '300-500' => '₹3 – 5 Cr', '500-99999' => 'Above ₹5 Cr']; ?>
+ ?>
     <section class="gv-finder" id="projects" data-base="<?php echo esc_attr(gv_url()); ?>" data-city="<?php echo esc_attr($initCity); ?>" data-status="<?php echo esc_attr($initStatus); ?>" data-cat="<?php echo esc_attr($initCat); ?>">
         <div class="gv-wrap">
             <?php if ($title) : $ht = $init ? 'h1' : 'h2'; ?><<?php echo $ht; ?> class="gv-finder__title gv-reveal"><?php echo esc_html($title); ?></<?php echo $ht; ?>><?php endif; ?>
-            <div class="gv-finder__box gv-reveal">
-                <div class="gv-citytabs" role="tablist" aria-label="City">
-                    <?php list($n, $av) = $count(''); ?>
-                    <button type="button" role="tab" data-city=""><strong>All</strong><span>Projects – <?php echo (int) $n; ?></span><span>Available – <?php echo (int) $av; ?></span></button>
-                    <?php foreach ($cities as $c => $s) : list($n, $av) = $count($c); ?>
-                        <button type="button" role="tab" data-city="<?php echo esc_attr($c); ?>"><strong><?php echo esc_html($c); ?></strong><span>Projects – <?php echo $n ? (int) $n : 'NA'; ?></span><span>Available – <?php echo $av ? (int) $av : 'NA'; ?></span></button>
-                    <?php endforeach; ?>
-                </div>
-                <form class="gv-filters" onsubmit="return false">
-                    <label><span>Property Type</span><select data-f="cat"><option value="">Select</option>
-                        <?php foreach (['residential', 'commercial', 'land', 'estate'] as $c) : ?><option value="<?php echo esc_attr($c); ?>"><?php echo esc_html(gv_cat_label($c)); ?></option><?php endforeach; ?></select></label>
-                    <label><span>Project Status</span><select data-f="status"><option value="">Select</option>
-                        <option value="ongoing">Ongoing</option><option value="upcoming">Upcoming</option><option value="completed">Completed</option></select></label>
-                    <label><span>Handover</span><select data-f="hand"><option value="">Select</option>
-                        <?php foreach ($hands as $h) : ?><option><?php echo esc_html($h); ?></option><?php endforeach; ?></select></label>
-                    <label><span>Configuration</span><select data-f="bhk"><option value="">Select</option>
-                        <?php foreach ($bhks as $b) : ?><option><?php echo esc_html($b); ?></option><?php endforeach; ?></select></label>
-                    <label><span>Price</span><select data-f="price"><option value="">Select</option>
-                        <?php foreach ($prices as $k => $v) : ?><option value="<?php echo esc_attr($k); ?>"><?php echo esc_html($v); ?></option><?php endforeach; ?></select></label>
-                    <button type="button" class="gv-btn gv-btn--black js-fsearch">Search</button>
-                </form>
-            </div>
+            <form class="gv-fsearch gv-reveal" role="search" onsubmit="return false">
+                <?php echo gv_icon('search'); ?>
+                <input type="search" class="js-fq" placeholder="Search by project, area, city or BHK – e.g. Sahakar Nagar, Mysuru, 3 BHK" aria-label="Search projects" autocomplete="off">
+                <button type="submit" class="gv-btn gv-btn--gold js-fsearch">Search</button>
+            </form>
             <div class="gv-finder__bar">
                 <p><strong class="js-fcount"><?php echo count($all); ?></strong> projects <span class="js-fwhere"></span></p>
                 <label class="gv-switch"><input type="checkbox" class="js-favail"> <span></span> Available only</label>
-                <button type="button" class="gv-link js-freset" hidden>Clear filters</button>
+                <button type="button" class="gv-link js-freset" hidden>Show all</button>
             </div>
             <div class="gv-grid js-fgrid">
                 <?php foreach ($all as $p) gv_card($p); ?>
             </div>
-            <p class="gv-empty" hidden>No projects match these filters. <button type="button" class="gv-link js-freset">Clear filters</button></p>
+            <p class="gv-empty" hidden>No projects match your search. <button type="button" class="gv-link js-freset">Show all projects</button></p>
             <p class="gv-center"><button type="button" class="gv-btn gv-btn--outline js-fmore">Load more projects</button></p>
         </div>
     </section>

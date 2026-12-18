@@ -7,8 +7,6 @@ $names = ['ongoing' => 'Ongoing projects', 'completed' => 'Completed projects', 
 foreach (gv_cities() as $c => $s) $names[$s] = 'Projects in ' . $c;
 $title = isset($names[$f]) ? $names[$f] : 'All projects';
 ?>
-<?php gv_hero(gv_hero_filter_slides($f)); ?>
-
 <h1 class="gv-sr"><?php echo esc_html($title); ?></h1>
 <?php gv_finder($f, ''); ?>
 
