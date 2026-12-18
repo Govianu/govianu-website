@@ -436,7 +436,8 @@
     "2.jpg",
     "3.jpg",
     "4.jpg"
-   ]
+   ],
+   "lowres": true
   },
   {
    "slug": "grace-garden",
@@ -756,7 +757,8 @@
     "1.jpg",
     "2.jpg",
     "3.jpg"
-   ]
+   ],
+   "lowres": true
   },
   {
    "slug": "ace-grand",
@@ -1705,7 +1707,8 @@
    "images": [
     "1.jpg",
     "2.jpg"
-   ]
+   ],
+   "lowres": true
   },
   {
    "slug": "davangere-kundavada",

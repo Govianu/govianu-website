@@ -6,7 +6,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('GV_VER', '2.2.0');
+define('GV_VER', '2.3.0');
 define('GV_PHONE', '+918088330330');
 define('GV_PHONE_TXT', '+91 80883 30330');
 define('GV_WA', '918069156374');
@@ -428,4 +428,94 @@ function gv_icon($name) {
         'check' => '<path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/>',
     ];
     return '<svg class="gv-ic" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">' . (isset($i[$name]) ? $i[$name] : '') . '</svg>';
+}
+
+
+/* ---------- Hero slideshow (home + every project listing tab) ---------- */
+function gv_hero_home_slides() {
+    $out = [];
+    foreach (gv_data()['hero'] as $h) {
+        list($slug, $n) = array_pad(explode(':', $h), 2, '1');
+        $p = gv_project($slug);
+        $img = $p ? gv_img($p, max(0, (int) $n - 1)) : '';
+        if ($img) $out[] = [$p, $img];
+    }
+    $seen = array_map(function ($s) { return $s[0]['slug']; }, $out);
+    foreach (gv_hero_filter_slides('', 12) as $s) {
+        if (count($out) >= 9) break;
+        if (empty($s[0]['ai']) && !in_array($s[0]['slug'], $seen, true)) { $out[] = $s; $seen[] = $s[0]['slug']; }
+    }
+    return $out;
+}
+function gv_hero_filter_slides($f, $max = 8) {
+    $city = '';
+    foreach (gv_cities() as $c => $s) if ($s === $f) $city = $c;
+    $list = array_values(array_filter(gv_data()['projects'], function ($p) use ($f, $city) {
+        if (empty($p['images']) || !empty($p['lowres'])) return false;
+        if (!$f) return true;
+        if ($city) return $p['city'] === $city;
+        if (in_array($f, ['residential', 'commercial', 'land', 'estate'], true)) return $p['cat'] === $f;
+        return $p['status'] === $f;
+    }));
+    $heroIdx = [];
+    foreach (gv_data()['hero'] as $h) { list($s, $n) = array_pad(explode(':', $h), 2, '1'); $heroIdx[$s] = max(0, (int) $n - 1); }
+    $rank = function ($p) use ($heroIdx) {
+        $r = 0;
+        if (!empty($p['ai'])) $r += 100;              // real photos first
+        if (!isset($heroIdx[$p['slug']])) $r += 10;   // featured projects first
+        $r += ['ongoing' => 0, 'completed' => 1, 'upcoming' => 2][$p['status']] ?? 3;
+        if (empty($p['available'])) $r += 5;
+        return $r;
+    };
+    usort($list, function ($a, $b) use ($rank) { return $rank($a) <=> $rank($b); });
+    $out = [];
+    foreach (array_slice($list, 0, $max) as $p) {
+        $i = isset($heroIdx[$p['slug']]) ? $heroIdx[$p['slug']] : 0;
+        $img = gv_img($p, $i) ?: gv_img($p, 0);
+        if ($img) $out[] = [$p, $img];
+    }
+    return $out ?: gv_hero_home_slides();
+}
+function gv_hero($slides, $page = null) {
+    $tag = $page ? 'h2' : 'h1';
+    $total = count($slides);
+    ?>
+<section class="gv-hero<?php echo $page ? ' gv-hero--page' : ''; ?>" aria-label="Featured projects" aria-roledescription="carousel">
+    <?php if ($page) : ?>
+    <div class="gv-hero__page">
+        <div class="gv-wrap">
+            <p class="gv-crumbs"><a href="<?php echo esc_url(home_url('/')); ?>">Home</a> / <a href="<?php echo esc_url(gv_url()); ?>">Projects</a></p>
+            <h1><?php echo esc_html($page['title']); ?><?php if (!empty($page['count'])) : ?> <span><?php echo (int) $page['count']; ?> projects</span><?php endif; ?></h1>
+        </div>
+    </div>
+    <?php endif; ?>
+    <div class="gv-hero__track">
+    <?php foreach ($slides as $i => $s) : list($p, $img) = $s; ?>
+        <div class="gv-hero__slide<?php echo $i === 0 ? ' is-on' : ''; ?>" aria-label="<?php echo esc_attr(($i + 1) . ' of ' . $total); ?>">
+            <div class="gv-hero__bg" style="background-image:url('<?php echo esc_url($img); ?>')"></div>
+            <a class="gv-hero__link" href="<?php echo esc_url(gv_url($p['slug'])); ?>" aria-label="<?php echo esc_attr($p['name']); ?>" tabindex="-1"></a>
+            <div class="gv-wrap gv-hero__text">
+                <span class="gv-hero__kicker"><?php echo esc_html(gv_status_label($p['status']) . ' · ' . gv_where($p)); ?></span>
+                <<?php echo $tag; ?> class="gv-hero__title"><?php echo esc_html($p['name']); ?></<?php echo $tag; ?>>
+                <p><?php echo esc_html($p['tagline']); ?></p>
+                <?php $pr = gv_price_short($p); if ($pr) : ?><p class="gv-hero__price"><?php echo esc_html($pr); ?></p><?php endif; ?>
+                <div class="gv-hero__btns">
+                    <a class="gv-btn gv-btn--gold gv-btn--lg" href="<?php echo esc_url(gv_url($p['slug'])); ?>">Explore project <?php echo gv_icon('arrow'); ?></a>
+                    <a class="gv-btn gv-btn--glass gv-btn--lg js-enquire" href="#enquire" data-project="<?php echo esc_attr($p['name']); ?>">Book a site visit</a>
+                </div>
+            </div>
+            <?php if (!empty($p['ai'])) : ?><span class="gv-hero__ai">Representative image</span><?php endif; ?>
+        </div>
+    <?php endforeach; ?>
+    </div>
+    <?php if ($total > 1) : ?>
+    <button type="button" class="gv-hero__arrow js-hero-prev" aria-label="Previous"><?php echo gv_icon('left'); ?></button>
+    <button type="button" class="gv-hero__arrow js-hero-next" aria-label="Next"><?php echo gv_icon('right'); ?></button>
+    <div class="gv-hero__foot">
+        <span class="gv-hero__count"><b class="js-hero-cur">01</b> / <?php echo esc_html(str_pad((string) $total, 2, '0', STR_PAD_LEFT)); ?></span>
+        <div class="gv-hero__nav"></div>
+    </div>
+    <?php endif; ?>
+</section>
+    <?php
 }

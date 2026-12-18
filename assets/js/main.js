@@ -78,29 +78,30 @@
     });
 
     /* Hero slider */
-    var slides = $$('.gv-hero__slide'), cur = 0, timer, track = $('.gv-hero__track'), dots = $('.gv-hero__nav');
+    var heroEl = $('.gv-hero'), slides = $$('.gv-hero__slide'), cur = 0, timer, dots = $('.gv-hero__nav'), curEl = $('.js-hero-cur'), HERO_MS = 6000;
     function show(i) {
         if (!slides.length) return;
         cur = (i + slides.length) % slides.length;
-        if (track) track.style.transform = 'translateX(' + (-100 * cur) + '%)';
         slides.forEach(function (s, k) { s.classList.toggle('is-on', k === cur); });
-        $$('button', dots).forEach(function (d, k) { d.classList.toggle('is-on', k === cur); });
+        $$('button', dots).forEach(function (d, k) { d.classList.remove('is-on'); if (k === cur) { void d.offsetWidth; d.classList.add('is-on'); } });
+        if (curEl) curEl.textContent = (cur < 9 ? '0' : '') + (cur + 1);
     }
-    function auto() { clearInterval(timer); timer = setInterval(function () { show(cur + 1); }, 5000); }
+    function auto() { clearInterval(timer); timer = setInterval(function () { show(cur + 1); }, HERO_MS); }
     if (slides.length > 1) {
+        heroEl.style.setProperty('--gv-hero-ms', HERO_MS + 'ms');
         slides.forEach(function (_, k) {
             var b = document.createElement('button');
             b.type = 'button'; b.setAttribute('aria-label', 'Slide ' + (k + 1));
             on(b, 'click', function () { show(k); auto(); });
             if (dots) dots.appendChild(b);
         });
-        on($('.gv-hero'), 'mouseenter', function () { clearInterval(timer); });
-        on($('.gv-hero'), 'mouseleave', auto);
         on($('.js-hero-prev'), 'click', function () { show(cur - 1); auto(); });
         on($('.js-hero-next'), 'click', function () { show(cur + 1); auto(); });
-        var hero = $('.gv-hero'), sx = null;
-        on(hero, 'touchstart', function (e) { sx = e.touches[0].clientX; });
-        on(hero, 'touchend', function (e) {
+        on(document, 'visibilitychange', function () { if (document.hidden) clearInterval(timer); else { show(cur + 1); auto(); } });
+        on(document, 'keydown', function (e) { if (e.target.closest && e.target.closest('input,textarea,select')) return; var r = heroEl.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; if (e.key === 'ArrowRight') { show(cur + 1); auto(); } if (e.key === 'ArrowLeft') { show(cur - 1); auto(); } });
+        var sx = null;
+        on(heroEl, 'touchstart', function (e) { sx = e.touches[0].clientX; });
+        on(heroEl, 'touchend', function (e) {
             if (sx === null) return;
             var dx = e.changedTouches[0].clientX - sx; sx = null;
             if (Math.abs(dx) > 50) { show(cur + (dx < 0 ? 1 : -1)); auto(); }

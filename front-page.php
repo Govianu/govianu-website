@@ -2,38 +2,8 @@
 if (!defined('ABSPATH')) exit;
 get_header();
 $d = gv_data();
-$slides = [];
-foreach ($d['hero'] as $h) {
-    list($slug, $n) = array_pad(explode(':', $h), 2, '1');
-    $p = gv_project($slug);
-    if ($p && gv_img($p, max(0, (int) $n - 1))) $slides[] = [$p, gv_img($p, max(0, (int) $n - 1))];
-}
 ?>
-<section class="gv-hero" aria-label="Featured projects">
-    <div class="gv-hero__track">
-    <?php foreach ($slides as $i => $s) : list($p, $img) = $s; ?>
-        <div class="gv-hero__slide<?php echo $i === 0 ? ' is-on' : ''; ?>">
-            <div class="gv-hero__bg" style="background-image:url('<?php echo esc_url($img); ?>')"></div>
-            <a class="gv-hero__link" href="<?php echo esc_url(gv_url($p['slug'])); ?>" aria-label="<?php echo esc_attr($p['name']); ?>"></a>
-            <div class="gv-wrap gv-hero__text">
-                <span class="gv-hero__kicker"><?php echo esc_html(gv_status_label($p['status']) . ' · ' . gv_where($p)); ?></span>
-                <h1><?php echo esc_html($p['name']); ?></h1>
-                <p><?php echo esc_html($p['tagline']); ?></p>
-                <?php $pr = gv_price_short($p); if ($pr) : ?><p class="gv-hero__price"><?php echo esc_html($pr); ?></p><?php endif; ?>
-                <div class="gv-hero__btns">
-                    <a class="gv-btn gv-btn--gold gv-btn--lg" href="<?php echo esc_url(gv_url($p['slug'])); ?>">Explore project <?php echo gv_icon('arrow'); ?></a>
-                    <a class="gv-btn gv-btn--glass gv-btn--lg js-enquire" href="#enquire" data-project="<?php echo esc_attr($p['name']); ?>">Book a site visit</a>
-                </div>
-            </div>
-        </div>
-    <?php endforeach; ?>
-    </div>
-    <?php if (count($slides) > 1) : ?>
-    <button type="button" class="gv-hero__arrow js-hero-prev" aria-label="Previous"><?php echo gv_icon('left'); ?></button>
-    <button type="button" class="gv-hero__arrow js-hero-next" aria-label="Next"><?php echo gv_icon('right'); ?></button>
-    <div class="gv-hero__nav"></div>
-    <?php endif; ?>
-</section>
+<?php gv_hero(gv_hero_home_slides()); ?>
 
 <?php gv_finder(); ?>
 
