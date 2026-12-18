@@ -477,3 +477,4 @@ body.gv-noscroll { overflow: hidden; }
 .gv-card__ai { position: absolute; left: 12px; top: 12px; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; padding: 4px 10px; border-radius: 99px; letter-spacing: .02em; }
 
 @media (max-width: 760px) { .gv-hero .gv-hero__title { font-size: 34px; } .gv-hero__text p { font-size: 17px; } }
+.gv-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

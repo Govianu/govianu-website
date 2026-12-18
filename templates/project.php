@@ -14,6 +14,7 @@ if ($n) $tabs['gallery'] = 'Gallery';
 if ($p['highlights']) $tabs['amenities'] = 'Amenities';
 $tabs['location'] = 'Location';
 ?>
+<?php if ($n) : gv_hero(gv_project_slides($p)); else : ?>
 <section class="gv-phero<?php echo $n ? '' : ' gv-phero--plain'; ?>">
     <?php if ($n) : ?><div class="gv-phero__bg" style="background-image:url('<?php echo esc_url(gv_img($p, 0)); ?>')"></div><?php endif; ?>
     <div class="gv-wrap gv-phero__in">
@@ -29,6 +30,7 @@ $tabs['location'] = 'Location';
         </div>
     </div>
 </section>
+<?php endif; ?>
 
 <section class="gv-keybar">
     <div class="gv-wrap gv-keybar__grid">

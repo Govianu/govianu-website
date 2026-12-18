@@ -6,7 +6,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('GV_VER', '2.4.1');
+define('GV_VER', '2.5.0');
 define('GV_PHONE', '+918088330330');
 define('GV_PHONE_TXT', '+91 80883 30330');
 define('GV_WA', '918069156374');
@@ -471,23 +471,50 @@ function gv_hero_filter_slides($f, $max = 6) {
     }
     return $out ?: gv_hero_home_slides();
 }
+function gv_project_slides($p) {
+    $out = [];
+    $n = min(3, count($p['images']));
+    for ($i = 0; $i < $n; $i++) $out[] = [$p, gv_img($p, $i), true];
+    $others = array_values(array_filter(gv_data()['projects'], function ($x) use ($p) {
+        return $x['slug'] !== $p['slug'] && !empty($x['images']) && empty($x['ai']) && empty($x['lowres']) && $x['available'];
+    }));
+    usort($others, function ($a, $b) use ($p) {
+        $sa = ($a['city'] === $p['city'] ? 0 : 2) + ($a['cat'] === $p['cat'] ? 0 : 1);
+        $sb = ($b['city'] === $p['city'] ? 0 : 2) + ($b['cat'] === $p['cat'] ? 0 : 1);
+        return $sa <=> $sb;
+    });
+    foreach (array_slice($others, 0, 5) as $x) $out[] = [$x, gv_img($x, 0), false];
+    return $out;
+}
 function gv_hero($slides) {
     $total = count($slides);
+    $h1done = false;
     ?>
 <section class="gv-hero" aria-label="Featured projects" aria-roledescription="carousel">
     <div class="gv-hero__track">
-    <?php foreach ($slides as $i => $s) : list($p, $img) = $s; ?>
+    <?php foreach ($slides as $i => $s) :
+        $p = $s[0]; $img = $s[1]; $self = !empty($s[2]);
+        $tag = ($self && !$h1done) ? 'h1' : 'h2'; if ($tag === 'h1') $h1done = true;
+        $kick = gv_status_label($p['status']) . ($self && !empty($p['handover']) && $p['handover'] !== gv_status_label($p['status']) ? ' · ' . $p['handover'] : '') . ' · ' . gv_where($p);
+        $href = $self ? '#gallery' : gv_url($p['slug']);
+    ?>
         <div class="gv-hero__slide<?php echo $i === 0 ? ' is-on' : ''; ?>">
             <div class="gv-hero__bg" style="background-image:url('<?php echo esc_url($img); ?>')"></div>
-            <a class="gv-hero__link" href="<?php echo esc_url(gv_url($p['slug'])); ?>" aria-label="<?php echo esc_attr($p['name']); ?>" tabindex="-1"></a>
+            <a class="gv-hero__link" href="<?php echo esc_url($href); ?>" aria-label="<?php echo esc_attr($p['name']); ?>" tabindex="-1"></a>
             <div class="gv-wrap gv-hero__text">
-                <span class="gv-hero__kicker"><?php echo esc_html(gv_status_label($p['status']) . ' · ' . gv_where($p)); ?></span>
-                <h2 class="gv-hero__title"><?php echo esc_html($p['name']); ?></h2>
+                <span class="gv-hero__kicker"><?php echo esc_html($kick); ?></span>
+                <<?php echo $tag; ?> class="gv-hero__title"><?php echo esc_html($p['name']); ?></<?php echo $tag; ?>>
                 <p><?php echo esc_html($p['tagline']); ?></p>
                 <?php $pr = gv_price_short($p); if ($pr) : ?><p class="gv-hero__price"><?php echo esc_html($pr); ?></p><?php endif; ?>
                 <div class="gv-hero__btns">
+                <?php if ($self) : ?>
+                    <a class="gv-btn gv-btn--gold gv-btn--lg js-enquire" href="#enquire" data-project="<?php echo esc_attr($p['name']); ?>">Book a site visit</a>
+                    <a class="gv-btn gv-btn--glass gv-btn--lg" href="<?php echo esc_url(gv_wa_link('Hi Govianu, I am interested in ' . $p['name'] . ' (' . $p['area'] . '). Please share details.')); ?>" target="_blank" rel="noopener"><?php echo gv_icon('wa'); ?> WhatsApp</a>
+                    <a class="gv-btn gv-btn--glass gv-btn--lg" href="tel:<?php echo esc_attr(GV_PHONE); ?>"><?php echo gv_icon('phone'); ?> Call</a>
+                <?php else : ?>
                     <a class="gv-btn gv-btn--gold gv-btn--lg" href="<?php echo esc_url(gv_url($p['slug'])); ?>">Explore project <?php echo gv_icon('arrow'); ?></a>
                     <a class="gv-btn gv-btn--glass gv-btn--lg js-enquire" href="#enquire" data-project="<?php echo esc_attr($p['name']); ?>">Book a site visit</a>
+                <?php endif; ?>
                 </div>
             </div>
             <?php if (!empty($p['ai'])) : ?><span class="gv-hero__ai">Representative image</span><?php endif; ?>

@@ -9,7 +9,8 @@ $title = isset($names[$f]) ? $names[$f] : 'All projects';
 ?>
 <?php gv_hero(gv_hero_filter_slides($f)); ?>
 
-<?php gv_finder($f, $title); ?>
+<h1 class="gv-sr"><?php echo esc_html($title); ?></h1>
+<?php gv_finder($f, ''); ?>
 
 <section class="gv-sec gv-contact">
     <div class="gv-wrap gv-contact__in">
