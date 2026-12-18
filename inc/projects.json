@@ -5,7 +5,7 @@
    "old": "svaasa-resort-villas-chikmagalur",
    "name": "Govianu Svaasa",
    "tagline": "Coffee Estate & Resort, Chikmagalur",
-   "status": "ongoing",
+   "status": "completed",
    "cat": "estate",
    "city": "Chikmagalur",
    "area": "Joldal, Chikmagalur",
@@ -27,6 +27,13 @@
     "Refer and earn bonus"
    ],
    "nearby": [],
+   "available": true,
+   "handover": "Ready to move",
+   "bhk": [
+    "Estate"
+   ],
+   "pmin": 50,
+   "pmax": 50,
    "images": [
     "1.jpg",
     "2.jpg",
@@ -38,7 +45,7 @@
    "old": "gm-govianu",
    "name": "GM Govianu",
    "tagline": "Luxury 3 & 4 BHK, Seshadripuram",
-   "status": "ongoing",
+   "status": "completed",
    "cat": "residential",
    "city": "Bengaluru",
    "area": "Seshadripuram",
@@ -46,7 +53,7 @@
    "map": "https://maps.app.goo.gl/fq3REcH2cz3skhh59",
    "type": "Luxury apartments",
    "config": "3 & 4 BHK · 2,000 – 2,500 sq ft",
-   "price": "Price on request",
+   "price": "",
    "facts": [
     "Land area 30,000 sq ft",
     "G + 7 floors, only 5 homes per floor",
@@ -73,6 +80,14 @@
     "Vidhana Soudha Metro – 7 min",
     "Airport – 45 min"
    ],
+   "available": false,
+   "handover": "Delivered",
+   "bhk": [
+    "3 BHK",
+    "4 BHK"
+   ],
+   "pmin": 0,
+   "pmax": 0,
    "images": [
     "1.jpg",
     "2.jpg",
@@ -86,7 +101,7 @@
    "old": "govianu-nakshatra",
    "name": "Govianu Nakshathra",
    "tagline": "Boutique 3 BHK, Govindarajanagar",
-   "status": "ongoing",
+   "status": "completed",
    "cat": "residential",
    "city": "Bengaluru",
    "area": "Govindarajanagar",
@@ -119,6 +134,13 @@
     "GT World Mall – about 10 min",
     "BBMP Hospital – about 10 min"
    ],
+   "available": true,
+   "handover": "Ready to move",
+   "bhk": [
+    "3 BHK"
+   ],
+   "pmin": 0,
+   "pmax": 0,
    "images": [
     "1.jpg",
     "2.jpg",
@@ -169,6 +191,13 @@
     "Orion Mall – 15 min",
     "Airport – 35 min"
    ],
+   "available": true,
+   "handover": "Ready to move",
+   "bhk": [
+    "3 BHK"
+   ],
+   "pmin": 182,
+   "pmax": 182,
    "images": [
     "1.jpg",
     "2.jpg",
@@ -213,6 +242,13 @@
     "Manyata Tech Park",
     "Upcoming Airport Metro via Hebbal"
    ],
+   "available": true,
+   "handover": "Under construction",
+   "bhk": [
+    "3 BHK"
+   ],
+   "pmin": 0,
+   "pmax": 0,
    "images": [
     "1.jpg",
     "2.jpg"
@@ -252,7 +288,16 @@
     "Yeshwanthpur Railway Station – about 4 km",
     "Airport – about 28 km"
    ],
-   "images": []
+   "available": true,
+   "handover": "Pre-launch",
+   "bhk": [
+    "3 BHK"
+   ],
+   "pmin": 315,
+   "pmax": 315,
+   "images": [
+    "1.jpg"
+   ]
   },
   {
    "slug": "sampigehalli",
@@ -282,7 +327,18 @@
    "nearby": [
     "About 30 min to Bengaluru airport"
    ],
-   "images": []
+   "available": true,
+   "handover": "Pre-launch",
+   "bhk": [
+    "2 BHK",
+    "3 BHK"
+   ],
+   "pmin": 0,
+   "pmax": 0,
+   "images": [
+    "1.jpg",
+    "2.jpg"
+   ]
   },
   {
    "slug": "bilvanth",
@@ -318,13 +374,25 @@
     "Orion Mall",
     "IISc"
    ],
-   "images": []
+   "available": true,
+   "handover": "Pre-launch",
+   "bhk": [
+    "2 BHK",
+    "3 BHK"
+   ],
+   "pmin": 0,
+   "pmax": 0,
+   "images": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ]
   },
   {
    "slug": "cunningham",
    "name": "Govianu Cunningham",
    "tagline": "Luxury 4 BHK, one home per floor",
-   "status": "ongoing",
+   "status": "completed",
    "cat": "residential",
    "city": "Bengaluru",
    "area": "Cunningham Cross Road",
@@ -332,7 +400,7 @@
    "map": "https://maps.app.goo.gl/Sz2jrj3py4msKr3eA",
    "type": "Luxury boutique residences",
    "config": "4 BHK · 3,200 sq ft · 4 homes",
-   "price": "₹25,999 / sq ft + BWSSB, BESCOM & GST",
+   "price": "",
    "facts": [
     "Land area 4,200 sq ft",
     "4 floors, 1 home per floor",
@@ -356,7 +424,19 @@
     "Indiranagar – 15 min",
     "Airport – 30 min"
    ],
-   "images": []
+   "available": false,
+   "handover": "Delivered",
+   "bhk": [
+    "4 BHK"
+   ],
+   "pmin": 0,
+   "pmax": 0,
+   "images": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg"
+   ]
   },
   {
    "slug": "grace-garden",
@@ -393,6 +473,13 @@
     "Cunningham Road – 2 km",
     "Cubbon Park – 4 km"
    ],
+   "available": true,
+   "handover": "Ready to move",
+   "bhk": [
+    "4 BHK"
+   ],
+   "pmin": 0,
+   "pmax": 0,
    "images": [
     "1.jpg",
     "2.jpg",
@@ -439,6 +526,15 @@
     "Manyata Tech Park – 15 min",
     "Airport – 24 km"
    ],
+   "available": true,
+   "handover": "Ready to move",
+   "bhk": [
+    "2 BHK",
+    "3 BHK",
+    "4 BHK"
+   ],
+   "pmin": 182,
+   "pmax": 495,
    "images": [
     "1.jpg",
     "2.jpg",
@@ -483,6 +579,13 @@
     "Hebbal – 2.7 km",
     "Airport – 29 km"
    ],
+   "available": true,
+   "handover": "Ready to move",
+   "bhk": [
+    "3 BHK"
+   ],
+   "pmin": 0,
+   "pmax": 0,
    "images": [
     "1.jpg",
     "2.jpg",
@@ -522,6 +625,13 @@
     "Galleria Mall",
     "Yelahanka railway station"
    ],
+   "available": true,
+   "handover": "Ready to move",
+   "bhk": [
+    "3 BHK"
+   ],
+   "pmin": 275,
+   "pmax": 275,
    "images": [
     "1.jpg",
     "2.jpg",
@@ -562,6 +672,13 @@
     "Manyata Tech Park – 22 min",
     "Airport – 30 min"
    ],
+   "available": true,
+   "handover": "Ready to move",
+   "bhk": [
+    "Commercial"
+   ],
+   "pmin": 435,
+   "pmax": 435,
    "images": [
     "1.jpg",
     "2.jpg"
@@ -590,7 +707,16 @@
     "Ideal for offices, retail, clinics and cafés"
    ],
    "nearby": [],
-   "images": []
+   "available": true,
+   "handover": "Ready to move",
+   "bhk": [
+    "Commercial"
+   ],
+   "pmin": 250,
+   "pmax": 250,
+   "images": [
+    "1.jpg"
+   ]
   },
   {
    "slug": "design-pro",
@@ -619,7 +745,18 @@
    "nearby": [
     "Good connectivity to metro, highways and industrial hubs"
    ],
-   "images": []
+   "available": true,
+   "handover": "Ready to move",
+   "bhk": [
+    "Commercial"
+   ],
+   "pmin": 350,
+   "pmax": 350,
+   "images": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ]
   },
   {
    "slug": "ace-grand",
@@ -649,6 +786,13 @@
     "Party hall on terrace"
    ],
    "nearby": [],
+   "available": true,
+   "handover": "Ready to move",
+   "bhk": [
+    "3 BHK"
+   ],
+   "pmin": 145,
+   "pmax": 145,
    "images": [
     "1.jpg",
     "2.jpg",
@@ -687,6 +831,14 @@
     "Mysuru Zoo – 100 m",
     "Mall of Mysore – 500 m"
    ],
+   "available": true,
+   "handover": "Ready to move",
+   "bhk": [
+    "2 BHK",
+    "3 BHK"
+   ],
+   "pmin": 0,
+   "pmax": 0,
    "images": [
     "1.jpg",
     "2.jpg",
@@ -696,7 +848,7 @@
   {
    "slug": "crescent",
    "name": "Govianu Crescent",
-   "tagline": "Delivered homes, Nandini Layout",
+   "tagline": "Delivered homes in Nandini Layout",
    "status": "completed",
    "cat": "residential",
    "city": "Bengaluru",
@@ -711,6 +863,11 @@
    ],
    "highlights": [],
    "nearby": [],
+   "available": false,
+   "handover": "Delivered",
+   "bhk": [],
+   "pmin": 0,
+   "pmax": 0,
    "images": [
     "1.jpg",
     "2.jpg",
@@ -720,13 +877,13 @@
   {
    "slug": "madre-divina",
    "name": "Govianu Madre Divina",
-   "tagline": "Delivered homes, Judicial Layout",
+   "tagline": "Delivered homes in Judicial Layout",
    "status": "completed",
    "cat": "residential",
    "city": "Bengaluru",
    "area": "Judicial Layout",
    "address": "Judicial Layout, Bengaluru",
-   "map": "",
+   "map": "https://maps.app.goo.gl/q4aug6Dxo6GZU5Nw6",
    "type": "Residential apartments",
    "config": "",
    "price": "",
@@ -735,6 +892,11 @@
    ],
    "highlights": [],
    "nearby": [],
+   "available": false,
+   "handover": "Delivered",
+   "bhk": [],
+   "pmin": 0,
+   "pmax": 0,
    "images": [
     "1.jpg",
     "2.jpg",
@@ -744,13 +906,13 @@
   {
    "slug": "margosa",
    "name": "Govianu Margosa",
-   "tagline": "Delivered homes, Malleshwaram",
+   "tagline": "Delivered homes in Malleshwaram",
    "status": "completed",
    "cat": "residential",
    "city": "Bengaluru",
    "area": "Malleshwaram",
    "address": "Malleshwaram, Bengaluru",
-   "map": "",
+   "map": "https://maps.app.goo.gl/jjHENALyLCm9VSqX9",
    "type": "Residential apartments",
    "config": "",
    "price": "",
@@ -759,6 +921,11 @@
    ],
    "highlights": [],
    "nearby": [],
+   "available": false,
+   "handover": "Delivered",
+   "bhk": [],
+   "pmin": 0,
+   "pmax": 0,
    "images": [
     "1.jpg",
     "2.jpg",
@@ -769,13 +936,13 @@
   {
    "slug": "pantheon",
    "name": "Govianu Pantheon",
-   "tagline": "Delivered homes, Dollars Colony",
+   "tagline": "Delivered homes in Dollars Colony",
    "status": "completed",
    "cat": "residential",
    "city": "Bengaluru",
    "area": "Dollars Colony",
    "address": "Dollars Colony, Bengaluru",
-   "map": "",
+   "map": "https://maps.app.goo.gl/s8jYHsPsrr9wq2G48",
    "type": "Residential apartments",
    "config": "",
    "price": "",
@@ -784,6 +951,11 @@
    ],
    "highlights": [],
    "nearby": [],
+   "available": false,
+   "handover": "Delivered",
+   "bhk": [],
+   "pmin": 0,
+   "pmax": 0,
    "images": [
     "1.jpg",
     "2.jpg",
@@ -793,13 +965,13 @@
   {
    "slug": "subhram",
    "name": "Govianu Subhram",
-   "tagline": "Delivered homes, Sanjay Nagar",
+   "tagline": "Delivered homes in Sanjay Nagar",
    "status": "completed",
    "cat": "residential",
    "city": "Bengaluru",
    "area": "Sanjay Nagar",
    "address": "Sanjay Nagar, Bengaluru",
-   "map": "",
+   "map": "https://maps.app.goo.gl/XEViRtoSjLK6xRtf6",
    "type": "Residential apartments",
    "config": "",
    "price": "",
@@ -808,6 +980,11 @@
    ],
    "highlights": [],
    "nearby": [],
+   "available": false,
+   "handover": "Delivered",
+   "bhk": [],
+   "pmin": 0,
+   "pmax": 0,
    "images": [
     "1.jpg",
     "2.jpg"
@@ -816,13 +993,13 @@
   {
    "slug": "swathi",
    "name": "Govianu Swathi",
-   "tagline": "Delivered homes, Sanjay Nagar",
+   "tagline": "Delivered homes in Sanjay Nagar",
    "status": "completed",
    "cat": "residential",
    "city": "Bengaluru",
    "area": "Sanjay Nagar",
    "address": "Sanjay Nagar, Bengaluru",
-   "map": "",
+   "map": "https://maps.app.goo.gl/N7k2Z9Z1pDqDU8L36",
    "type": "Residential apartments",
    "config": "",
    "price": "",
@@ -831,6 +1008,11 @@
    ],
    "highlights": [],
    "nearby": [],
+   "available": false,
+   "handover": "Delivered",
+   "bhk": [],
+   "pmin": 0,
+   "pmax": 0,
    "images": [
     "1.jpg",
     "2.jpg",
@@ -842,7 +1024,7 @@
   {
    "slug": "hsr",
    "name": "Govianu HSR",
-   "tagline": "Delivered homes, HSR Layout",
+   "tagline": "Delivered homes in HSR Layout",
    "status": "completed",
    "cat": "residential",
    "city": "Bengaluru",
@@ -857,6 +1039,11 @@
    ],
    "highlights": [],
    "nearby": [],
+   "available": false,
+   "handover": "Delivered",
+   "bhk": [],
+   "pmin": 0,
+   "pmax": 0,
    "images": [
     "1.jpg",
     "2.jpg",
@@ -867,7 +1054,7 @@
    "slug": "rajajinagar",
    "name": "Govianu Rajajinagar",
    "tagline": "Ultra-luxury 3 BHK, Dr. Rajkumar Road",
-   "status": "upcoming",
+   "status": "ongoing",
    "cat": "residential",
    "city": "Bengaluru",
    "area": "Rajajinagar",
@@ -892,31 +1079,13 @@
    "nearby": [
     "Metro, CBD, retail, hospitals and schools close by"
    ],
-   "images": [
-    "1.jpg",
-    "2.jpg",
-    "3.jpg",
-    "4.jpg"
-   ]
-  },
-  {
-   "slug": "judicial-layout",
-   "name": "Govianu Judicial Layout",
-   "tagline": "Upcoming homes, Judicial Layout",
-   "status": "upcoming",
-   "cat": "residential",
-   "city": "Bengaluru",
-   "area": "Judicial Layout",
-   "address": "Judicial Layout, Bengaluru",
-   "map": "",
-   "type": "Residential apartments",
-   "config": "",
-   "price": "Price on request",
-   "facts": [
-    "Details coming soon"
+   "available": true,
+   "handover": "Pre-launch",
+   "bhk": [
+    "3 BHK"
    ],
-   "highlights": [],
-   "nearby": [],
+   "pmin": 335,
+   "pmax": 335,
    "images": [
     "1.jpg",
     "2.jpg",
@@ -953,7 +1122,18 @@
     "Yelahanka Junction railway station",
     "Manyata Tech Park"
    ],
-   "images": []
+   "available": true,
+   "handover": "Pre-launch",
+   "bhk": [
+    "Studio"
+   ],
+   "pmin": 0,
+   "pmax": 0,
+   "images": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ]
   },
   {
    "slug": "srirampura-mysuru",
@@ -983,7 +1163,19 @@
     "Christ College – 400 m",
     "Parks and green zones"
    ],
-   "images": []
+   "available": true,
+   "handover": "Pre-launch",
+   "bhk": [
+    "2 BHK",
+    "3 BHK"
+   ],
+   "pmin": 109,
+   "pmax": 162,
+   "images": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ]
   },
   {
    "slug": "davangere",
@@ -1012,13 +1204,23 @@
    "nearby": [
     "On NH-48"
    ],
-   "images": []
+   "available": true,
+   "handover": "Coming soon",
+   "bhk": [
+    "2 BHK",
+    "3 BHK"
+   ],
+   "pmin": 0,
+   "pmax": 0,
+   "images": [
+    "1.jpg"
+   ]
   },
   {
    "slug": "belagumba-plots",
    "name": "Sri Sai Layout, Belagumba",
    "tagline": "TUDA approved plots, Tumakuru",
-   "status": "ongoing",
+   "status": "completed",
    "cat": "land",
    "city": "Tumakuru",
    "area": "Belagumba, Tumakuru",
@@ -1042,13 +1244,22 @@
     "NH-4",
     "Tumakuru city"
    ],
-   "images": []
+   "available": true,
+   "handover": "Ready to register",
+   "bhk": [
+    "Plots"
+   ],
+   "pmin": 28,
+   "pmax": 51,
+   "images": [
+    "1.jpg"
+   ]
   },
   {
    "slug": "antharasanahalli-plots",
    "name": "Antharasanahalli Plots",
    "tagline": "TUDA approved plots, Tumakuru",
-   "status": "ongoing",
+   "status": "completed",
    "cat": "land",
    "city": "Tumakuru",
    "area": "Antharasanahalli, Tumakuru",
@@ -1067,13 +1278,20 @@
     "Main road proposed to be widened to 12 m"
    ],
    "nearby": [],
+   "available": true,
+   "handover": "Ready to register",
+   "bhk": [
+    "Plots"
+   ],
+   "pmin": 0,
+   "pmax": 0,
    "images": []
   },
   {
    "slug": "jaganathapura-land",
    "name": "Jaganathapura Land",
    "tagline": "TUDA approved site near NH-4, Tumakuru",
-   "status": "ongoing",
+   "status": "completed",
    "cat": "land",
    "city": "Tumakuru",
    "area": "Jaganathapura, Tumakuru",
@@ -1094,37 +1312,445 @@
    "nearby": [
     "NH-4 – 200 m"
    ],
+   "available": true,
+   "handover": "Ready to register",
+   "bhk": [
+    "Plots"
+   ],
+   "pmin": 513,
+   "pmax": 513,
+   "images": []
+  },
+  {
+   "slug": "sahakar-nagar",
+   "name": "Govianu Sahakar Nagar",
+   "tagline": "New homes in Sahakar Nagar",
+   "status": "ongoing",
+   "cat": "residential",
+   "city": "Bengaluru",
+   "area": "Sahakar Nagar",
+   "address": "Sahakar Nagar, Bengaluru",
+   "map": "https://maps.app.goo.gl/c2GVd5nLfzzJBPR26",
+   "type": "Residential apartments",
+   "config": "",
+   "price": "Price on request",
+   "facts": [
+    "Off Airport Road, surrounded by greenery",
+    "Next to Govianu Jodidhar Atlantis"
+   ],
+   "highlights": [],
+   "nearby": [
+    "Brigade Magnum – 2 min",
+    "Hebbal – 10 min",
+    "Manyata Tech Park – 15 min"
+   ],
+   "available": true,
+   "handover": "Under construction",
+   "bhk": [],
+   "pmin": 0,
+   "pmax": 0,
+   "images": []
+  },
+  {
+   "slug": "nishanth",
+   "name": "Govianu Nishanth",
+   "tagline": "Boutique homes, Sahakar Nagar",
+   "status": "ongoing",
+   "cat": "residential",
+   "city": "Bengaluru",
+   "area": "Sahakar Nagar",
+   "address": "Sahakar Nagar, Bengaluru",
+   "map": "https://maps.app.goo.gl/c2GVd5nLfzzJBPR26",
+   "type": "Residential apartments",
+   "config": "",
+   "price": "Price on request",
+   "facts": [
+    "Off Airport Road, surrounded by greenery"
+   ],
+   "highlights": [],
+   "nearby": [
+    "Hebbal – 10 min",
+    "Manyata Tech Park – 15 min"
+   ],
+   "available": true,
+   "handover": "Under construction",
+   "bhk": [],
+   "pmin": 0,
+   "pmax": 0,
+   "images": []
+  },
+  {
+   "slug": "namada-chilume",
+   "name": "Govianu Namada Chilume",
+   "tagline": "Nature project near Namada Chilume",
+   "status": "ongoing",
+   "cat": "land",
+   "city": "Tumakuru",
+   "area": "Namada Chilume, Tumakuru",
+   "address": "Namada Chilume, Tumakuru",
+   "map": "https://maps.app.goo.gl/TZvjuV18Vu1FzrTXA",
+   "type": "Land project",
+   "config": "",
+   "price": "Price on request",
+   "facts": [
+    "Close to the Devarayanadurga forest area"
+   ],
+   "highlights": [],
+   "nearby": [],
+   "available": true,
+   "handover": "Under construction",
+   "bhk": [
+    "Plots"
+   ],
+   "pmin": 0,
+   "pmax": 0,
+   "images": []
+  },
+  {
+   "slug": "satyamangala-land",
+   "name": "Satyamangala Land",
+   "tagline": "Land parcel, Tumakuru",
+   "status": "completed",
+   "cat": "land",
+   "city": "Tumakuru",
+   "area": "Satyamangala, Tumakuru",
+   "address": "Satyamangala, Tumakuru",
+   "map": "",
+   "type": "Land",
+   "config": "About 10,000 sq ft",
+   "price": "Price on request",
+   "facts": [
+    "Ready for registration"
+   ],
+   "highlights": [],
+   "nearby": [],
+   "available": true,
+   "handover": "Ready to register",
+   "bhk": [
+    "Plots"
+   ],
+   "pmin": 0,
+   "pmax": 0,
+   "images": []
+  },
+  {
+   "slug": "mathikere",
+   "name": "Govianu Mathikere",
+   "tagline": "Upcoming project in Mathikere",
+   "status": "upcoming",
+   "cat": "residential",
+   "city": "Bengaluru",
+   "area": "Mathikere",
+   "address": "Mathikere, Bengaluru",
+   "map": "https://maps.app.goo.gl/iiVh6z7ux5SL6jot9",
+   "type": "Residential project – coming soon",
+   "config": "",
+   "price": "Price on request",
+   "facts": [
+    "Details coming soon – register your interest for first preference"
+   ],
+   "highlights": [],
+   "nearby": [],
+   "available": true,
+   "handover": "Coming soon",
+   "bhk": [],
+   "pmin": 0,
+   "pmax": 0,
+   "images": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ]
+  },
+  {
+   "slug": "yeshwanthpur",
+   "name": "Govianu Yeshwanthpur",
+   "tagline": "Upcoming project in Yeshwanthpur",
+   "status": "upcoming",
+   "cat": "residential",
+   "city": "Bengaluru",
+   "area": "Yeshwanthpur",
+   "address": "Yeshwanthpur, Bengaluru",
+   "map": "https://maps.app.goo.gl/dKy5QkhJ5ewdJs6UA",
+   "type": "Residential project – coming soon",
+   "config": "",
+   "price": "Price on request",
+   "facts": [
+    "Details coming soon – register your interest for first preference"
+   ],
+   "highlights": [],
+   "nearby": [],
+   "available": true,
+   "handover": "Coming soon",
+   "bhk": [],
+   "pmin": 0,
+   "pmax": 0,
+   "images": [
+    "1.jpg",
+    "2.jpg"
+   ]
+  },
+  {
+   "slug": "banashankari",
+   "name": "Govianu Banashankari",
+   "tagline": "Upcoming project in Banashankari",
+   "status": "upcoming",
+   "cat": "residential",
+   "city": "Bengaluru",
+   "area": "Banashankari",
+   "address": "Banashankari, Bengaluru",
+   "map": "https://maps.app.goo.gl/VGxwyaoDZTnqUgop9",
+   "type": "Residential project – coming soon",
+   "config": "",
+   "price": "Price on request",
+   "facts": [
+    "Details coming soon – register your interest for first preference"
+   ],
+   "highlights": [],
+   "nearby": [],
+   "available": true,
+   "handover": "Coming soon",
+   "bhk": [],
+   "pmin": 0,
+   "pmax": 0,
+   "images": [
+    "1.jpg",
+    "2.jpg"
+   ]
+  },
+  {
+   "slug": "sarjapur",
+   "name": "Govianu Sarjapur",
+   "tagline": "Upcoming project in Ittangur, Sarjapur",
+   "status": "upcoming",
+   "cat": "residential",
+   "city": "Bengaluru",
+   "area": "Ittangur, Sarjapur",
+   "address": "Ittangur, Sarjapur, Bengaluru",
+   "map": "https://maps.app.goo.gl/LSYnDgRD1XFKAuYn7",
+   "type": "Residential project – coming soon",
+   "config": "",
+   "price": "Price on request",
+   "facts": [
+    "Details coming soon – register your interest for first preference"
+   ],
+   "highlights": [],
+   "nearby": [],
+   "available": true,
+   "handover": "Coming soon",
+   "bhk": [],
+   "pmin": 0,
+   "pmax": 0,
+   "images": [
+    "1.jpg",
+    "2.jpg"
+   ]
+  },
+  {
+   "slug": "kengeri",
+   "name": "Govianu Kengeri",
+   "tagline": "Upcoming project in Kengeri",
+   "status": "upcoming",
+   "cat": "residential",
+   "city": "Bengaluru",
+   "area": "Kengeri",
+   "address": "Kengeri, Bengaluru",
+   "map": "https://maps.app.goo.gl/5NE8WM8fpepaKAwQ8",
+   "type": "Residential project – coming soon",
+   "config": "",
+   "price": "Price on request",
+   "facts": [
+    "Details coming soon – register your interest for first preference"
+   ],
+   "highlights": [],
+   "nearby": [],
+   "available": true,
+   "handover": "Coming soon",
+   "bhk": [],
+   "pmin": 0,
+   "pmax": 0,
+   "images": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ]
+  },
+  {
+   "slug": "yelahanka-chowdeshwari",
+   "name": "Govianu Yelahanka",
+   "tagline": "Upcoming project in Chowdeshwari Layout, Yelahanka",
+   "status": "upcoming",
+   "cat": "residential",
+   "city": "Bengaluru",
+   "area": "Chowdeshwari Layout, Yelahanka",
+   "address": "Chowdeshwari Layout, Yelahanka, Bengaluru",
+   "map": "https://maps.app.goo.gl/fw2q3Np3RrtrubcZ6",
+   "type": "Residential project – coming soon",
+   "config": "",
+   "price": "Price on request",
+   "facts": [
+    "Details coming soon – register your interest for first preference"
+   ],
+   "highlights": [],
+   "nearby": [],
+   "available": true,
+   "handover": "Coming soon",
+   "bhk": [],
+   "pmin": 0,
+   "pmax": 0,
+   "images": []
+  },
+  {
+   "slug": "parappana-agrahara",
+   "name": "Govianu Parappana Agrahara",
+   "tagline": "Upcoming project in Parappana Agrahara",
+   "status": "upcoming",
+   "cat": "residential",
+   "city": "Bengaluru",
+   "area": "Parappana Agrahara",
+   "address": "Parappana Agrahara, Bengaluru",
+   "map": "https://maps.app.goo.gl/pwSW6F1gCGVNQYFw9",
+   "type": "Residential project – coming soon",
+   "config": "",
+   "price": "Price on request",
+   "facts": [
+    "Details coming soon – register your interest for first preference"
+   ],
+   "highlights": [],
+   "nearby": [],
+   "available": true,
+   "handover": "Coming soon",
+   "bhk": [],
+   "pmin": 0,
+   "pmax": 0,
+   "images": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg"
+   ]
+  },
+  {
+   "slug": "amruthahalli",
+   "name": "Govianu Amruthahalli",
+   "tagline": "Upcoming project in Amruthahalli",
+   "status": "upcoming",
+   "cat": "residential",
+   "city": "Bengaluru",
+   "area": "Amruthahalli",
+   "address": "Amruthahalli, Bengaluru",
+   "map": "",
+   "type": "Residential project – coming soon",
+   "config": "",
+   "price": "Price on request",
+   "facts": [
+    "Details coming soon – register your interest for first preference"
+   ],
+   "highlights": [],
+   "nearby": [],
+   "available": true,
+   "handover": "Coming soon",
+   "bhk": [],
+   "pmin": 0,
+   "pmax": 0,
+   "images": []
+  },
+  {
+   "slug": "kolar",
+   "name": "Govianu Kolar",
+   "tagline": "Upcoming project in Kolar",
+   "status": "upcoming",
+   "cat": "residential",
+   "city": "Kolar",
+   "area": "Kolar",
+   "address": "Kolar, Kolar",
+   "map": "https://maps.app.goo.gl/bWCr2XsH1YLxM4VE9",
+   "type": "Residential project – coming soon",
+   "config": "",
+   "price": "Price on request",
+   "facts": [
+    "Details coming soon – register your interest for first preference"
+   ],
+   "highlights": [],
+   "nearby": [],
+   "available": true,
+   "handover": "Coming soon",
+   "bhk": [],
+   "pmin": 0,
+   "pmax": 0,
+   "images": [
+    "1.jpg",
+    "2.jpg"
+   ]
+  },
+  {
+   "slug": "davangere-kundavada",
+   "name": "Govianu Kundavada",
+   "tagline": "Upcoming project in Kundavada village",
+   "status": "upcoming",
+   "cat": "residential",
+   "city": "Davangere",
+   "area": "Kundavada village",
+   "address": "Kundavada village, Davangere",
+   "map": "",
+   "type": "Residential project – coming soon",
+   "config": "",
+   "price": "Price on request",
+   "facts": [
+    "Details coming soon – register your interest for first preference"
+   ],
+   "highlights": [],
+   "nearby": [],
+   "available": true,
+   "handover": "Coming soon",
+   "bhk": [],
+   "pmin": 0,
+   "pmax": 0,
+   "images": []
+  },
+  {
+   "slug": "balegowda-palya",
+   "name": "Govianu Balegowda Palya",
+   "tagline": "Upcoming project in Balegowda Palya",
+   "status": "upcoming",
+   "cat": "land",
+   "city": "Tumakuru",
+   "area": "Balegowda Palya",
+   "address": "Balegowda Palya, Tumakuru",
+   "map": "",
+   "type": "Land project – coming soon",
+   "config": "",
+   "price": "Price on request",
+   "facts": [
+    "Details coming soon – register your interest for first preference"
+   ],
+   "highlights": [],
+   "nearby": [],
+   "available": true,
+   "handover": "Coming soon",
+   "bhk": [
+    "Plots"
+   ],
+   "pmin": 0,
+   "pmax": 0,
    "images": []
   }
  ],
- "coming": [
-  "Mathikere",
-  "Amruthahalli",
-  "Banashankari",
-  "Kengeri",
-  "Sarjapur",
-  "Parappana Agrahara",
-  "Yelahanka",
-  "Kolar",
-  "Namada Chilume",
-  "Tumakuru"
- ],
+ "coming": [],
  "hero": [
-  "grace-garden:1",
   "jodidhar-atlantis:2",
-  "nakshathra:1",
   "earthis:1",
-  "gm-govianu:1",
-  "svaasa:1"
+  "nakshathra:1",
+  "grace-garden:1",
+  "svaasa:1",
+  "gokulam:1"
  ],
  "featured": [
-  "gm-govianu",
-  "nakshathra",
   "earthis",
+  "nakshathra",
+  "jodidhar-atlantis",
   "svaasa",
   "gokulam",
-  "grace-garden",
-  "jodidhar-atlantis",
-  "bougainvilla"
+  "grace-garden"
  ]
 }

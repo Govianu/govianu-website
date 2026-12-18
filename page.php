@@ -8,7 +8,7 @@ while (have_posts()) : the_post(); ?>
         <h1><?php the_title(); ?></h1>
     </div>
 </section>
-<section class="gv-sec gv-sec--tight">
+<section>
     <div class="gv-wrap gv-content">
         <?php the_content(); ?>
     </div>

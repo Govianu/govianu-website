@@ -1,13 +1,16 @@
 <?php
 /**
  * Govianu theme – functions.
+ * Note: the server firewall blocks any page link with a "?", so every link here is a plain path
+ * (/projects/ongoing/) and filters live after a "#".
  */
 if (!defined('ABSPATH')) exit;
 
-define('GV_VER', '1.1.0');
+define('GV_VER', '2.1.0');
 define('GV_PHONE', '+918088330330');
 define('GV_PHONE_TXT', '+91 80883 30330');
 define('GV_WA', '918069156374');
+define('GV_WA_TXT', '+91 80691 56374');
 define('GV_EMAIL', 'info@govianu.com');
 define('GV_ADDRESS', '#385, 13th Cross Road, beside Bank of Baroda, Sadashivnagar, Aramane Nagar, Bengaluru, Karnataka 560080');
 define('GV_MAP', 'https://maps.app.goo.gl/PUSTui9fSVbNQLm98');
@@ -19,13 +22,17 @@ add_action('after_setup_theme', function () {
     add_theme_support('title-tag');
     add_theme_support('post-thumbnails');
     add_theme_support('html5', ['search-form', 'gallery', 'caption', 'style', 'script']);
-    register_nav_menus(['primary' => 'Main menu']);
 });
 
 add_action('wp_enqueue_scripts', function () {
-    wp_enqueue_style('gv-fonts', 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap', [], null);
+    wp_enqueue_style('gv-fonts', 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&display=swap', [], null);
     wp_enqueue_style('gv-main', get_template_directory_uri() . '/assets/css/main.css', [], GV_VER);
     wp_enqueue_script('gv-main', get_template_directory_uri() . '/assets/js/main.js', [], GV_VER, true);
+    // Small list for the search box in the header.
+    $list = array_map(function ($p) {
+        return ['n' => $p['name'], 'a' => $p['area'] . ', ' . $p['city'], 's' => gv_status_label($p['status']), 'u' => gv_url($p['slug']), 'i' => gv_img($p, 0, true)];
+    }, gv_projects());
+    wp_add_inline_script('gv-main', 'window.GV_PROJECTS=' . wp_json_encode($list) . ';', 'before');
 });
 
 /* ---------- Project data ---------- */
@@ -42,8 +49,9 @@ function gv_data() {
 function gv_projects($status = '') {
     $all = gv_data()['projects'];
     if (!$status) return $all;
-    if ($status === 'land') return array_values(array_filter($all, function ($p) { return $p['cat'] === 'land'; }));
-    if ($status === 'commercial') return array_values(array_filter($all, function ($p) { return $p['cat'] === 'commercial'; }));
+    if (in_array($status, ['residential', 'commercial', 'land', 'estate'], true)) {
+        return array_values(array_filter($all, function ($p) use ($status) { return $p['cat'] === $status; }));
+    }
     return array_values(array_filter($all, function ($p) use ($status) { return $p['status'] === $status; }));
 }
 function gv_project($slug) {
@@ -52,8 +60,7 @@ function gv_project($slug) {
 }
 function gv_img($p, $i = 0, $thumb = false) {
     if (empty($p['images'][$i])) return '';
-    $f = $p['images'][$i];
-    return get_template_directory_uri() . '/assets/img/projects/' . $p['slug'] . '/' . ($thumb ? 't' : '') . $f;
+    return get_template_directory_uri() . '/assets/img/projects/' . $p['slug'] . '/' . ($thumb ? 't' : '') . $p['images'][$i];
 }
 function gv_url($slug = '') {
     return home_url('/projects/' . ($slug ? $slug . '/' : ''));
@@ -72,11 +79,42 @@ function gv_wa_link($text = '') {
 function gv_map_embed($p) {
     return 'https://maps.google.com/maps?q=' . rawurlencode($p['address']) . '&z=15&output=embed';
 }
+// City tabs shown on the home page and the projects page.
+function gv_cities() {
+    return ['Bengaluru' => 'bengaluru', 'Mysuru' => 'mysuru', 'Chikmagalur' => 'chikmagalur', 'Tumakuru' => 'tumakuru'];
+}
+function gv_money($lakhs) {
+    if ($lakhs >= 100) return '₹' . rtrim(rtrim(number_format($lakhs / 100, 2), '0'), '.') . ' Cr';
+    return '₹' . rtrim(rtrim(number_format($lakhs, 1), '0'), '.') . ' L';
+}
+// Short price for cards: a written total if there is one, else the rate as written.
+function gv_price_short($p) {
+    if (empty($p['price'])) return '';
+    if (!empty($p['pmin'])) {
+        $t = gv_money($p['pmin']);
+        if (!empty($p['pmax']) && $p['pmax'] > $p['pmin']) $t .= ' – ' . gv_money($p['pmax']);
+        if (stripos($p['price'], 'acre') !== false) $t .= ' / acre';
+        elseif (stripos($p['price'], 'onwards') !== false) $t .= ' onwards';
+        return $t;
+    }
+    $t = preg_replace('/\s*\+.*$/', '', $p['price']);
+    return preg_replace('/\s*\((base price|sale)\)/i', '', $t);
+}
+function gv_ventures() {
+    return [
+        ['name' => 'JV Properties', 'url' => 'https://jvprop.com/', 'tag' => 'Joint development', 'text' => 'Own land in Bengaluru? Partner with us in a joint venture – we design, approve, build and sell, and you share in the value.'],
+        ['name' => 'RentMySite.ai', 'url' => 'https://rentmysite.ai/', 'tag' => 'Earn from idle space', 'text' => 'List a vacant site, terrace, godown or shed for free. We plan, build and run it as a multi-use site – you keep the title and earn every month.'],
+        ['name' => 'PartnerMyBusiness.ai', 'url' => 'https://partnermybusiness.ai/', 'tag' => 'Business partnerships', 'text' => 'Restaurants, cafés, salons, hotels and other businesses earn new revenue from their space and customers through vetted partners.'],
+    ];
+}
 
-/* ---------- Routes: /projects/ and /projects/{slug}/ ---------- */
+/* ---------- Routes ---------- */
+function gv_filter_words() {
+    return ['ongoing', 'completed', 'upcoming', 'residential', 'commercial', 'land', 'estate', 'bengaluru', 'mysuru', 'chikmagalur', 'tumakuru'];
+}
 add_action('init', function () {
     add_rewrite_rule('^projects/?$', 'index.php?gv_projects=1', 'top');
-    add_rewrite_rule('^projects/(ongoing|completed|upcoming|commercial|land)/?$', 'index.php?gv_projects=1&gv_status=$matches[1]', 'top');
+    add_rewrite_rule('^projects/(' . implode('|', gv_filter_words()) . ')/?$', 'index.php?gv_projects=1&gv_status=$matches[1]', 'top');
     add_rewrite_rule('^projects/([a-z0-9-]+)/?$', 'index.php?gv_project=$matches[1]', 'top');
     register_post_type('gv_enquiry', [
         'labels' => ['name' => 'Enquiries', 'singular_name' => 'Enquiry', 'menu_name' => 'Website enquiries'],
@@ -87,9 +125,8 @@ add_action('init', function () {
 });
 add_filter('query_vars', function ($v) { $v[] = 'gv_projects'; $v[] = 'gv_project'; $v[] = 'gv_status'; return $v; });
 
-// Rebuild the links on the next page load after switching to this theme.
+// Rebuild the links on the next page load after switching to this theme or updating it.
 add_action('after_switch_theme', function () { delete_option('gv_rewrite_ver'); });
-// Make sure the rules exist even if the theme was updated with git pull.
 add_action('init', function () {
     if (get_option('gv_rewrite_ver') !== GV_VER) {
         flush_rewrite_rules(false);
@@ -118,6 +155,11 @@ add_action('wp', function () {
         $wp_query->is_home = false;
         status_header(200);
     }
+});
+add_filter('body_class', function ($c) {
+    if (get_query_var('gv_projects')) $c[] = 'gv-is-projects';
+    if (get_query_var('gv_project')) $c[] = 'gv-is-project';
+    return $c;
 });
 
 add_filter('pre_get_document_title', function ($title) {
@@ -151,22 +193,27 @@ add_action('template_redirect', function () {
     }
 }, 1);
 
-/* ---------- Menu fallback ---------- */
+/* ---------- Menu ---------- */
 function gv_menu() {
-    if (has_nav_menu('primary')) {
-        wp_nav_menu(['theme_location' => 'primary', 'container' => false, 'menu_class' => 'gv-nav__list', 'depth' => 2]);
-        return;
-    }
-    $p = gv_url();
+    $ext = ' target="_blank" rel="noopener"';
+    $li = function ($url, $text, $attr = '') { return '<li><a href="' . esc_url($url) . '"' . $attr . '>' . esc_html($text) . '</a></li>'; };
     echo '<ul class="gv-nav__list">';
-    echo '<li><a href="' . esc_url(home_url('/')) . '">Home</a></li>';
-    echo '<li class="menu-item-has-children"><a href="' . esc_url($p) . '">Projects</a><ul class="sub-menu">';
-    foreach (['ongoing' => 'Ongoing', 'completed' => 'Completed', 'upcoming' => 'Upcoming', 'commercial' => 'Commercial', 'land' => 'Plots & Land'] as $k => $v) {
-        echo '<li><a href="' . esc_url(gv_url($k)) . '">' . esc_html($v) . '</a></li>';
-    }
+    echo '<li class="has-sub"><a href="' . esc_url(gv_url('residential')) . '">Residential</a><ul class="sub-menu">';
+    echo $li(gv_url('ongoing'), 'Ongoing projects') . $li(gv_url('upcoming'), 'Upcoming projects') . $li(gv_url('completed'), 'Completed projects');
+    foreach (gv_cities() as $c => $s) echo $li(gv_url($s), 'Projects in ' . $c);
     echo '</ul></li>';
-    echo '<li><a href="' . esc_url(home_url('/about-us/')) . '">About</a></li>';
-    echo '<li><a href="' . esc_url(home_url('/contact-us/')) . '">Contact</a></li>';
+    echo '<li><a href="' . esc_url(gv_url('commercial')) . '">Commercial</a></li>';
+    echo '<li><a href="' . esc_url(gv_url('land')) . '">Plots &amp; Land</a></li>';
+    echo '<li class="has-sub"><a href="#ventures">Our Ventures</a><ul class="sub-menu">';
+    foreach (gv_ventures() as $v) echo $li($v['url'], $v['name'], $ext);
+    echo '</ul></li>';
+    echo '<li class="has-sub"><a href="' . esc_url(home_url('/investment-partnership-opportunities/')) . '">Investors</a><ul class="sub-menu">';
+    echo $li(home_url('/investment-partnership-opportunities/'), 'Investment partnership');
+    echo $li(gv_url('svaasa'), 'Coffee estate, Chikmagalur');
+    echo $li(home_url('/jv-property/'), 'Joint venture with land owners');
+    echo '</ul></li>';
+    echo '<li class="gv-nav__more"><a href="' . esc_url(home_url('/about-us/')) . '">About</a></li>';
+    echo '<li class="gv-nav__more"><a href="' . esc_url(home_url('/contact-us/')) . '">Contact</a></li>';
     echo '</ul>';
 }
 
@@ -264,26 +311,95 @@ add_action('manage_gv_enquiry_posts_custom_column', function ($col, $id) {
     if ($col === 'gv_phone' || $col === 'gv_project') echo esc_html(get_post_meta($id, $col, true));
 }, 10, 2);
 
-/* ---------- Small helpers for templates ---------- */
+
+/* ---------- Project card ---------- */
 function gv_card($p) {
     $img = gv_img($p, 0, true);
-    $url = gv_url($p['slug']); ?>
-    <article class="gv-card" data-status="<?php echo esc_attr($p['status']); ?>" data-cat="<?php echo esc_attr($p['cat']); ?>" data-city="<?php echo esc_attr($p['city']); ?>">
-        <a class="gv-card__img" href="<?php echo esc_url($url); ?>">
-            <?php if ($img) : ?><img src="<?php echo esc_url($img); ?>" alt="<?php echo esc_attr($p['name']); ?>" loading="lazy"><?php else : ?><span class="gv-card__ph"><?php echo esc_html($p['name']); ?></span><?php endif; ?>
-            <span class="gv-badge gv-badge--<?php echo esc_attr($p['status']); ?>"><?php echo esc_html(gv_status_label($p['status'])); ?></span>
+    $url = gv_url($p['slug']);
+    $price = gv_price_short($p); ?>
+    <article class="gv-card" data-status="<?php echo esc_attr($p['status']); ?>" data-cat="<?php echo esc_attr($p['cat']); ?>" data-city="<?php echo esc_attr($p['city']); ?>" data-hand="<?php echo esc_attr($p['handover']); ?>" data-bhk="<?php echo esc_attr(implode('|', $p['bhk'])); ?>" data-pmin="<?php echo esc_attr($p['pmin']); ?>" data-pmax="<?php echo esc_attr($p['pmax']); ?>" data-avail="<?php echo $p['available'] ? '1' : '0'; ?>">
+        <a class="gv-card__img" href="<?php echo esc_url($url); ?>" tabindex="-1">
+            <?php if ($img) : ?><img src="<?php echo esc_url($img); ?>" alt="<?php echo esc_attr($p['name']); ?>" loading="lazy">
+            <?php else : ?><span class="gv-card__ph"><img src="<?php echo esc_url(get_template_directory_uri() . '/assets/img/logo.png'); ?>" alt="" loading="lazy"><b><?php echo esc_html($p['area']); ?></b><i><?php echo esc_html($p['status'] === 'upcoming' ? 'Launching soon' : 'Photos coming soon'); ?></i></span><?php endif; ?>
+            <span class="gv-ribbon gv-ribbon--<?php echo esc_attr($p['status']); ?>"><?php echo esc_html(gv_status_label($p['status'])); ?></span>
+            <?php if ($p['handover'] && $p['handover'] !== 'Delivered') : ?><span class="gv-card__hand"><?php echo esc_html($p['handover']); ?></span><?php endif; ?>
         </a>
         <div class="gv-card__body">
-            <p class="gv-card__loc"><?php echo esc_html($p['area'] . ', ' . $p['city']); ?></p>
             <h3 class="gv-card__name"><a href="<?php echo esc_url($url); ?>"><?php echo esc_html($p['name']); ?></a></h3>
-            <p class="gv-card__tag"><?php echo esc_html($p['config'] ?: $p['type']); ?></p>
-            <?php if (!empty($p['price']) && $p['status'] !== 'completed') : ?><p class="gv-card__price"><?php echo esc_html($p['price']); ?></p><?php endif; ?>
+            <p class="gv-card__price"><?php echo esc_html($price ?: ($p['handover'] === 'Delivered' ? 'Delivered & handed over' : 'Price on request')); ?></p>
+            <ul class="gv-card__meta">
+                <li><?php echo gv_icon('pin'); ?> <?php echo esc_html($p['area'] . ', ' . $p['city']); ?></li>
+                <li><?php echo gv_icon('home'); ?> <?php echo esc_html($p['config'] ?: ($p['bhk'] ? implode(', ', $p['bhk']) : $p['type'])); ?></li>
+            </ul>
             <div class="gv-card__actions">
-                <a class="gv-btn gv-btn--line" href="<?php echo esc_url($url); ?>">View details</a>
+                <a class="gv-btn gv-btn--dark" href="<?php echo esc_url($url); ?>">View details</a>
                 <a class="gv-btn gv-btn--gold js-enquire" href="#enquire" data-project="<?php echo esc_attr($p['name']); ?>">Enquire</a>
             </div>
         </div>
     </article>
+<?php }
+
+/* ---------- Project finder: city tabs + filters + cards ---------- */
+function gv_finder($init = '', $title = 'Find a Home That Fits Your Life') {
+    $all = gv_projects();
+    $order = ['ongoing' => 0, 'upcoming' => 1, 'completed' => 2];
+    usort($all, function ($a, $b) use ($order) {
+        $x = ($b['available'] <=> $a['available']);
+        if ($x) return $x;
+        $x = (count($b['images']) > 0) <=> (count($a['images']) > 0);
+        if ($x) return $x;
+        return $order[$a['status']] <=> $order[$b['status']];
+    });
+    $count = function ($city) use ($all) {
+        $n = 0; $av = 0;
+        foreach ($all as $p) if (!$city || $p['city'] === $city) { $n++; if ($p['available']) $av++; }
+        return [$n, $av];
+    };
+    $cities = gv_cities();
+    $initCity = '';
+    foreach ($cities as $c => $s) if ($s === $init) $initCity = $c;
+    $initStatus = in_array($init, ['ongoing', 'completed', 'upcoming'], true) ? $init : '';
+    $initCat = in_array($init, ['residential', 'commercial', 'land', 'estate'], true) ? $init : '';
+    $bhks = ['2 BHK', '3 BHK', '4 BHK', 'Studio', 'Plots', 'Commercial', 'Estate'];
+    $hands = ['Ready to move', 'Under construction', 'Pre-launch', 'Coming soon', 'Ready to register', 'Delivered'];
+    $prices = ['0-100' => 'Under ₹1 Cr', '100-200' => '₹1 – 2 Cr', '200-300' => '₹2 – 3 Cr', '300-500' => '₹3 – 5 Cr', '500-99999' => 'Above ₹5 Cr']; ?>
+    <section class="gv-finder" id="projects" data-base="<?php echo esc_attr(gv_url()); ?>" data-city="<?php echo esc_attr($initCity); ?>" data-status="<?php echo esc_attr($initStatus); ?>" data-cat="<?php echo esc_attr($initCat); ?>">
+        <div class="gv-wrap">
+            <?php if ($title) : ?><h2 class="gv-finder__title gv-reveal"><?php echo esc_html($title); ?></h2><?php endif; ?>
+            <div class="gv-finder__box gv-reveal">
+                <div class="gv-citytabs" role="tablist" aria-label="City">
+                    <?php list($n, $av) = $count(''); ?>
+                    <button type="button" role="tab" data-city=""><strong>All</strong><span>Projects – <?php echo (int) $n; ?></span><span>Available – <?php echo (int) $av; ?></span></button>
+                    <?php foreach ($cities as $c => $s) : list($n, $av) = $count($c); ?>
+                        <button type="button" role="tab" data-city="<?php echo esc_attr($c); ?>"><strong><?php echo esc_html($c); ?></strong><span>Projects – <?php echo $n ? (int) $n : 'NA'; ?></span><span>Available – <?php echo $av ? (int) $av : 'NA'; ?></span></button>
+                    <?php endforeach; ?>
+                </div>
+                <form class="gv-filters" onsubmit="return false">
+                    <label><span>Property Type</span><select data-f="cat"><option value="">Select</option>
+                        <?php foreach (['residential', 'commercial', 'land', 'estate'] as $c) : ?><option value="<?php echo esc_attr($c); ?>"><?php echo esc_html(gv_cat_label($c)); ?></option><?php endforeach; ?></select></label>
+                    <label><span>Project Status</span><select data-f="status"><option value="">Select</option>
+                        <option value="ongoing">Ongoing</option><option value="upcoming">Upcoming</option><option value="completed">Completed</option></select></label>
+                    <label><span>Handover</span><select data-f="hand"><option value="">Select</option>
+                        <?php foreach ($hands as $h) : ?><option><?php echo esc_html($h); ?></option><?php endforeach; ?></select></label>
+                    <label><span>Configuration</span><select data-f="bhk"><option value="">Select</option>
+                        <?php foreach ($bhks as $b) : ?><option><?php echo esc_html($b); ?></option><?php endforeach; ?></select></label>
+                    <label><span>Price</span><select data-f="price"><option value="">Select</option>
+                        <?php foreach ($prices as $k => $v) : ?><option value="<?php echo esc_attr($k); ?>"><?php echo esc_html($v); ?></option><?php endforeach; ?></select></label>
+                    <button type="button" class="gv-btn gv-btn--black js-fsearch">Search</button>
+                </form>
+            </div>
+            <div class="gv-finder__bar">
+                <p><strong class="js-fcount"><?php echo count($all); ?></strong> projects <span class="js-fwhere"></span></p>
+                <label class="gv-switch"><input type="checkbox" class="js-favail"> <span></span> Available only</label>
+                <button type="button" class="gv-link js-freset" hidden>Clear filters</button>
+            </div>
+            <div class="gv-grid js-fgrid">
+                <?php foreach ($all as $p) gv_card($p); ?>
+            </div>
+            <p class="gv-empty" hidden>No projects match these filters. <button type="button" class="gv-link js-freset">Clear filters</button></p>
+            <p class="gv-center"><button type="button" class="gv-btn gv-btn--outline js-fmore">Load more projects</button></p>
+        </div>
+    </section>
 <?php }
 
 function gv_icon($name) {
@@ -294,6 +410,16 @@ function gv_icon($name) {
         'pin' => '<path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>',
         'ig' => '<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.9a5.8 5.8 0 0 0-1.6-4.2A5.8 5.8 0 0 0 16.1 2C14.5 2 9.5 2 7.9 2a5.8 5.8 0 0 0-4.2 1.6A5.8 5.8 0 0 0 2 7.9C2 9.5 2 14.5 2 16.1a5.8 5.8 0 0 0 1.6 4.2A5.8 5.8 0 0 0 7.9 22c1.6 0 6.6 0 8.2 0a5.8 5.8 0 0 0 4.2-1.6 5.8 5.8 0 0 0 1.6-4.2c.1-1.6.1-6.6 0-8.3zm-2.1 10.2a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.4.4-5.9.4s-4.6.1-5.9-.4a3.3 3.3 0 0 1-1.9-1.9c-.5-1.3-.4-4.4-.4-5.9s-.1-4.6.4-5.9A3.3 3.3 0 0 1 6.1 4.4C7.4 3.9 10.5 4 12 4s4.6-.1 5.9.4a3.3 3.3 0 0 1 1.9 1.9c.5 1.3.4 4.4.4 5.9s.1 4.6-.4 5.9z"/>',
         'fb' => '<path d="M14 13.5h2.5l1-4H14v-2c0-1 0-2 2-2h1.5V2.1A28 28 0 0 0 14.6 2C11.9 2 10 3.7 10 6.7v2.8H7v4h3V22h4z"/>',
+        'home' => '<path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/>',
+        'search' => '<path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/>',
+        'menu' => '<path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/>',
+        'chev' => '<path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/>',
+        'close' => '<path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/>',
+        'chat' => '<path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM7 9h10v2H7zm6 5H7v-2h6zm4-6H7V6h10z"/>',
+        'arrow' => '<path d="M12 4 10.6 5.4 16.2 11H4v2h12.2l-5.6 5.6L12 20l8-8z"/>',
+        'form' => '<path d="M19 3h-4.2A3 3 0 0 0 12 1a3 3 0 0 0-2.8 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm2 14H7v-2h7zm3-4H7v-2h10zm0-4H7V7h10z"/>',
+        'left' => '<path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/>',
+        'right' => '<path d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/>',
         'check' => '<path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/>',
     ];
     return '<svg class="gv-ic" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">' . (isset($i[$name]) ? $i[$name] : '') . '</svg>';

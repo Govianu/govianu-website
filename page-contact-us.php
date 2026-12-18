@@ -12,7 +12,7 @@ get_header(); ?>
     <div class="gv-wrap gv-contact__in">
         <div class="gv-contact__info">
             <h2>Govianu office</h2>
-            <ul class="gv-footer__contact">
+            <ul class="gv-contactlist">
                 <li><a href="tel:<?php echo esc_attr(GV_PHONE); ?>"><?php echo gv_icon('phone'); ?> <?php echo esc_html(GV_PHONE_TXT); ?></a></li>
                 <li><a href="<?php echo esc_url(gv_wa_link()); ?>" target="_blank" rel="noopener"><?php echo gv_icon('wa'); ?> Chat on WhatsApp</a></li>
                 <li><a href="mailto:<?php echo esc_attr(GV_EMAIL); ?>"><?php echo gv_icon('mail'); ?> <?php echo esc_html(GV_EMAIL); ?></a></li>
