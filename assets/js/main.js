@@ -41,7 +41,8 @@
     // Projects filter
     var filter = $('.gv-filter');
     if (filter) {
-        var state = { status: filter.dataset.status || '', ptype: filter.dataset.cat || '', city: filter.dataset.city || '' };
+        var hp = new URLSearchParams(location.hash.slice(1));
+        var state = { status: filter.dataset.status || '', ptype: filter.dataset.cat || hp.get('ptype') || '', city: hp.get('city') || '' };
         var titles = { ongoing: 'Ongoing projects', completed: 'Completed projects', upcoming: 'Upcoming projects' };
         var cats = { residential: 'Residential', commercial: 'Commercial', land: 'Plots & Land', estate: 'Estate & Resort' };
         var apply = function () {
@@ -56,9 +57,11 @@
             var c = $('.js-count'); if (c) c.textContent = n;
             var e = $('.gv-empty'); if (e) e.hidden = n > 0;
             var t = $('.js-ptitle'); if (t) t.textContent = titles[state.status] || cats[state.ptype] || 'All projects';
+            // Links use /projects/ongoing/#city=... – the server blocks any link with a ?
             var q = new URLSearchParams();
-            Object.keys(state).forEach(function (k) { if (state[k]) q.set(k, state[k]); });
-            history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
+            if (state.ptype) q.set('ptype', state.ptype);
+            if (state.city) q.set('city', state.city);
+            history.replaceState(null, '', filter.dataset.base + (state.status ? state.status + '/' : '') + (q.toString() ? '#' + q : ''));
         };
         $$('.gv-filter__chips button').forEach(function (b) {
             b.addEventListener('click', function () { state.status = b.dataset.v; apply(); });
@@ -109,7 +112,27 @@
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
     }
     // After sending: if this page has no inline form, show the result in the popup.
-    if (/[?&]enquiry=/.test(location.search) && !$('#enquire')) openModal();
+    var res = /^#enquiry-(sent|error)$/.exec(location.hash);
+    if (res) {
+        var box = $('#enquire') || (modal && $('.gv-form', modal));
+        if (!$('#enquire')) openModal();
+        if (box) {
+            var m = $(res[1] === 'sent' ? '.gv-form__ok' : '.gv-form__err', box);
+            if (m) m.hidden = false;
+            box.scrollIntoView({ block: 'center' });
+        }
+        history.replaceState(null, '', location.pathname);
+    }
+
+    // Home search: go to /projects/<status>/#ptype=..&city=..
+    var search = $('.js-search');
+    if (search) search.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var f = new FormData(search), q = new URLSearchParams();
+        if (f.get('ptype')) q.set('ptype', f.get('ptype'));
+        if (f.get('city')) q.set('city', f.get('city'));
+        location.href = search.dataset.base + (f.get('status') ? f.get('status') + '/' : '') + (q.toString() ? '#' + q : '');
+    });
 
     // Stop double submits
     $$('.gv-form').forEach(function (f) {

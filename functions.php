@@ -4,7 +4,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('GV_VER', '1.0.0');
+define('GV_VER', '1.1.0');
 define('GV_PHONE', '+918088330330');
 define('GV_PHONE_TXT', '+91 80883 30330');
 define('GV_WA', '918069156374');
@@ -76,6 +76,7 @@ function gv_map_embed($p) {
 /* ---------- Routes: /projects/ and /projects/{slug}/ ---------- */
 add_action('init', function () {
     add_rewrite_rule('^projects/?$', 'index.php?gv_projects=1', 'top');
+    add_rewrite_rule('^projects/(ongoing|completed|upcoming|commercial|land)/?$', 'index.php?gv_projects=1&gv_status=$matches[1]', 'top');
     add_rewrite_rule('^projects/([a-z0-9-]+)/?$', 'index.php?gv_project=$matches[1]', 'top');
     register_post_type('gv_enquiry', [
         'labels' => ['name' => 'Enquiries', 'singular_name' => 'Enquiry', 'menu_name' => 'Website enquiries'],
@@ -84,7 +85,7 @@ add_action('init', function () {
         'capabilities' => ['create_posts' => 'do_not_allow'], 'map_meta_cap' => true,
     ]);
 });
-add_filter('query_vars', function ($v) { $v[] = 'gv_projects'; $v[] = 'gv_project'; return $v; });
+add_filter('query_vars', function ($v) { $v[] = 'gv_projects'; $v[] = 'gv_project'; $v[] = 'gv_status'; return $v; });
 
 // Rebuild the links on the next page load after switching to this theme.
 add_action('after_switch_theme', function () { delete_option('gv_rewrite_ver'); });
@@ -133,22 +134,22 @@ add_action('template_redirect', function () {
     if ($home && strpos($path, $home) === 0) $path = trim(substr($path, strlen($home)), '/');
     $map = [
         'our-projects' => gv_url(),
-        'upcoming-projects' => gv_url() . '?status=upcoming',
-        'createstatues/completed-project' => gv_url() . '?status=completed',
-        'createstatues/ongoing-projects' => gv_url() . '?status=ongoing',
+        'upcoming-projects' => gv_url('upcoming'),
+        'createstatues/completed-project' => gv_url('completed'),
+        'createstatues/ongoing-projects' => gv_url('ongoing'),
     ];
     if (isset($map[$path])) { wp_safe_redirect($map[$path], 301); exit; }
     if (preg_match('#^properties(?:/([a-z0-9-]+))?/?$#', $path, $m)) {
         $to = gv_url();
         if (!empty($m[1])) {
             foreach (gv_projects() as $p) {
-                if ((isset($p['old']) && $p['old'] === $m[1]) || $p['slug'] === $m[1]) { $to = gv_url($p['slug']); break; }
+                if ((isset($p['old']) && strpos($m[1], $p['old']) === 0) || $p['slug'] === $m[1]) { $to = gv_url($p['slug']); break; }
             }
         }
         wp_safe_redirect($to, 301);
         exit;
     }
-});
+}, 1);
 
 /* ---------- Menu fallback ---------- */
 function gv_menu() {
@@ -161,7 +162,7 @@ function gv_menu() {
     echo '<li><a href="' . esc_url(home_url('/')) . '">Home</a></li>';
     echo '<li class="menu-item-has-children"><a href="' . esc_url($p) . '">Projects</a><ul class="sub-menu">';
     foreach (['ongoing' => 'Ongoing', 'completed' => 'Completed', 'upcoming' => 'Upcoming', 'commercial' => 'Commercial', 'land' => 'Plots & Land'] as $k => $v) {
-        echo '<li><a href="' . esc_url($p . '?status=' . $k) . '">' . esc_html($v) . '</a></li>';
+        echo '<li><a href="' . esc_url(gv_url($k)) . '">' . esc_html($v) . '</a></li>';
     }
     echo '</ul></li>';
     echo '<li><a href="' . esc_url(home_url('/about-us/')) . '">About</a></li>';
@@ -171,16 +172,13 @@ function gv_menu() {
 
 /* ---------- Enquiry form ---------- */
 function gv_enquiry_form($project = '', $id = 'enquire', $title = 'Enquire now') {
-    $sent = isset($_GET['enquiry']) ? sanitize_key($_GET['enquiry']) : '';
-    $back = remove_query_arg('enquiry', (is_ssl() ? 'https://' : 'http://') . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI']);
+    $path = (string) parse_url(isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '/', PHP_URL_PATH);
+    $back = (is_ssl() ? 'https://' : 'http://') . $_SERVER['HTTP_HOST'] . ($path ?: '/');
     ob_start(); ?>
     <form class="gv-form" id="<?php echo esc_attr($id); ?>" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
         <h3 class="gv-form__title"><?php echo esc_html($title); ?></h3>
-        <?php if ($sent === 'sent') : ?>
-            <p class="gv-form__ok">Thank you! Our team will call you shortly.</p>
-        <?php elseif ($sent === 'error') : ?>
-            <p class="gv-form__err">Please enter your name and a valid 10-digit mobile number.</p>
-        <?php endif; ?>
+        <p class="gv-form__ok" hidden>Thank you! Our team will call you shortly.</p>
+        <p class="gv-form__err" hidden>Please enter your name and a valid 10-digit mobile number.</p>
         <input type="hidden" name="action" value="govianu_enquiry">
         <input type="hidden" name="back" value="<?php echo esc_attr($back); ?>">
         <input type="hidden" name="t" value="<?php echo esc_attr(time()); ?>">
@@ -207,7 +205,7 @@ function gv_handle_enquiry() {
     $back = isset($_POST['back']) ? esc_url_raw(wp_unslash($_POST['back'])) : home_url('/');
     $back = wp_validate_redirect($back, home_url('/'));
     $go = function ($state) use ($back) {
-        wp_safe_redirect(add_query_arg('enquiry', $state, $back) . '#enquire', 303);
+        wp_safe_redirect(strtok($back, '?#') . '#enquiry-' . $state, 303);
         exit;
     };
     // Bots: filled honeypot or posted too fast. Pretend it worked.

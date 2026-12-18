@@ -1,9 +1,9 @@
 <?php
 if (!defined('ABSPATH')) exit;
 get_header();
-$status = isset($_GET['status']) ? sanitize_key($_GET['status']) : '';
-$cat = isset($_GET['ptype']) ? sanitize_key($_GET['ptype']) : '';
-$city = isset($_GET['city']) ? sanitize_text_field(wp_unslash($_GET['city'])) : '';
+$status = sanitize_key(get_query_var('gv_status'));
+$cat = '';
+$city = '';
 // "commercial" and "land" in the menu are types, not statuses.
 if (in_array($status, ['commercial', 'land'], true)) { $cat = $status; $status = ''; }
 $all = gv_projects();
@@ -26,7 +26,7 @@ usort($all, function ($a, $b) use ($order) {
 
 <section class="gv-sec gv-sec--tight">
     <div class="gv-wrap">
-        <div class="gv-filter" data-status="<?php echo esc_attr($status); ?>" data-cat="<?php echo esc_attr($cat); ?>" data-city="<?php echo esc_attr($city); ?>">
+        <div class="gv-filter" data-base="<?php echo esc_attr(gv_url()); ?>" data-status="<?php echo esc_attr($status); ?>" data-cat="<?php echo esc_attr($cat); ?>" data-city="<?php echo esc_attr($city); ?>">
             <div class="gv-filter__chips" data-group="status">
                 <button type="button" data-v="">All</button>
                 <button type="button" data-v="ongoing">Ongoing</button>

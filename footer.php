@@ -14,11 +14,11 @@
         <div>
             <h4>Projects</h4>
             <ul>
-                <li><a href="<?php echo esc_url(gv_url() . '?status=ongoing'); ?>">Ongoing projects</a></li>
-                <li><a href="<?php echo esc_url(gv_url() . '?status=completed'); ?>">Completed projects</a></li>
-                <li><a href="<?php echo esc_url(gv_url() . '?status=upcoming'); ?>">Upcoming projects</a></li>
-                <li><a href="<?php echo esc_url(gv_url() . '?status=commercial'); ?>">Commercial spaces</a></li>
-                <li><a href="<?php echo esc_url(gv_url() . '?status=land'); ?>">Plots & land</a></li>
+                <li><a href="<?php echo esc_url(gv_url('ongoing')); ?>">Ongoing projects</a></li>
+                <li><a href="<?php echo esc_url(gv_url('completed')); ?>">Completed projects</a></li>
+                <li><a href="<?php echo esc_url(gv_url('upcoming')); ?>">Upcoming projects</a></li>
+                <li><a href="<?php echo esc_url(gv_url('commercial')); ?>">Commercial spaces</a></li>
+                <li><a href="<?php echo esc_url(gv_url('land')); ?>">Plots & land</a></li>
             </ul>
         </div>
         <div>

@@ -26,7 +26,7 @@ $cities = array_values(array_unique(array_map(function ($p) { return $p['city'];
 </section>
 
 <section class="gv-search">
-    <form class="gv-wrap gv-search__in" action="<?php echo esc_url(gv_url()); ?>" method="get">
+    <form class="gv-wrap gv-search__in js-search" action="<?php echo esc_url(gv_url()); ?>" data-base="<?php echo esc_attr(gv_url()); ?>" method="post">
         <label><span>Status</span>
             <select name="status">
                 <option value="">All projects</option>
