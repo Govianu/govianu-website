@@ -5,7 +5,7 @@ $d = gv_data();
 ?>
 <?php gv_hero(gv_hero_home_slides()); ?>
 
-<?php gv_finder(); ?>
+<?php gv_finder('', ''); ?>
 
 <section class="gv-stats">
     <div class="gv-wrap gv-stats__grid">

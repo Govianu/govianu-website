@@ -28,7 +28,7 @@
                 </div>
             </div>
             <button type="button" class="gv-iconbtn js-voice" aria-label="Search by voice" hidden><svg class="gv-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v7a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1A7 7 0 0 0 19 12z"/></svg></button>
-            <button type="button" class="gv-iconbtn js-search-open" aria-label="Search projects"><?php echo gv_icon('search'); ?></button>
+            <button type="button" class="gv-searchbtn js-search-open" aria-label="Search projects"><?php echo gv_icon('search'); ?><span>Search</span></button>
             <button type="button" class="gv-burger js-drawer-open" aria-label="Menu" aria-controls="gv-drawer" aria-expanded="false"><span></span><span></span><span></span></button>
         </div>
     </div>

@@ -351,6 +351,37 @@
         closeModal(); lbClose(); searchOpen(false); drawerOpen(false);
     });
 
+    /* "Download brochure" fills the page's enquiry form in brochure mode */
+    $$('.js-bro-go').forEach(function (btn) {
+        on(btn, 'click', function () {
+            var f = document.getElementById('enquire');
+            if (!f) return;
+            var h = $('input[name=gv_brochure]', f);
+            if (!h) { h = document.createElement('input'); h.type = 'hidden'; h.name = 'gv_brochure'; f.appendChild(h); }
+            h.value = btn.dataset.slug;
+            var em = $('input[name=gv_email]', f); if (em) em.required = true;
+            var ms = $('textarea[name=gv_msg]', f); if (ms && !ms.value) ms.value = 'Please send me the brochure.';
+            var tt = $('.gv-form__title', f); if (tt) tt.textContent = 'Get the full brochure';
+            var sb = $('button[type=submit]', f); if (sb) sb.textContent = btn.dataset.file === '1' ? 'Download brochure' : 'Send me the brochure';
+            if (btn.dataset.file === '1') {
+                f.target = '_blank';
+                if (!f.dataset.broBound) {
+                    f.dataset.broBound = '1';
+                    on(f, 'submit', function () {
+                        setTimeout(function () {
+                            var b = $('button[type=submit]', f); if (b) { b.disabled = false; b.textContent = 'Download brochure'; }
+                            var ok = $('.gv-form__ok', f); if (ok) { ok.textContent = 'Thank you – the brochure is opening in a new tab.'; ok.hidden = false; }
+                        }, 600);
+                    });
+                }
+            }
+            f.classList.add('is-flash');
+            setTimeout(function () { f.classList.remove('is-flash'); }, 1600);
+            f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            var nm = $('input[name=gv_name]', f); if (nm) setTimeout(function () { nm.focus({ preventScroll: true }); }, 500);
+        });
+    });
+
     /* Brochure form: the PDF opens in a new tab; this tab says thank you */
     $$('.js-bro').forEach(function (f) {
         on(f, 'submit', function () {
