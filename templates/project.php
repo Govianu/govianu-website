@@ -35,7 +35,7 @@ $tabs['location'] = 'Location';
     <div class="gv-wrap gv-keybar__grid">
         <div><span>Property type</span><strong><?php echo esc_html($p['type']); ?></strong></div>
         <?php if ($p['config']) : ?><div><span>Configuration</span><strong><?php echo esc_html($p['config']); ?></strong></div><?php endif; ?>
-        <div><span>Location</span><strong><?php echo esc_html($p['area'] . ', ' . $p['city']); ?></strong></div>
+        <div><span>Location</span><strong><?php echo esc_html(gv_where($p)); ?></strong></div>
         <?php if ($p['price']) : ?><div><span>Price</span><strong><?php echo esc_html($p['price']); ?></strong></div><?php endif; ?>
         <?php if ($p['handover']) : ?><div><span>Status</span><strong><?php echo esc_html($p['handover']); ?></strong></div><?php endif; ?>
     </div>
@@ -53,7 +53,7 @@ $tabs['location'] = 'Location';
         <section class="gv-block" id="overview">
             <p class="gv-eyebrow">Overview</p>
             <h2><?php echo esc_html($p['name']); ?></h2>
-            <p class="gv-lead"><?php echo esc_html($p['tagline'] . '. ' . $p['type'] . ' in ' . $p['area'] . ', ' . $p['city'] . '.'); ?></p>
+            <p class="gv-lead"><?php echo esc_html($p['tagline'] . '. ' . $p['type'] . ' in ' . gv_where($p) . '.'); ?></p>
             <?php if ($p['facts']) : ?>
             <div class="gv-facts">
                 <?php foreach ($p['facts'] as $f) : ?><div class="gv-fact"><?php echo gv_icon('check'); ?><span><?php echo esc_html($f); ?></span></div><?php endforeach; ?>
@@ -70,7 +70,7 @@ $tabs['location'] = 'Location';
                     <button type="button" class="gv-gallery__item<?php echo $i === 0 ? ' is-big' : ''; ?>" data-full="<?php echo esc_url(gv_img($p, $i)); ?>" data-i="<?php echo (int) $i; ?>"><img src="<?php echo esc_url(gv_img($p, $i, $i !== 0)); ?>" alt="<?php echo esc_attr($p['name'] . ' – image ' . ($i + 1)); ?>" loading="lazy"><span class="gv-gallery__zoom"><?php echo gv_icon('search'); ?></span></button>
                 <?php endfor; ?>
             </div>
-            <p class="gv-note">Images are artist's impressions or actual photos, for illustration.</p>
+            <p class="gv-note"><?php echo !empty($p['ai']) ? 'Representative image only – actual project photos coming soon.' : 'Images are artist\'s impressions or actual photos, for illustration.'; ?></p>
         </section>
         <?php endif; ?>
 

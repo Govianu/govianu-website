@@ -16,7 +16,7 @@ foreach ($d['hero'] as $h) {
             <div class="gv-hero__bg" style="background-image:url('<?php echo esc_url($img); ?>')"></div>
             <a class="gv-hero__link" href="<?php echo esc_url(gv_url($p['slug'])); ?>" aria-label="<?php echo esc_attr($p['name']); ?>"></a>
             <div class="gv-wrap gv-hero__text">
-                <span class="gv-hero__kicker"><?php echo esc_html(gv_status_label($p['status']) . ' · ' . $p['area'] . ', ' . $p['city']); ?></span>
+                <span class="gv-hero__kicker"><?php echo esc_html(gv_status_label($p['status']) . ' · ' . gv_where($p)); ?></span>
                 <h1><?php echo esc_html($p['name']); ?></h1>
                 <p><?php echo esc_html($p['tagline']); ?></p>
                 <?php $pr = gv_price_short($p); if ($pr) : ?><p class="gv-hero__price"><?php echo esc_html($pr); ?></p><?php endif; ?>

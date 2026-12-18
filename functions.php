@@ -6,7 +6,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('GV_VER', '2.1.0');
+define('GV_VER', '2.2.0');
 define('GV_PHONE', '+918088330330');
 define('GV_PHONE_TXT', '+91 80883 30330');
 define('GV_WA', '918069156374');
@@ -30,7 +30,7 @@ add_action('wp_enqueue_scripts', function () {
     wp_enqueue_script('gv-main', get_template_directory_uri() . '/assets/js/main.js', [], GV_VER, true);
     // Small list for the search box in the header.
     $list = array_map(function ($p) {
-        return ['n' => $p['name'], 'a' => $p['area'] . ', ' . $p['city'], 's' => gv_status_label($p['status']), 'u' => gv_url($p['slug']), 'i' => gv_img($p, 0, true)];
+        return ['n' => $p['name'], 'a' => gv_where($p), 's' => gv_status_label($p['status']), 'u' => gv_url($p['slug']), 'i' => gv_img($p, 0, true)];
     }, gv_projects());
     wp_add_inline_script('gv-main', 'window.GV_PROJECTS=' . wp_json_encode($list) . ';', 'before');
 });
@@ -72,6 +72,10 @@ function gv_status_label($s) {
 function gv_cat_label($c) {
     $m = ['residential' => 'Residential', 'commercial' => 'Commercial', 'land' => 'Plots & Land', 'estate' => 'Estate & Resort'];
     return isset($m[$c]) ? $m[$c] : ucfirst($c);
+}
+// "Belagumba, Tumakuru" – no second city when the area already names it.
+function gv_where($p) {
+    return stripos($p['area'], $p['city']) !== false ? $p['area'] : $p['area'] . ', ' . $p['city'];
 }
 function gv_wa_link($text = '') {
     return 'https://wa.me/' . GV_WA . ($text ? '?text=' . rawurlencode($text) : '');
@@ -321,6 +325,7 @@ function gv_card($p) {
         <a class="gv-card__img" href="<?php echo esc_url($url); ?>" tabindex="-1">
             <?php if ($img) : ?><img src="<?php echo esc_url($img); ?>" alt="<?php echo esc_attr($p['name']); ?>" loading="lazy">
             <?php else : ?><span class="gv-card__ph"><img src="<?php echo esc_url(get_template_directory_uri() . '/assets/img/logo.png'); ?>" alt="" loading="lazy"><b><?php echo esc_html($p['area']); ?></b><i><?php echo esc_html($p['status'] === 'upcoming' ? 'Launching soon' : 'Photos coming soon'); ?></i></span><?php endif; ?>
+            <?php if (!empty($p['ai'])) : ?><span class="gv-card__ai">Representative image</span><?php endif; ?>
             <span class="gv-ribbon gv-ribbon--<?php echo esc_attr($p['status']); ?>"><?php echo esc_html(gv_status_label($p['status'])); ?></span>
             <?php if ($p['handover'] && $p['handover'] !== 'Delivered') : ?><span class="gv-card__hand"><?php echo esc_html($p['handover']); ?></span><?php endif; ?>
         </a>
@@ -328,7 +333,7 @@ function gv_card($p) {
             <h3 class="gv-card__name"><a href="<?php echo esc_url($url); ?>"><?php echo esc_html($p['name']); ?></a></h3>
             <p class="gv-card__price"><?php echo esc_html($price ?: ($p['handover'] === 'Delivered' ? 'Delivered & handed over' : 'Price on request')); ?></p>
             <ul class="gv-card__meta">
-                <li><?php echo gv_icon('pin'); ?> <?php echo esc_html($p['area'] . ', ' . $p['city']); ?></li>
+                <li><?php echo gv_icon('pin'); ?> <?php echo esc_html(gv_where($p)); ?></li>
                 <li><?php echo gv_icon('home'); ?> <?php echo esc_html($p['config'] ?: ($p['bhk'] ? implode(', ', $p['bhk']) : $p['type'])); ?></li>
             </ul>
             <div class="gv-card__actions">

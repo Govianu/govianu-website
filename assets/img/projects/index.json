@@ -624,5 +624,85 @@
    "w": 1122,
    "h": 393
   }
+ ],
+ "antharasanahalli-plots": [
+  {
+   "f": "1.jpg",
+   "w": 1280,
+   "h": 720,
+   "ai": true
+  }
+ ],
+ "jaganathapura-land": [
+  {
+   "f": "1.jpg",
+   "w": 1280,
+   "h": 720,
+   "ai": true
+  }
+ ],
+ "satyamangala-land": [
+  {
+   "f": "1.jpg",
+   "w": 1280,
+   "h": 720,
+   "ai": true
+  }
+ ],
+ "namada-chilume": [
+  {
+   "f": "1.jpg",
+   "w": 1280,
+   "h": 720,
+   "ai": true
+  }
+ ],
+ "balegowda-palya": [
+  {
+   "f": "1.jpg",
+   "w": 1280,
+   "h": 720,
+   "ai": true
+  }
+ ],
+ "sahakar-nagar": [
+  {
+   "f": "1.jpg",
+   "w": 1280,
+   "h": 720,
+   "ai": true
+  }
+ ],
+ "nishanth": [
+  {
+   "f": "1.jpg",
+   "w": 1280,
+   "h": 720,
+   "ai": true
+  }
+ ],
+ "yelahanka-chowdeshwari": [
+  {
+   "f": "1.jpg",
+   "w": 1280,
+   "h": 720,
+   "ai": true
+  }
+ ],
+ "amruthahalli": [
+  {
+   "f": "1.jpg",
+   "w": 1280,
+   "h": 720,
+   "ai": true
+  }
+ ],
+ "davangere-kundavada": [
+  {
+   "f": "1.jpg",
+   "w": 1280,
+   "h": 720,
+   "ai": true
+  }
  ]
 }
