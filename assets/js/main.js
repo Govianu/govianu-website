@@ -274,6 +274,25 @@
         closeModal(); lbClose(); searchOpen(false); drawerOpen(false);
     });
 
+    /* Brochure form: the PDF opens in a new tab; this tab says thank you */
+    $$('.js-bro').forEach(function (f) {
+        on(f, 'submit', function () {
+            var ok = $('.gv-form__ok', f), err = $('.gv-form__err', f);
+            if (err) err.hidden = true;
+            if (f.dataset.file === '1' && ok) setTimeout(function () { ok.hidden = false; }, 300);
+        });
+    });
+    var bres = /^#brochure-(sent|error)$/.exec(location.hash);
+    if (bres) {
+        var bf = $('.js-bro');
+        if (bf) {
+            var bm = $(bres[1] === 'sent' ? '.gv-form__ok' : '.gv-form__err', bf);
+            if (bm) bm.hidden = false;
+            var bs = $('#brochure'); if (bs) bs.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        history.replaceState(null, '', location.pathname);
+    }
+
     /* After sending an enquiry the page comes back with #enquiry-sent / #enquiry-error */
     var res = /^#enquiry-(sent|error)$/.exec(location.hash);
     if (res) {

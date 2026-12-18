@@ -19,7 +19,7 @@
         </nav>
         <div class="gv-header__tools">
             <div class="gv-callus">
-                <a class="gv-callus__main" href="tel:<?php echo esc_attr(GV_PHONE); ?>">CALL US</a>
+                <a class="gv-callus__main" href="tel:<?php echo esc_attr(GV_PHONE); ?>">CALL US<small><?php echo esc_html(GV_PHONE_TXT); ?></small></a>
                 <button type="button" class="gv-callus__toggle" aria-label="More contact options" aria-expanded="false"><?php echo gv_icon('chev'); ?></button>
                 <div class="gv-callus__menu">
                     <a href="tel:<?php echo esc_attr(GV_PHONE); ?>"><?php echo gv_icon('phone'); ?><span><small>Sales enquiries</small><?php echo esc_html(GV_PHONE_TXT); ?></span></a>

@@ -13,6 +13,7 @@ $tabs = ['overview' => 'Overview'];
 if ($n) $tabs['gallery'] = 'Gallery';
 if ($p['highlights']) $tabs['amenities'] = 'Amenities';
 $tabs['location'] = 'Location';
+$tabs['brochure'] = 'Brochure';
 ?>
 <?php if ($n) : gv_hero(gv_project_slides($p)); else : ?>
 <section class="gv-phero<?php echo $n ? '' : ' gv-phero--plain'; ?>">
@@ -97,6 +98,8 @@ $tabs['location'] = 'Location';
             <?php if ($p['map']) : ?><p><a class="gv-btn gv-btn--outline" href="<?php echo esc_url($p['map']); ?>" target="_blank" rel="noopener"><?php echo gv_icon('pin'); ?> Open in Google Maps</a></p><?php endif; ?>
         </section>
 
+        <?php echo gv_brochure_block($p); ?>
+
         <?php if ($p['price']) : ?><p class="gv-note">Prices as listed; availability and the final price are confirmed by our sales team.</p><?php endif; ?>
     </div>
 
@@ -104,7 +107,7 @@ $tabs['location'] = 'Location';
         <div class="gv-pside__sticky">
             <?php echo gv_enquiry_form($p['slug'], 'enquire', 'Interested in ' . $p['name'] . '?'); ?>
             <div class="gv-pside__quick">
-                <a class="gv-btn gv-btn--dark" href="tel:<?php echo esc_attr(GV_PHONE); ?>"><?php echo gv_icon('phone'); ?> Call us</a>
+                <a class="gv-btn gv-btn--dark" href="tel:<?php echo esc_attr(GV_PHONE); ?>"><?php echo gv_icon('phone'); ?> Call <?php echo esc_html(GV_PHONE_TXT); ?></a>
                 <a class="gv-btn gv-btn--wa" href="<?php echo esc_url($wa); ?>" target="_blank" rel="noopener"><?php echo gv_icon('wa'); ?> WhatsApp</a>
             </div>
         </div>

@@ -478,3 +478,39 @@ body.gv-noscroll { overflow: hidden; }
 
 @media (max-width: 760px) { .gv-hero .gv-hero__title { font-size: 34px; } .gv-hero__text p { font-size: 17px; } }
 .gv-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Brochure tab */
+.gv-bro { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: start; }
+.gv-bro__sum { background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 26px; }
+.gv-bro__head { display: flex; gap: 20px; align-items: center; margin-bottom: 18px; }
+.gv-bro__head p { margin: 0; font-size: 16.5px; color: var(--ink-2); }
+.gv-bro__cover { position: relative; flex: none; width: 120px; height: 156px; border-radius: 10px; background: #2b2b2b center/cover no-repeat; box-shadow: 6px 8px 0 var(--gold), 0 10px 24px rgba(0,0,0,.18); }
+.gv-bro__badge { position: absolute; left: 8px; bottom: 8px; background: rgba(0,0,0,.72); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 3px 8px; border-radius: 4px; }
+.gv-bro__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.gv-bro__list li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
+.gv-bro__list .gv-ic { color: var(--gold); margin-top: 3px; flex: none; }
+.gv-bro__form { grid-template-columns: 1fr; padding: 26px; }
+.gv-bro__form .gv-form__title { margin: 0; font-size: 22px; }
+.gv-bro__form .gv-form__note { margin: -6px 0 2px; color: var(--muted); font-size: 14.5px; }
+@media (max-width: 1024px) { .gv-bro { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .gv-bro__head { flex-direction: column; align-items: flex-start; } }
+
+/* Call button shows the number */
+.gv-callus__main small { font-weight: 600; font-size: 15px; margin-left: 6px; letter-spacing: .02em; }
+@media (max-width: 1200px) { .gv-callus__main small { display: none; } }
+
+/* Older pages built in the page builder (Investors, JV etc.): bright, light and tidy */
+.gv-content .vc_row-has-fill, .gv-content .vc_section-has-fill, .gv-content .vc_row[class*="vc_custom_"], .gv-content .vc_section[class*="vc_custom_"] { background: #fff !important; color: var(--ink) !important; }
+.gv-content .vc_section-has-fill + .vc_row-full-width + .vc_row-has-fill, .gv-content .vc_row-has-fill:nth-of-type(even) { background: #faf7f0 !important; }
+.gv-content .vc_row-has-fill, .gv-content .vc_section-has-fill { padding: 48px 28px !important; border-radius: 20px; margin: 0 0 28px !important; left: auto !important; width: auto !important; }
+.gv-content .wpb_text_column, .gv-content .wpb_text_column p, .gv-content .wpb_text_column li, .gv-content .vc_row-has-fill p, .gv-content .vc_row-has-fill li { color: var(--ink-2) !important; text-align: left !important; font-size: 16px; line-height: 1.7; }
+.gv-content .vc_custom_heading, .gv-content h2.vc_custom_heading { color: var(--ink) !important; font-weight: 700; }
+.gv-content .wpb_text_column h3, .gv-content .wpb_text_column h3 span, .gv-content [style*="b5995a"], .gv-content [style*="B5995A"] { color: #9a7428 !important; }
+.gv-content .wpb_text_column h3 { font-size: 20px; margin: 0 0 10px; text-align: left !important; }
+.gv-content .wpb_text_column { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px; box-shadow: 0 6px 20px rgba(0,0,0,.05); margin-bottom: 18px !important; }
+.gv-content .wpb_text_column ul { list-style: none; padding: 0; margin: 0 0 8px; }
+.gv-content .wpb_text_column ul li { position: relative; padding-left: 26px; margin: 6px 0; }
+.gv-content .wpb_text_column ul li::before { content: ''; position: absolute; left: 4px; top: .62em; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); }
+.gv-content blockquote { margin: 14px 0 0; padding: 12px 16px; background: #fff8e8; border-left: 4px solid var(--gold); border-radius: 8px; }
+.gv-content .vc_single_image-wrapper img { border-radius: 14px; }
+.gv-content ._3d-flip-book, .gv-content [class*="flipbook"], .gv-content [class*="flip-book"] { background: #f3efe6 !important; border-radius: 16px; }

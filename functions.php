@@ -6,7 +6,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('GV_VER', '2.5.0');
+define('GV_VER', '2.6.0');
 define('GV_PHONE', '+918088330330');
 define('GV_PHONE_TXT', '+91 80883 30330');
 define('GV_WA', '918069156374');
@@ -510,7 +510,7 @@ function gv_hero($slides) {
                 <?php if ($self) : ?>
                     <a class="gv-btn gv-btn--gold gv-btn--lg js-enquire" href="#enquire" data-project="<?php echo esc_attr($p['name']); ?>">Book a site visit</a>
                     <a class="gv-btn gv-btn--glass gv-btn--lg" href="<?php echo esc_url(gv_wa_link('Hi Govianu, I am interested in ' . $p['name'] . ' (' . $p['area'] . '). Please share details.')); ?>" target="_blank" rel="noopener"><?php echo gv_icon('wa'); ?> WhatsApp</a>
-                    <a class="gv-btn gv-btn--glass gv-btn--lg" href="tel:<?php echo esc_attr(GV_PHONE); ?>"><?php echo gv_icon('phone'); ?> Call</a>
+                    <a class="gv-btn gv-btn--glass gv-btn--lg" href="tel:<?php echo esc_attr(GV_PHONE); ?>"><?php echo gv_icon('phone'); ?> Call <?php echo esc_html(GV_PHONE_TXT); ?></a>
                 <?php else : ?>
                     <a class="gv-btn gv-btn--gold gv-btn--lg" href="<?php echo esc_url(gv_url($p['slug'])); ?>">Explore project <?php echo gv_icon('arrow'); ?></a>
                     <a class="gv-btn gv-btn--glass gv-btn--lg js-enquire" href="#enquire" data-project="<?php echo esc_attr($p['name']); ?>">Book a site visit</a>
@@ -529,3 +529,110 @@ function gv_hero($slides) {
 </section>
     <?php
 }
+
+
+/* ---------- Brochures: summary on the page, full PDF after name / mobile / email ---------- */
+function gv_brochure_block($p) {
+    $b = isset($p['brochure']) ? $p['brochure'] : null;
+    $has = $b && !empty($b['id']);
+    $intro = $b && !empty($b['intro']) ? $b['intro'] : 'The brochure has the plans, specifications and location details of ' . $p['name'] . '.';
+    $points = $b && !empty($b['points']) ? $b['points'] : array_slice(array_merge($p['highlights'], $p['facts']), 0, 5);
+    $img = gv_img($p, 0, true);
+    ob_start(); ?>
+<section class="gv-block" id="brochure">
+    <p class="gv-eyebrow">Brochure</p>
+    <h2>Project brochure</h2>
+    <div class="gv-bro">
+        <div class="gv-bro__sum">
+            <div class="gv-bro__head">
+                <div class="gv-bro__cover"<?php if ($img) : ?> style="background-image:url('<?php echo esc_url($img); ?>')"<?php endif; ?>>
+                    <span class="gv-bro__badge">PDF<?php echo $has && !empty($b['pages']) ? ' · ' . (int) $b['pages'] . ' pages' : ''; ?></span>
+                </div>
+                <p><?php echo esc_html($intro); ?></p>
+            </div>
+            <?php if ($points) : ?>
+            <ul class="gv-bro__list">
+                <?php foreach ($points as $pt) : ?><li><?php echo gv_icon('check'); ?><span><?php echo esc_html($pt); ?></span></li><?php endforeach; ?>
+            </ul>
+            <?php endif; ?>
+        </div>
+        <form class="gv-form gv-bro__form js-bro" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>"<?php echo $has ? ' target="_blank"' : ''; ?> data-file="<?php echo $has ? '1' : '0'; ?>">
+            <h3 class="gv-form__title">Get the full brochure</h3>
+            <p class="gv-form__note"><?php echo $has ? 'Share your details and the brochure opens straight away.' : 'Share your details and our team will send you the brochure.'; ?></p>
+            <input type="hidden" name="action" value="govianu_brochure">
+            <input type="hidden" name="gv_slug" value="<?php echo esc_attr($p['slug']); ?>">
+            <input type="hidden" name="back" value="<?php echo esc_url(gv_url($p['slug'])); ?>">
+            <input type="hidden" name="t" value="<?php echo (int) time(); ?>">
+            <label class="gv-hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            <label class="gv-form__full"><span>Name</span><input type="text" name="gv_name" required maxlength="80" autocomplete="name"></label>
+            <label><span>Mobile</span><input type="tel" name="gv_phone" required pattern="[0-9+ ]{10,15}" maxlength="15" autocomplete="tel"></label>
+            <label><span>Email</span><input type="email" name="gv_email" required maxlength="120" autocomplete="email"></label>
+            <button type="submit" class="gv-btn gv-btn--gold"><?php echo gv_icon('arrow'); ?> <?php echo $has ? 'Download brochure' : 'Send me the brochure'; ?></button>
+            <p class="gv-form__ok" hidden><?php echo $has ? 'Thank you – the brochure is opening in a new tab.' : 'Thank you – our team will send you the brochure shortly.'; ?></p>
+            <p class="gv-form__err" hidden>Please check your name, mobile and email and try again.</p>
+        </form>
+    </div>
+</section>
+    <?php
+    return ob_get_clean();
+}
+function gv_handle_brochure() {
+    $slug = sanitize_key(wp_unslash($_POST['gv_slug'] ?? ''));
+    $p = $slug ? gv_project($slug) : null;
+    $back = $p ? gv_url($p['slug']) : home_url('/');
+    $go = function ($state) use ($back) { wp_safe_redirect($back . '#brochure-' . $state, 303); exit; };
+    $t = isset($_POST['t']) ? (int) $_POST['t'] : 0;
+    if (!$p || !empty($_POST['website']) || ($t && time() - $t < 3)) $go('sent');
+
+    $name = sanitize_text_field(wp_unslash($_POST['gv_name'] ?? ''));
+    $phone = preg_replace('/[^0-9+]/', '', wp_unslash($_POST['gv_phone'] ?? ''));
+    $email = sanitize_email(wp_unslash($_POST['gv_email'] ?? ''));
+    $digits = preg_replace('/\D/', '', $phone);
+    if ($name === '' || strlen($digits) < 10 || strlen($digits) > 13 || !is_email($email)) $go('error');
+
+    $ip = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '';
+    $key = 'gv_bro_' . md5($ip);
+    $n = (int) get_transient($key);
+    $spam = $n >= 10;
+    set_transient($key, $n + 1, HOUR_IN_SECONDS);
+
+    $has = !empty($p['brochure']['id']);
+    if (!$spam) {
+        $body = implode("\n", [
+            'Brochure ' . ($has ? 'downloaded' : 'requested (no PDF on the site yet – please send it)'),
+            'Name: ' . $name,
+            'Mobile: ' . $phone,
+            'Email: ' . $email,
+            'Project: ' . $p['name'],
+            'Page: ' . gv_url($p['slug']),
+            'Time: ' . wp_date('d M Y, h:i A'),
+        ]);
+        $id = wp_insert_post([
+            'post_type' => 'gv_enquiry', 'post_status' => 'private',
+            'post_title' => 'Brochure – ' . $name . ' – ' . $phone . ' – ' . $p['name'],
+            'post_content' => $body,
+        ]);
+        if ($id && !is_wp_error($id)) {
+            update_post_meta($id, 'gv_phone', $phone);
+            update_post_meta($id, 'gv_email', $email);
+            update_post_meta($id, 'gv_project', $p['slug']);
+            update_post_meta($id, 'gv_kind', 'brochure');
+        }
+        wp_mail(GV_EMAIL, 'Brochure ' . ($has ? 'download' : 'request') . ': ' . $name . ' – ' . $p['name'], $body, ['Content-Type: text/plain; charset=UTF-8', 'Reply-To: ' . $name . ' <' . $email . '>']);
+    }
+    if ($has) {
+        wp_redirect('https://drive.google.com/file/d/' . rawurlencode($p['brochure']['id']) . '/view', 303);
+        exit;
+    }
+    $go('sent');
+}
+add_action('admin_post_nopriv_govianu_brochure', 'gv_handle_brochure');
+add_action('admin_post_govianu_brochure', 'gv_handle_brochure');
+
+/* Projects that were merged keep their old address working */
+add_action('template_redirect', function () {
+    $slug = get_query_var('gv_project');
+    if (!$slug || gv_project($slug)) return;
+    $moved = isset(gv_data()['moved']) ? gv_data()['moved'] : [];
+    if (isset($moved[$slug])) { wp_safe_redirect(gv_url($moved[$slug]), 301); exit; }
+}, 2);

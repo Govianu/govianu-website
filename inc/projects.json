@@ -38,7 +38,11 @@
     "1.jpg",
     "2.jpg",
     "3.jpg"
-   ]
+   ],
+   "brochure": {
+    "id": "1McbS1ok0r_azM82nybAr46gIkd7SnFU6",
+    "pages": 14
+   }
   },
   {
    "slug": "gm-govianu",
@@ -94,7 +98,11 @@
     "3.jpg",
     "4.jpg",
     "5.jpg"
-   ]
+   ],
+   "brochure": {
+    "id": "1Q1epN3NBLJ260nhDsdcT7dCxXZoBYf_w",
+    "pages": 12
+   }
   },
   {
    "slug": "nakshathra",
@@ -142,10 +150,12 @@
    "pmin": 0,
    "pmax": 0,
    "images": [
-    "1.jpg",
-    "2.jpg",
-    "3.jpg"
-   ]
+    "1.jpg"
+   ],
+   "brochure": {
+    "id": "1mc1TwXux8byVuWipU8kcB0pWWPl7BVMi",
+    "pages": 8
+   }
   },
   {
    "slug": "earthis",
@@ -202,7 +212,11 @@
     "1.jpg",
     "2.jpg",
     "3.jpg"
-   ]
+   ],
+   "brochure": {
+    "id": "1zKUD7e2oTt7qkmzT7Jf3fKd3GaDZlIvi",
+    "pages": 8
+   }
   },
   {
    "slug": "gokulam",
@@ -252,7 +266,11 @@
    "images": [
     "1.jpg",
     "2.jpg"
-   ]
+   ],
+   "brochure": {
+    "id": "1ohi-YuBrMcXaJfIKOyGnuib7BKoFKLrr",
+    "pages": 8
+   }
   },
   {
    "slug": "gd21",
@@ -297,7 +315,20 @@
    "pmax": 315,
    "images": [
     "1.jpg"
-   ]
+   ],
+   "brochure": {
+    "id": "1s4i4LgcaA9fXVQeQXwP9rrzgAsNWU1Nn",
+    "pages": 9,
+    "intro": "GD21 is a boutique collection of just eight 3 BHK residences in Dollars Colony, North Bengaluru.",
+    "points": [
+     "Only 8 homes, each a 2,100 sq ft 3 BHK",
+     "OC/CC approved project",
+     "Vastu-aligned layouts with natural light and ventilation",
+     "Lift, common-area power backup and covered car parking",
+     "CCTV surveillance and 24/7 water supply",
+     "Low-density, private community"
+    ]
+   }
   },
   {
    "slug": "sampigehalli",
@@ -338,18 +369,30 @@
    "images": [
     "1.jpg",
     "2.jpg"
-   ]
+   ],
+   "brochure": {
+    "id": "1KlFPiWlr98syiwqmmmfLGUolIBz7inWC",
+    "pages": 12,
+    "intro": "A pre-launch project of 60 premium 2 & 3 BHK apartments at Sampigehalli, Yelahanka, Bengaluru.",
+    "points": [
+     "60 apartments on parking + 4 floors, 35,000 sq ft land",
+     "2 BHK 1,100 sq ft and 3 BHK 1,800 sq ft",
+     "Pre-launch price ₹9,000 / sq ft",
+     "Base price ₹99 Lakh (2 BHK) and ₹1.62 Cr (3 BHK), charges extra",
+     "Swimming pool, gym and visitors' lounge"
+    ]
+   }
   },
   {
-   "slug": "bilvanth",
-   "name": "Govianu Bilvanth",
+   "slug": "yeshwanthpur",
+   "name": "Govianu Yeshwanthpur",
    "tagline": "Boutique homes, Yeshwanthpur",
    "status": "ongoing",
    "cat": "residential",
    "city": "Bengaluru",
    "area": "Yeshwanthpur",
    "address": "Yeshwanthpur, Bengaluru",
-   "map": "",
+   "map": "https://maps.app.goo.gl/dKy5QkhJ5ewdJs6UA",
    "type": "Boutique premium apartments – coming soon",
    "config": "2 & 3 BHK",
    "price": "Early-bird price to be announced",
@@ -385,8 +428,21 @@
    "images": [
     "1.jpg",
     "2.jpg",
-    "3.jpg"
-   ]
+    "3.jpg",
+    "4.jpg"
+   ],
+   "brochure": {
+    "id": "1ZmWVrmWni6QQbxxwxq-X40CpLfZScELD",
+    "pages": 5,
+    "intro": "Modern residential apartments on a 7,200 sq ft land parcel in Yeshwanthpur, Bengaluru.",
+    "points": [
+     "Lift access to all floors, spacious balconies and sit-outs",
+     "Close to Namma Metro and Yeshwanthpur Junction",
+     "Easy access to Tumkur Road and Outer Ring Road",
+     "Gated entrance, 24x7 CCTV and round-the-clock security",
+     "Rainwater harvesting and 24x7 water supply"
+    ]
+   }
   },
   {
    "slug": "cunningham",
@@ -437,7 +493,11 @@
     "3.jpg",
     "4.jpg"
    ],
-   "lowres": true
+   "lowres": true,
+   "brochure": {
+    "id": "19QinkB7OWQgTkEj1dJOjy447nrpvRkGu",
+    "pages": 8
+   }
   },
   {
    "slug": "grace-garden",
@@ -487,7 +547,11 @@
     "3.jpg",
     "4.jpg",
     "5.jpg"
-   ]
+   ],
+   "brochure": {
+    "id": "1ExiOZj4-u9Hz6OyPA5difLKvwDrLkm7z",
+    "pages": 8
+   }
   },
   {
    "slug": "jodidhar-atlantis",
@@ -541,7 +605,20 @@
     "2.jpg",
     "3.jpg",
     "4.jpg"
-   ]
+   ],
+   "brochure": {
+    "id": "17QHlBsTiT5EQ_Ms1QtLaolbHj8c-5e7V",
+    "pages": 8,
+    "intro": "A high-rise residential project on 1 acre in Sahakar Nagar, Bengaluru, surrounded by 200 acres of green landscape.",
+    "points": [
+     "88 flats across 10 floors on a 60 ft road",
+     "75% open space, no common walls",
+     "100% Vastu compliant, teak wood main doors, spacious balconies",
+     "Rainwater harvesting and sewage treatment plant",
+     "24x7 Cauvery and borewell water, jogging track",
+     "Covered basement and open parking"
+    ]
+   }
   },
   {
    "slug": "bougainvilla",
@@ -591,7 +668,20 @@
     "1.jpg",
     "2.jpg",
     "3.jpg"
-   ]
+   ],
+   "brochure": {
+    "id": "1q4qqxscwt2ifFFv51wUPgJ4F2PMCwvcS",
+    "pages": 8,
+    "intro": "A boutique corner residential project in Bengaluru, opposite Dollar's Colony park and surrounded by green trees.",
+    "points": [
+     "4 floors, road-facing flats with only 2 units per floor",
+     "Spacious balconies overlooking the park",
+     "Semi-furnished: Grohe fixtures, Italian acrylic kitchen, sliding wardrobes, LED lighting",
+     "100% Vastu compliant, no common walls on 3 sides",
+     "Teak wood main doors and stainless steel lifts",
+     "Cauvery and borewell water, 100% power backup, covered parking"
+    ]
+   }
   },
   {
    "slug": "parkview",
@@ -637,7 +727,19 @@
     "1.jpg",
     "2.jpg",
     "3.jpg"
-   ]
+   ],
+   "brochure": {
+    "id": "1jehvdYrHExcwgrmMgAP4JS7lefWiRYp7",
+    "pages": 8,
+    "intro": "Govianu Parkview is a boutique project of 3 BHK homes in Yelahanka New Town, bordering a sprawling park.",
+    "points": [
+     "Only 3 flats, one per floor, on parking + 3 floors",
+     "Family room overlooks the adjoining park",
+     "Ample natural light and ventilation",
+     "100% Vastu compliant, teak wood main doors",
+     "Covered car parking"
+    ]
+   }
   },
   {
    "slug": "sangam",
@@ -683,7 +785,11 @@
    "images": [
     "1.jpg",
     "2.jpg"
-   ]
+   ],
+   "brochure": {
+    "id": "1Y9B34pZ1Ijba7IePiquWXNU98A_13Cds",
+    "pages": 8
+   }
   },
   {
    "slug": "g3240",
@@ -758,7 +864,11 @@
     "2.jpg",
     "3.jpg"
    ],
-   "lowres": true
+   "lowres": true,
+   "brochure": {
+    "id": "15idqZoFyzt6pYANc7qC54nKPBhuTEdDy",
+    "pages": 8
+   }
   },
   {
    "slug": "ace-grand",
@@ -799,7 +909,11 @@
     "1.jpg",
     "2.jpg",
     "3.jpg"
-   ]
+   ],
+   "brochure": {
+    "id": "1xgTM7toNs4c1xpFxvTnMOO6W_i9PBeRr",
+    "pages": 8
+   }
   },
   {
    "slug": "gurikar-luxuria",
@@ -845,7 +959,20 @@
     "1.jpg",
     "2.jpg",
     "3.jpg"
-   ]
+   ],
+   "brochure": {
+    "id": "1EqdMe5dun3eLB-3QtItjjXJKnl4GpabI",
+    "pages": 8,
+    "intro": "Spacious, naturally ventilated 2, 3 & 4 BHK homes on half an acre in Mysore, with Chamundi Hills in the distance.",
+    "points": [
+     "40 flats across 4 floors on a 100 ft road",
+     "75% open space, no common walls, greenery on three sides",
+     "Swimming pool, gym, club house, jogging track and kids' play area",
+     "100% Vastu compliant, teak wood main doors",
+     "Sewage treatment plant, rainwater harvesting, 24x7 water",
+     "Covered basement and open parking"
+    ]
+   }
   },
   {
    "slug": "crescent",
@@ -903,7 +1030,20 @@
     "1.jpg",
     "2.jpg",
     "3.jpg"
-   ]
+   ],
+   "brochure": {
+    "id": "1-LBFnpjvA-P_akHEZRRG3xMgbE_X1dbU",
+    "pages": 6,
+    "intro": "Madre Divina is an exclusive RERA-approved boutique residence of four 4 BHK homes in Judicial Layout, Bengaluru.",
+    "points": [
+     "Just 4 homes, one per floor, on parking + 4 floors",
+     "100% Vaastu compliant with natural cross-ventilation",
+     "Teak wood main doors, UPVC windows, Grohe fixtures",
+     "Automatic lifts, 100% DG backup, covered car park",
+     "Gym, garden, jogging track and children's play area",
+     "Near Aster CMI Hospital, Galleria Mall and Bellary Road"
+    ]
+   }
   },
   {
    "slug": "margosa",
@@ -1093,7 +1233,18 @@
     "2.jpg",
     "3.jpg",
     "4.jpg"
-   ]
+   ],
+   "brochure": {
+    "id": "1yVTAH-b-4xMPx0Nr9kN7Tchvy7Ld6Kzj",
+    "pages": 10,
+    "intro": "A boutique project of only 8 premium 3 BHK homes on Dr. Rajkumar Road, Rajajinagar, Bengaluru.",
+    "points": [
+     "8 premium 3 BHKs of 1,800 – 2,000 sq ft",
+     "G+3 floors on a 4,896 sq ft plot",
+     "Close to MKK Road Metro Station",
+     "Near the CBD, premium schools and major hospitals"
+    ]
+   }
   },
   {
    "slug": "smart-studio-yelahanka",
@@ -1177,7 +1328,19 @@
     "1.jpg",
     "2.jpg",
     "3.jpg"
-   ]
+   ],
+   "brochure": {
+    "id": "1jpWQzHUAVz6VnJcmG3edFk2s498RNR6N",
+    "pages": 12,
+    "intro": "A pre-launch boutique community of 48 premium 2 & 3 BHK apartments in Srirampura, BEML Nagar, Mysore.",
+    "points": [
+     "48 apartments on stilt + 4 floors, 22,000 sq ft site",
+     "2 BHK 1,210 sq ft and 3 BHK 1,800 sq ft",
+     "₹8,999 / sq ft base price plus government charges",
+     "15 ft open setback on all four sides",
+     "400 m from Christ College, near Vivekananda Circle Ring Road"
+    ]
+   }
   },
   {
    "slug": "davangere",
@@ -1216,7 +1379,19 @@
    "pmax": 0,
    "images": [
     "1.jpg"
-   ]
+   ],
+   "brochure": {
+    "id": "131GXFFfXHRGnuPDySCjpC1C62uTgRRe7",
+    "pages": 8,
+    "intro": "An upcoming community of premium 2 & 3 BHK apartments on 2 acres in Davangere, Karnataka.",
+    "points": [
+     "2 acres (87,120 sq ft) of land",
+     "Spacious 2 & 3 BHK apartments",
+     "Swimming pool, gym, kids' play area, jogging track and community hall",
+     "Davangere is a Smart City on NH-48, the Bengaluru–Pune corridor",
+     "Launch details, floor plans and pricing coming soon"
+    ]
+   }
   },
   {
    "slug": "belagumba-plots",
@@ -1255,7 +1430,19 @@
    "pmax": 51,
    "images": [
     "1.jpg"
-   ]
+   ],
+   "brochure": {
+    "id": "158RjHeEH1qat7e8te5tPwKphSjimrC23",
+    "pages": 6,
+    "intro": "Sri Sai Layout, a TUDA-approved residential layout at Belagumba on the edge of Tumakuru, just 600 m from NH-4.",
+    "points": [
+     "3 sites available, 700 – 1,280 sq ft",
+     "Includes a 1,280 sq ft corner plot (south + west)",
+     "Market rate ₹4,000 / sq ft",
+     "Tarred internal roads, electricity lines and demarcated plots in place",
+     "Direct road link to Tumakuru city and the Bengaluru corridor"
+    ]
+   }
   },
   {
    "slug": "antharasanahalli-plots",
@@ -1290,7 +1477,19 @@
    "images": [
     "1.jpg"
    ],
-   "ai": true
+   "ai": true,
+   "brochure": {
+    "id": "1AjUa2eoTxim-o9mwilxQRj5uvMGpVqPM",
+    "pages": 2,
+    "intro": "A TUDA-approved residential plotted layout at Antharasanahalli, Tumkur, with a few sites still open for booking.",
+    "points": [
+     "5 of 19 sites available",
+     "Site sizes from 780 – 4,655 sq ft, including 30 x 40 ft plots",
+     "12 m main road and 9 m internal road",
+     "A-Khata / E-Khata documents available for verification",
+     "Suits an independent home, long-term investment or a larger build"
+    ]
+   }
   },
   {
    "slug": "jaganathapura-land",
@@ -1327,7 +1526,19 @@
    "images": [
     "1.jpg"
    ],
-   "ai": true
+   "ai": true,
+   "brochure": {
+    "id": "1ZYx-O0xurR9EF_kPa8IIJvYDv4GSv9wl",
+    "pages": 6,
+    "intro": "A single TUDA-approved 14,680 sq ft land parcel in Jaganathapura, Tumkur, 200 m from the NH-4 highway.",
+    "points": [
+     "14,680 sq ft TUDA-approved single site",
+     "Selling price ₹3,499 / sq ft (market price ₹4,000 / sq ft)",
+     "Faces a 12 m wide road",
+     "Suited for apartment projects or villa development",
+     "About 70 km from Bengaluru by highway"
+    ]
+   }
   },
   {
    "slug": "sahakar-nagar",
@@ -1349,37 +1560,6 @@
    "highlights": [],
    "nearby": [
     "Brigade Magnum – 2 min",
-    "Hebbal – 10 min",
-    "Manyata Tech Park – 15 min"
-   ],
-   "available": true,
-   "handover": "Under construction",
-   "bhk": [],
-   "pmin": 0,
-   "pmax": 0,
-   "images": [
-    "1.jpg"
-   ],
-   "ai": true
-  },
-  {
-   "slug": "nishanth",
-   "name": "Govianu Nishanth",
-   "tagline": "Boutique homes, Sahakar Nagar",
-   "status": "ongoing",
-   "cat": "residential",
-   "city": "Bengaluru",
-   "area": "Sahakar Nagar",
-   "address": "Sahakar Nagar, Bengaluru",
-   "map": "https://maps.app.goo.gl/c2GVd5nLfzzJBPR26",
-   "type": "Residential apartments",
-   "config": "",
-   "price": "Price on request",
-   "facts": [
-    "Off Airport Road, surrounded by greenery"
-   ],
-   "highlights": [],
-   "nearby": [
     "Hebbal – 10 min",
     "Manyata Tech Park – 15 min"
    ],
@@ -1480,35 +1660,19 @@
     "1.jpg",
     "2.jpg",
     "3.jpg"
-   ]
-  },
-  {
-   "slug": "yeshwanthpur",
-   "name": "Govianu Yeshwanthpur",
-   "tagline": "Upcoming project in Yeshwanthpur",
-   "status": "upcoming",
-   "cat": "residential",
-   "city": "Bengaluru",
-   "area": "Yeshwanthpur",
-   "address": "Yeshwanthpur, Bengaluru",
-   "map": "https://maps.app.goo.gl/dKy5QkhJ5ewdJs6UA",
-   "type": "Residential project – coming soon",
-   "config": "",
-   "price": "Price on request",
-   "facts": [
-    "Details coming soon – register your interest for first preference"
    ],
-   "highlights": [],
-   "nearby": [],
-   "available": true,
-   "handover": "Coming soon",
-   "bhk": [],
-   "pmin": 0,
-   "pmax": 0,
-   "images": [
-    "1.jpg",
-    "2.jpg"
-   ]
+   "brochure": {
+    "id": "1MqazD4s7w3TORy3pULd9l1oMMjqdKVmm",
+    "pages": 5,
+    "intro": "A boutique project of premium 3 BHK homes in Mathikere, between Malleshwaram, Yeshwanthpur and New BEL Road.",
+    "points": [
+     "3 BHK homes of about 1,800 sq ft",
+     "4,300 sq ft plot on a leafy residential street",
+     "Lift access and CCTV security",
+     "Yeshwanthpur Metro (Green Line) about 1.5 km away",
+     "Near IISc and the Ramaiah institutions"
+    ]
+   }
   },
   {
    "slug": "banashankari",
@@ -1536,7 +1700,20 @@
    "images": [
     "1.jpg",
     "2.jpg"
-   ]
+   ],
+   "brochure": {
+    "id": "1tAfVXwl9s6Gbd0XsppeRUQvZOX1nd2nP",
+    "pages": 6,
+    "intro": "A proposed modern residential apartment project on a 10,032 sq ft land parcel in Banashankari, South Bengaluru.",
+    "points": [
+     "Contemporary elevation with spacious, naturally ventilated homes",
+     "Close to Banashankari station on Namma Metro's Green Line",
+     "Quick access to Kanakapura Road, Outer Ring Road and NICE Road",
+     "Lift, power backup, car parking and 24x7 CCTV",
+     "Rainwater harvesting system",
+     "Jayanagar, JP Nagar and Basavanagudi minutes away"
+    ]
+   }
   },
   {
    "slug": "sarjapur",
@@ -1564,7 +1741,19 @@
    "images": [
     "1.jpg",
     "2.jpg"
-   ]
+   ],
+   "brochure": {
+    "id": "1laOdCkBZeu0A1gu8iYX00ZnKJM27Ht23",
+    "pages": 6,
+    "intro": "A proposed modern apartment project on a 9,256 sq ft land parcel at Ittangur, Sarjapur, East Bengaluru.",
+    "points": [
+     "Spacious, naturally ventilated homes with contemporary elevation",
+     "Close to the Sarjapur Road IT corridor",
+     "Easy reach to ORR tech parks, Bellandur, Whitefield and Electronic City",
+     "Proposed Namma Metro Red Line planned to end at Sarjapur",
+     "Lift, power backup, car parking and 24x7 CCTV"
+    ]
+   }
   },
   {
    "slug": "kengeri",
@@ -1593,7 +1782,20 @@
     "1.jpg",
     "2.jpg",
     "3.jpg"
-   ]
+   ],
+   "brochure": {
+    "id": "1olmAIqLicUwc4hUpJi5dJ-Djw_LenLo5",
+    "pages": 6,
+    "intro": "Modern residential apartments planned on a 16,000 sq ft land parcel in Kengeri, West Bengaluru.",
+    "points": [
+     "On the Namma Metro Purple Line and Mysuru Road",
+     "Close to NICE Road and Kengeri Railway Station",
+     "RV College of Engineering and Global Village Tech Park nearby",
+     "Lift, car parking, power backup and 24x7 CCTV",
+     "Rainwater harvesting",
+     "Floors and unit plans to be shared at pre-launch"
+    ]
+   }
   },
   {
    "slug": "yelahanka-chowdeshwari",
@@ -1651,7 +1853,20 @@
     "2.jpg",
     "3.jpg",
     "4.jpg"
-   ]
+   ],
+   "brochure": {
+    "id": "1ZZudew92CnCxTHGtJtSrs4ZdI1xGjeTT",
+    "pages": 8,
+    "intro": "Upcoming modern residential apartments on 15,452 sq ft of land in Parappana Agrahara, near Electronic City, Bengaluru.",
+    "points": [
+     "Contemporary elevation, quality construction by Govianu",
+     "Near Kudlu Gate, Singasandra and Hosa Road Yellow Line stations",
+     "Minutes from Electronic City and HSR Layout",
+     "Easy access to Hosur Road, NICE Road and Outer Ring Road",
+     "Lift, car parking, power backup, 24x7 CCTV and security",
+     "Rainwater harvesting"
+    ]
+   }
   },
   {
    "slug": "amruthahalli",
@@ -1708,7 +1923,20 @@
     "1.jpg",
     "2.jpg"
    ],
-   "lowres": true
+   "lowres": true,
+   "brochure": {
+    "id": "14bO_fZ9CT75R3zHcN6LtYjHl0OPiUoeQ",
+    "pages": 8,
+    "intro": "Upcoming modern studio apartments on a 14,392 sq ft land parcel in Kolar, on Bengaluru's eastern growth corridor.",
+    "points": [
+     "Smart, efficient studio layouts with contemporary design",
+     "Lift with power backup and CCTV security",
+     "Covered parking and rooftop terrace",
+     "24x7 borewell and sump water supply",
+     "Near the Bengaluru–Chennai Expressway, about 70 km from Bengaluru",
+     "Close to Narasapura, Vemagal and Malur industrial areas"
+    ]
+   }
   },
   {
    "slug": "davangere-kundavada",
@@ -1785,5 +2013,9 @@
   "svaasa",
   "gokulam",
   "grace-garden"
- ]
+ ],
+ "moved": {
+  "nishanth": "sahakar-nagar",
+  "bilvanth": "yeshwanthpur"
+ }
 }
