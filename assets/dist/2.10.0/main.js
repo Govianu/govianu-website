@@ -162,8 +162,8 @@
             $$('.gv-citytabs button', finder).forEach(function (b) { b.classList.toggle('is-on', b.dataset.city === st.city); });
             $$('.gv-filters select', finder).forEach(function (s) { s.value = st[s.dataset.f] || ''; });
             var av = $('.js-favail', finder); if (av) av.checked = st.avail;
-            $('.js-fcount', finder).textContent = n;
-            $('.js-fwhere', finder).textContent = st.city ? 'in ' + st.city : '';
+            var fc = $('.js-fcount', finder); if (fc) fc.textContent = n;
+            var fw = $('.js-fwhere', finder); if (fw) fw.textContent = st.city ? 'in ' + st.city : '';
             $('.gv-empty', finder).hidden = n > 0;
             var more = $('.js-fmore', finder); if (more) more.parentNode.hidden = n <= shown;
             if (fq && fq.value !== st.q && document.activeElement !== fq) fq.value = st.q;

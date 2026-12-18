@@ -636,3 +636,7 @@ body.gv-noscroll { overflow: hidden; }
 .gv-searchbtn .gv-ic { font-size: 18px; }
 @media (max-width: 1320px) { .gv-searchbtn span { display: none; } .gv-searchbtn { padding: 9px; } }
 .front-page .gv-finder, .home .gv-finder { padding-top: 56px; }
+
+/* 2.10: no chips / count bar – small gap above the cards */
+.gv-finder .gv-grid { margin-top: 8px; }
+.gv-is-projects .gv-finder { padding-top: 40px; }

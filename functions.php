@@ -6,7 +6,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('GV_VER', '2.9.0');
+define('GV_VER', '2.10.0');
 define('GV_PHONE', '+918088330330');
 define('GV_PHONE_TXT', '+91 80883 30330');
 define('GV_WA', '918069156374');
@@ -392,29 +392,18 @@ function gv_finder($init = '', $title = 'Find a Home That Fits Your Life') {
     foreach ($cities as $c => $s) if ($s === $init) $initCity = $c;
     $initStatus = in_array($init, ['ongoing', 'completed', 'upcoming'], true) ? $init : '';
     $initCat = in_array($init, ['residential', 'commercial', 'land', 'estate'], true) ? $init : '';
-    // Listing pages open on completed projects first (when there are any); visitors switch with the chips.
     if ($init && !$initStatus) {
-        foreach ($all as $p) {
-            if ($p['status'] !== 'completed') continue;
-            if (($initCat && $p['cat'] === $initCat) || ($initCity && $p['city'] === $initCity)) { $initStatus = 'completed'; break; }
-        }
+        $first = ['completed' => 0, 'ongoing' => 1, 'upcoming' => 2];
+        usort($all, function ($a, $b) use ($first) {
+            $x = $first[$a['status']] <=> $first[$b['status']];
+            if ($x) return $x;
+            return (count($b['images']) > 0) <=> (count($a['images']) > 0);
+        });
     }
  ?>
     <section class="gv-finder" id="projects" data-base="<?php echo esc_attr(gv_url()); ?>" data-city="<?php echo esc_attr($initCity); ?>" data-status="<?php echo esc_attr($initStatus); ?>" data-cat="<?php echo esc_attr($initCat); ?>">
         <div class="gv-wrap">
             <?php if ($title) : $ht = $init ? 'h1' : 'h2'; ?><<?php echo $ht; ?> class="gv-finder__title gv-reveal"><?php echo esc_html($title); ?></<?php echo $ht; ?>><?php endif; ?>
-            <?php if ($init) : ?>
-            <div class="gv-chips" role="tablist" aria-label="Project status">
-                <?php foreach (['completed' => 'Completed', 'ongoing' => 'Ongoing', 'upcoming' => 'Upcoming', '' => 'All'] as $k => $v) : ?>
-                    <button type="button" role="tab" data-status="<?php echo esc_attr($k); ?>"><?php echo esc_html($v); ?> <span class="js-chipn"></span></button>
-                <?php endforeach; ?>
-            </div>
-            <?php endif; ?>
-            <div class="gv-finder__bar">
-                <p><strong class="js-fcount"><?php echo count($all); ?></strong> projects <span class="js-fwhere"></span></p>
-                <label class="gv-switch"><input type="checkbox" class="js-favail"> <span></span> Available only</label>
-                <button type="button" class="gv-link js-freset" hidden>Show all</button>
-            </div>
             <div class="gv-grid js-fgrid">
                 <?php foreach ($all as $p) gv_card($p); ?>
             </div>
