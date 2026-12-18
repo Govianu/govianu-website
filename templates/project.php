@@ -17,7 +17,6 @@ $tabs['location'] = 'Location';
 <section class="gv-phero<?php echo $n ? '' : ' gv-phero--plain'; ?>">
     <?php if ($n) : ?><div class="gv-phero__bg" style="background-image:url('<?php echo esc_url(gv_img($p, 0)); ?>')"></div><?php endif; ?>
     <div class="gv-wrap gv-phero__in">
-        <p class="gv-crumbs"><a href="<?php echo esc_url(home_url('/')); ?>">Home</a> / <a href="<?php echo esc_url(gv_url()); ?>">Projects</a> / <?php echo esc_html($p['name']); ?></p>
         <span class="gv-ribbon gv-ribbon--<?php echo esc_attr($p['status']); ?>"><?php echo esc_html(gv_status_label($p['status']) . ($p['handover'] ? ' · ' . $p['handover'] : '')); ?></span>
         <h1><?php echo esc_html($p['name']); ?></h1>
         <p class="gv-phero__tag"><?php echo esc_html($p['tagline']); ?></p>

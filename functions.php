@@ -6,7 +6,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('GV_VER', '2.4.0');
+define('GV_VER', '2.4.1');
 define('GV_PHONE', '+918088330330');
 define('GV_PHONE_TXT', '+91 80883 30330');
 define('GV_WA', '918069156374');

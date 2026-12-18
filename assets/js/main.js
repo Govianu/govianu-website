@@ -78,7 +78,7 @@
     });
 
     /* Hero slider: slides right-to-left forever, like a carousel that never stops */
-    var heroEl = $('.gv-hero'), track = $('.gv-hero__track'), slides = $$('.gv-hero__slide'), n = slides.length, cur = 0, timer, dots = $('.gv-hero__nav'), HERO_MS = 5000;
+    var heroEl = $('.gv-hero'), track = $('.gv-hero__track'), slides = $$('.gv-hero__slide'), n = slides.length, cur = 0, timer, dots = $('.gv-hero__nav'), HERO_MS = 6000;
     if (heroEl && track && n > 1) {
         var clone = slides[0].cloneNode(true);
         clone.classList.remove('is-on'); clone.setAttribute('aria-hidden', 'true');
