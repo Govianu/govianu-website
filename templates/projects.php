@@ -7,11 +7,9 @@ $names = ['ongoing' => 'Ongoing projects', 'completed' => 'Completed projects', 
 foreach (gv_cities() as $c => $s) $names[$s] = 'Projects in ' . $c;
 $title = isset($names[$f]) ? $names[$f] : 'All projects';
 ?>
-<?php $hs = gv_hero_filter_slides($f);
-$cnt = $f ? count(array_filter(gv_data()['projects'], function ($p) use ($f) { $c = array_search($f, gv_cities(), true); return $c ? $p['city'] === $c : ($p['cat'] === $f || $p['status'] === $f); })) : count(gv_data()['projects']);
-gv_hero($hs, ['title' => $title, 'count' => $cnt]); ?>
+<?php gv_hero(gv_hero_filter_slides($f)); ?>
 
-<?php gv_finder($f, ''); ?>
+<?php gv_finder($f, $title); ?>
 
 <section class="gv-sec gv-contact">
     <div class="gv-wrap gv-contact__in">

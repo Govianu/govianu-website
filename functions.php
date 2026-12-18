@@ -6,7 +6,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('GV_VER', '2.3.0');
+define('GV_VER', '2.4.0');
 define('GV_PHONE', '+918088330330');
 define('GV_PHONE_TXT', '+91 80883 30330');
 define('GV_WA', '918069156374');
@@ -26,8 +26,8 @@ add_action('after_setup_theme', function () {
 
 add_action('wp_enqueue_scripts', function () {
     wp_enqueue_style('gv-fonts', 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&display=swap', [], null);
-    wp_enqueue_style('gv-main', get_template_directory_uri() . '/assets/css/main.css', [], GV_VER);
-    wp_enqueue_script('gv-main', get_template_directory_uri() . '/assets/js/main.js', [], GV_VER, true);
+    wp_enqueue_style('gv-main', get_template_directory_uri() . '/assets/dist/' . GV_VER . '/main.css', [], null);
+    wp_enqueue_script('gv-main', get_template_directory_uri() . '/assets/dist/' . GV_VER . '/main.js', [], null, true);
     // Small list for the search box in the header.
     $list = array_map(function ($p) {
         return ['n' => $p['name'], 'a' => gv_where($p), 's' => gv_status_label($p['status']), 'u' => gv_url($p['slug']), 'i' => gv_img($p, 0, true)];
@@ -370,7 +370,7 @@ function gv_finder($init = '', $title = 'Find a Home That Fits Your Life') {
     $prices = ['0-100' => 'Under ₹1 Cr', '100-200' => '₹1 – 2 Cr', '200-300' => '₹2 – 3 Cr', '300-500' => '₹3 – 5 Cr', '500-99999' => 'Above ₹5 Cr']; ?>
     <section class="gv-finder" id="projects" data-base="<?php echo esc_attr(gv_url()); ?>" data-city="<?php echo esc_attr($initCity); ?>" data-status="<?php echo esc_attr($initStatus); ?>" data-cat="<?php echo esc_attr($initCat); ?>">
         <div class="gv-wrap">
-            <?php if ($title) : ?><h2 class="gv-finder__title gv-reveal"><?php echo esc_html($title); ?></h2><?php endif; ?>
+            <?php if ($title) : $ht = $init ? 'h1' : 'h2'; ?><<?php echo $ht; ?> class="gv-finder__title gv-reveal"><?php echo esc_html($title); ?></<?php echo $ht; ?>><?php endif; ?>
             <div class="gv-finder__box gv-reveal">
                 <div class="gv-citytabs" role="tablist" aria-label="City">
                     <?php list($n, $av) = $count(''); ?>
@@ -440,14 +440,9 @@ function gv_hero_home_slides() {
         $img = $p ? gv_img($p, max(0, (int) $n - 1)) : '';
         if ($img) $out[] = [$p, $img];
     }
-    $seen = array_map(function ($s) { return $s[0]['slug']; }, $out);
-    foreach (gv_hero_filter_slides('', 12) as $s) {
-        if (count($out) >= 9) break;
-        if (empty($s[0]['ai']) && !in_array($s[0]['slug'], $seen, true)) { $out[] = $s; $seen[] = $s[0]['slug']; }
-    }
     return $out;
 }
-function gv_hero_filter_slides($f, $max = 8) {
+function gv_hero_filter_slides($f, $max = 6) {
     $city = '';
     foreach (gv_cities() as $c => $s) if ($s === $f) $city = $c;
     $list = array_values(array_filter(gv_data()['projects'], function ($p) use ($f, $city) {
@@ -476,27 +471,18 @@ function gv_hero_filter_slides($f, $max = 8) {
     }
     return $out ?: gv_hero_home_slides();
 }
-function gv_hero($slides, $page = null) {
-    $tag = $page ? 'h2' : 'h1';
+function gv_hero($slides) {
     $total = count($slides);
     ?>
-<section class="gv-hero<?php echo $page ? ' gv-hero--page' : ''; ?>" aria-label="Featured projects" aria-roledescription="carousel">
-    <?php if ($page) : ?>
-    <div class="gv-hero__page">
-        <div class="gv-wrap">
-            <p class="gv-crumbs"><a href="<?php echo esc_url(home_url('/')); ?>">Home</a> / <a href="<?php echo esc_url(gv_url()); ?>">Projects</a></p>
-            <h1><?php echo esc_html($page['title']); ?><?php if (!empty($page['count'])) : ?> <span><?php echo (int) $page['count']; ?> projects</span><?php endif; ?></h1>
-        </div>
-    </div>
-    <?php endif; ?>
+<section class="gv-hero" aria-label="Featured projects" aria-roledescription="carousel">
     <div class="gv-hero__track">
     <?php foreach ($slides as $i => $s) : list($p, $img) = $s; ?>
-        <div class="gv-hero__slide<?php echo $i === 0 ? ' is-on' : ''; ?>" aria-label="<?php echo esc_attr(($i + 1) . ' of ' . $total); ?>">
+        <div class="gv-hero__slide<?php echo $i === 0 ? ' is-on' : ''; ?>">
             <div class="gv-hero__bg" style="background-image:url('<?php echo esc_url($img); ?>')"></div>
             <a class="gv-hero__link" href="<?php echo esc_url(gv_url($p['slug'])); ?>" aria-label="<?php echo esc_attr($p['name']); ?>" tabindex="-1"></a>
             <div class="gv-wrap gv-hero__text">
                 <span class="gv-hero__kicker"><?php echo esc_html(gv_status_label($p['status']) . ' · ' . gv_where($p)); ?></span>
-                <<?php echo $tag; ?> class="gv-hero__title"><?php echo esc_html($p['name']); ?></<?php echo $tag; ?>>
+                <h2 class="gv-hero__title"><?php echo esc_html($p['name']); ?></h2>
                 <p><?php echo esc_html($p['tagline']); ?></p>
                 <?php $pr = gv_price_short($p); if ($pr) : ?><p class="gv-hero__price"><?php echo esc_html($pr); ?></p><?php endif; ?>
                 <div class="gv-hero__btns">
@@ -511,10 +497,7 @@ function gv_hero($slides, $page = null) {
     <?php if ($total > 1) : ?>
     <button type="button" class="gv-hero__arrow js-hero-prev" aria-label="Previous"><?php echo gv_icon('left'); ?></button>
     <button type="button" class="gv-hero__arrow js-hero-next" aria-label="Next"><?php echo gv_icon('right'); ?></button>
-    <div class="gv-hero__foot">
-        <span class="gv-hero__count"><b class="js-hero-cur">01</b> / <?php echo esc_html(str_pad((string) $total, 2, '0', STR_PAD_LEFT)); ?></span>
-        <div class="gv-hero__nav"></div>
-    </div>
+    <div class="gv-hero__nav"></div>
     <?php endif; ?>
 </section>
     <?php

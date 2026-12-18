@@ -77,36 +77,45 @@
         }
     });
 
-    /* Hero slider */
-    var heroEl = $('.gv-hero'), slides = $$('.gv-hero__slide'), cur = 0, timer, dots = $('.gv-hero__nav'), curEl = $('.js-hero-cur'), HERO_MS = 6000;
-    function show(i) {
-        if (!slides.length) return;
-        cur = (i + slides.length) % slides.length;
-        slides.forEach(function (s, k) { s.classList.toggle('is-on', k === cur); });
-        $$('button', dots).forEach(function (d, k) { d.classList.remove('is-on'); if (k === cur) { void d.offsetWidth; d.classList.add('is-on'); } });
-        if (curEl) curEl.textContent = (cur < 9 ? '0' : '') + (cur + 1);
-    }
-    function auto() { clearInterval(timer); timer = setInterval(function () { show(cur + 1); }, HERO_MS); }
-    if (slides.length > 1) {
-        heroEl.style.setProperty('--gv-hero-ms', HERO_MS + 'ms');
+    /* Hero slider: slides right-to-left forever, like a carousel that never stops */
+    var heroEl = $('.gv-hero'), track = $('.gv-hero__track'), slides = $$('.gv-hero__slide'), n = slides.length, cur = 0, timer, dots = $('.gv-hero__nav'), HERO_MS = 5000;
+    if (heroEl && track && n > 1) {
+        var clone = slides[0].cloneNode(true);
+        clone.classList.remove('is-on'); clone.setAttribute('aria-hidden', 'true');
+        $$('a,button', clone).forEach(function (a) { a.tabIndex = -1; });
+        track.appendChild(clone);
+        var all = $$('.gv-hero__slide', track);
+        var setOn = function (i) {
+            all.forEach(function (s, k) { s.classList.toggle('is-on', k === i); });
+            $$('button', dots).forEach(function (d, k) { d.classList.toggle('is-on', k === i % n); });
+        };
+        var move = function (i) { cur = i; track.style.transform = 'translateX(' + (-100 * i) + '%)'; setOn(i); };
+        var jump = function (i) { heroEl.classList.add('no-anim'); move(i); void heroEl.offsetWidth; heroEl.classList.remove('no-anim'); };
+        var go = function (i) {
+            if (cur >= n) jump(0);
+            if (i < 0) { jump(n); void track.offsetWidth; i = n - 1; }
+            move(i);
+        };
+        var next = function () { go(cur >= n ? 1 : cur + 1); };
+        var auto = function () { clearInterval(timer); timer = setInterval(next, HERO_MS); };
+        on(track, 'transitionend', function (e) { if (e.target === track && cur === n) jump(0); });
         slides.forEach(function (_, k) {
             var b = document.createElement('button');
             b.type = 'button'; b.setAttribute('aria-label', 'Slide ' + (k + 1));
-            on(b, 'click', function () { show(k); auto(); });
+            on(b, 'click', function () { go(k); auto(); });
             if (dots) dots.appendChild(b);
         });
-        on($('.js-hero-prev'), 'click', function () { show(cur - 1); auto(); });
-        on($('.js-hero-next'), 'click', function () { show(cur + 1); auto(); });
-        on(document, 'visibilitychange', function () { if (document.hidden) clearInterval(timer); else { show(cur + 1); auto(); } });
-        on(document, 'keydown', function (e) { if (e.target.closest && e.target.closest('input,textarea,select')) return; var r = heroEl.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; if (e.key === 'ArrowRight') { show(cur + 1); auto(); } if (e.key === 'ArrowLeft') { show(cur - 1); auto(); } });
+        on($('.js-hero-prev'), 'click', function () { go((cur >= n ? 0 : cur) - 1); auto(); });
+        on($('.js-hero-next'), 'click', function () { next(); auto(); });
+        on(document, 'visibilitychange', function () { if (document.hidden) clearInterval(timer); else { if (cur >= n) jump(0); auto(); } });
         var sx = null;
-        on(heroEl, 'touchstart', function (e) { sx = e.touches[0].clientX; });
+        on(heroEl, 'touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
         on(heroEl, 'touchend', function (e) {
             if (sx === null) return;
             var dx = e.changedTouches[0].clientX - sx; sx = null;
-            if (Math.abs(dx) > 50) { show(cur + (dx < 0 ? 1 : -1)); auto(); }
+            if (Math.abs(dx) > 50) { if (dx < 0) next(); else go((cur >= n ? 0 : cur) - 1); auto(); }
         });
-        show(0); auto();
+        setOn(0); auto();
     }
 
     /* Project finder: city tabs + filters + load more */

@@ -1,0 +1,303 @@
+(function () {
+    'use strict';
+    var $ = function (s, c) { return (c || document).querySelector(s); };
+    var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+    var on = function (el, ev, fn) { if (el) el.addEventListener(ev, fn); };
+    var body = document.body;
+
+    /* Header shrinks on scroll */
+    var header = $('.gv-header');
+    var onScroll = function () { if (header) header.classList.toggle('is-small', window.scrollY > 40); };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    /* Call-us dropdown */
+    var call = $('.gv-callus');
+    on($('.gv-callus__toggle'), 'click', function (e) {
+        e.stopPropagation();
+        var open = call.classList.toggle('is-open');
+        this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', function (e) { if (call && !call.contains(e.target)) call.classList.remove('is-open'); });
+
+    /* Drawer menu */
+    var drawer = $('#gv-drawer');
+    function drawerOpen(v) { if (!drawer) return; drawer.hidden = !v; body.classList.toggle('gv-noscroll', v); }
+    $$('.js-drawer-open').forEach(function (b) { on(b, 'click', function () { drawerOpen(true); }); });
+    $$('.js-drawer-close').forEach(function (b) { on(b, 'click', function () { drawerOpen(false); }); });
+    on(drawer, 'click', function (e) { if (e.target === drawer) drawerOpen(false); });
+    $$('#gv-drawer a').forEach(function (a) { on(a, 'click', function () { if (a.getAttribute('href').charAt(0) === '#') drawerOpen(false); }); });
+
+    /* Search overlay */
+    var search = $('#gv-search'), sInput = $('.js-search-input'), sRes = $('.js-search-results'), sIdx = -1;
+    var esc = function (t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; };
+    function searchOpen(v) {
+        if (!search) return;
+        search.hidden = !v; body.classList.toggle('gv-noscroll', v);
+        if (v) { sInput.value = ''; renderSearch(''); setTimeout(function () { sInput.focus(); }, 30); }
+    }
+    function renderSearch(q) {
+        var list = window.GV_PROJECTS || [];
+        q = q.trim().toLowerCase();
+        var words = q.split(/\s+/).filter(Boolean);
+        var hits = list.filter(function (p) {
+            var hay = (p.n + ' ' + p.a + ' ' + p.s).toLowerCase();
+            return words.every(function (w) { return hay.indexOf(w) > -1; });
+        }).slice(0, q ? 12 : 6);
+        sIdx = -1;
+        sRes.innerHTML = hits.length ? hits.map(function (p) {
+            return '<a href="' + esc(p.u) + '">' + (p.i ? '<img src="' + esc(p.i) + '" alt="">' : '<span class="ph"></span>') +
+                '<span><b>' + esc(p.n) + '</b><small>' + esc(p.a) + '</small></span><em>' + esc(p.s) + '</em></a>';
+        }).join('') : '<p class="gv-search__empty">No project found. Try an area like "Yelahanka" or call us.</p>';
+    }
+    $$('.js-search-open').forEach(function (b) { on(b, 'click', function () { searchOpen(true); }); });
+    // Voice search (Chrome / Edge / Android): speak a project or area name.
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition, voice = $('.js-voice');
+    if (SR && voice) {
+        voice.hidden = false;
+        on(voice, 'click', function () {
+            var r = new SR();
+            r.lang = 'en-IN'; r.interimResults = false; r.maxAlternatives = 1;
+            voice.classList.add('is-listening');
+            r.onresult = function (e) { var t = e.results[0][0].transcript; searchOpen(true); sInput.value = t; renderSearch(t); };
+            r.onend = r.onerror = function () { voice.classList.remove('is-listening'); };
+            r.start();
+        });
+    }
+    on($('.js-search-close'), 'click', function () { searchOpen(false); });
+    on(search, 'click', function (e) { if (e.target === search) searchOpen(false); });
+    on(sInput, 'input', function () { renderSearch(sInput.value); });
+    on(sInput, 'keydown', function (e) {
+        var items = $$('a', sRes);
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            sIdx = Math.max(0, Math.min(items.length - 1, sIdx + (e.key === 'ArrowDown' ? 1 : -1)));
+            items.forEach(function (a, i) { a.classList.toggle('is-on', i === sIdx); });
+        } else if (e.key === 'Enter' && items.length) {
+            location.href = items[Math.max(0, sIdx)].href;
+        }
+    });
+
+    /* Hero slider: slides right-to-left forever, like a carousel that never stops */
+    var heroEl = $('.gv-hero'), track = $('.gv-hero__track'), slides = $$('.gv-hero__slide'), n = slides.length, cur = 0, timer, dots = $('.gv-hero__nav'), HERO_MS = 5000;
+    if (heroEl && track && n > 1) {
+        var clone = slides[0].cloneNode(true);
+        clone.classList.remove('is-on'); clone.setAttribute('aria-hidden', 'true');
+        $$('a,button', clone).forEach(function (a) { a.tabIndex = -1; });
+        track.appendChild(clone);
+        var all = $$('.gv-hero__slide', track);
+        var setOn = function (i) {
+            all.forEach(function (s, k) { s.classList.toggle('is-on', k === i); });
+            $$('button', dots).forEach(function (d, k) { d.classList.toggle('is-on', k === i % n); });
+        };
+        var move = function (i) { cur = i; track.style.transform = 'translateX(' + (-100 * i) + '%)'; setOn(i); };
+        var jump = function (i) { heroEl.classList.add('no-anim'); move(i); void heroEl.offsetWidth; heroEl.classList.remove('no-anim'); };
+        var go = function (i) {
+            if (cur >= n) jump(0);
+            if (i < 0) { jump(n); void track.offsetWidth; i = n - 1; }
+            move(i);
+        };
+        var next = function () { go(cur >= n ? 1 : cur + 1); };
+        var auto = function () { clearInterval(timer); timer = setInterval(next, HERO_MS); };
+        on(track, 'transitionend', function (e) { if (e.target === track && cur === n) jump(0); });
+        slides.forEach(function (_, k) {
+            var b = document.createElement('button');
+            b.type = 'button'; b.setAttribute('aria-label', 'Slide ' + (k + 1));
+            on(b, 'click', function () { go(k); auto(); });
+            if (dots) dots.appendChild(b);
+        });
+        on($('.js-hero-prev'), 'click', function () { go((cur >= n ? 0 : cur) - 1); auto(); });
+        on($('.js-hero-next'), 'click', function () { next(); auto(); });
+        on(document, 'visibilitychange', function () { if (document.hidden) clearInterval(timer); else { if (cur >= n) jump(0); auto(); } });
+        var sx = null;
+        on(heroEl, 'touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+        on(heroEl, 'touchend', function (e) {
+            if (sx === null) return;
+            var dx = e.changedTouches[0].clientX - sx; sx = null;
+            if (Math.abs(dx) > 50) { if (dx < 0) next(); else go((cur >= n ? 0 : cur) - 1); auto(); }
+        });
+        setOn(0); auto();
+    }
+
+    /* Project finder: city tabs + filters + load more */
+    var finder = $('.gv-finder');
+    if (finder) {
+        var PAGE = 9, shown = PAGE;
+        var hp = new URLSearchParams(location.hash.replace(/^#/, ''));
+        var st = {
+            city: hp.get('city') || finder.dataset.city || '',
+            cat: hp.get('ptype') || finder.dataset.cat || '',
+            status: hp.get('status') || finder.dataset.status || '',
+            hand: hp.get('hand') || '', bhk: hp.get('bhk') || '', price: hp.get('price') || '', avail: hp.get('avail') === '1'
+        };
+        var cards = $$('.js-fgrid .gv-card', finder);
+        var match = function (c) {
+            if (st.city && c.dataset.city !== st.city) return false;
+            if (st.cat && c.dataset.cat !== st.cat) return false;
+            if (st.status && c.dataset.status !== st.status) return false;
+            if (st.hand && c.dataset.hand !== st.hand) return false;
+            if (st.bhk && c.dataset.bhk.split('|').indexOf(st.bhk) < 0) return false;
+            if (st.avail && c.dataset.avail !== '1') return false;
+            if (st.price) {
+                var r = st.price.split('-'), lo = +r[0], hi = +r[1], a = +c.dataset.pmin, b = +c.dataset.pmax || a;
+                if (!a || b < lo || a > hi) return false;
+            }
+            return true;
+        };
+        var apply = function (keepPage) {
+            if (!keepPage) shown = PAGE;
+            var n = 0;
+            cards.forEach(function (c) {
+                var ok = match(c);
+                if (ok) n++;
+                var showIt = ok && n <= shown;
+                if (c.hidden === showIt) { c.hidden = !showIt; if (showIt) { c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; } }
+            });
+            $$('.gv-citytabs button', finder).forEach(function (b) { b.classList.toggle('is-on', b.dataset.city === st.city); });
+            $$('.gv-filters select', finder).forEach(function (s) { s.value = st[s.dataset.f] || ''; });
+            var av = $('.js-favail', finder); if (av) av.checked = st.avail;
+            $('.js-fcount', finder).textContent = n;
+            $('.js-fwhere', finder).textContent = st.city ? 'in ' + st.city : '';
+            $('.gv-empty', finder).hidden = n > 0;
+            var more = $('.js-fmore', finder); if (more) more.parentNode.hidden = n <= shown;
+            var any = st.cat || st.status || st.hand || st.bhk || st.price || st.avail || st.city;
+            $$('.js-freset', finder).forEach(function (b) { if (b.closest('.gv-finder__bar')) b.hidden = !any; });
+            // Keep the choice in the link after "#" (the server blocks links with "?").
+            var q = new URLSearchParams();
+            if (st.city) q.set('city', st.city);
+            if (st.cat) q.set('ptype', st.cat);
+            if (st.status) q.set('status', st.status);
+            if (st.hand) q.set('hand', st.hand);
+            if (st.bhk) q.set('bhk', st.bhk);
+            if (st.price) q.set('price', st.price);
+            if (st.avail) q.set('avail', '1');
+            var h = q.toString();
+            if (h || /city=|ptype=|status=|hand=|bhk=|price=|avail=/.test(location.hash)) {
+                history.replaceState(null, '', location.pathname + (h ? '#' + h : ''));
+            }
+        };
+        $$('.gv-citytabs button', finder).forEach(function (b) { on(b, 'click', function () { st.city = b.dataset.city; apply(); }); });
+        $$('.gv-filters select', finder).forEach(function (s) { on(s, 'change', function () { st[s.dataset.f] = s.value; apply(); }); });
+        on($('.js-fsearch', finder), 'click', function () {
+            apply();
+            var g = $('.gv-finder__bar', finder); if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        on($('.js-favail', finder), 'change', function () { st.avail = this.checked; apply(); });
+        $$('.js-freset', finder).forEach(function (b) {
+            on(b, 'click', function () { st = { city: '', cat: '', status: '', hand: '', bhk: '', price: '', avail: false }; apply(); });
+        });
+        on($('.js-fmore', finder), 'click', function () { shown += PAGE; apply(true); });
+        apply();
+    }
+
+    /* Count-up numbers + reveal on scroll */
+    var countUp = function (el) {
+        var to = +el.dataset.count, plain = el.dataset.plain, start = plain ? to - 30 : 0, t0 = null;
+        var step = function (t) {
+            if (!t0) t0 = t;
+            var k = Math.min(1, (t - t0) / 1400), v = Math.round(start + (to - start) * (1 - Math.pow(1 - k, 3)));
+            el.textContent = v;
+            if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+    };
+    if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                e.target.classList.add('is-in');
+                $$('[data-count]', e.target).forEach(countUp);
+                io.unobserve(e.target);
+            });
+        }, { threshold: .15 });
+        $$('.gv-reveal').forEach(function (el) { io.observe(el); });
+    } else {
+        $$('.gv-reveal').forEach(function (el) { el.classList.add('is-in'); });
+    }
+
+    /* Project page: section tabs follow the scroll */
+    var tabs = $$('.gv-ptabs a[href^="#"]').filter(function (a) { return !a.classList.contains('js-enquire'); });
+    if (tabs.length && 'IntersectionObserver' in window) {
+        var spy = new IntersectionObserver(function (es) {
+            es.forEach(function (e) {
+                if (e.isIntersecting) tabs.forEach(function (a) { a.classList.toggle('is-on', a.getAttribute('href') === '#' + e.target.id); });
+            });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        tabs.forEach(function (a) { var s = $(a.getAttribute('href')); if (s) spy.observe(s); });
+    }
+
+    /* Gallery lightbox */
+    var lb = $('.gv-lightbox'), gItems = $$('.gv-gallery__item'), gi = 0;
+    function lbShow(i) { gi = (i + gItems.length) % gItems.length; $('img', lb).src = gItems[gi].dataset.full; }
+    function lbClose() { if (lb) { lb.hidden = true; body.classList.remove('gv-noscroll'); } }
+    if (lb) {
+        gItems.forEach(function (b, i) { on(b, 'click', function () { lbShow(i); lb.hidden = false; body.classList.add('gv-noscroll'); }); });
+        on($('.gv-lightbox__x', lb), 'click', lbClose);
+        on($('.gv-lightbox__prev', lb), 'click', function () { lbShow(gi - 1); });
+        on($('.gv-lightbox__next', lb), 'click', function () { lbShow(gi + 1); });
+        on(lb, 'click', function (e) { if (e.target === lb) lbClose(); });
+        document.addEventListener('keydown', function (e) {
+            if (lb.hidden) return;
+            if (e.key === 'ArrowLeft') lbShow(gi - 1);
+            if (e.key === 'ArrowRight') lbShow(gi + 1);
+        });
+    }
+
+    /* Enquiry popup */
+    var modal = $('#gv-modal');
+    function openModal(project) {
+        if (!modal) return;
+        var sel = $('select[name=gv_project]', modal);
+        if (sel && typeof project === 'string') { sel.value = project; if (sel.value !== project) sel.value = ''; }
+        modal.hidden = false; body.classList.add('gv-noscroll');
+        var f = $('input[name=gv_name]', modal); if (f) setTimeout(function () { f.focus(); }, 50);
+    }
+    function closeModal() { if (modal) { modal.hidden = true; body.classList.remove('gv-noscroll'); } }
+    $$('.js-enquire').forEach(function (a) {
+        on(a, 'click', function (e) {
+            e.preventDefault();
+            // On a project page the form sits beside the content on big screens: scroll to it.
+            var inline = $('#enquire');
+            if (inline && $('.gv-pside') && window.innerWidth > 1024) {
+                inline.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                var f = $('input[name=gv_name]', inline); if (f) setTimeout(function () { f.focus(); }, 500);
+                return;
+            }
+            openModal(a.getAttribute('data-project'));
+        });
+    });
+    if (modal) {
+        on(modal, 'click', function (e) { if (e.target === modal) closeModal(); });
+        on($('.gv-modal__x', modal), 'click', closeModal);
+    }
+    document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        closeModal(); lbClose(); searchOpen(false); drawerOpen(false);
+    });
+
+    /* After sending an enquiry the page comes back with #enquiry-sent / #enquiry-error */
+    var res = /^#enquiry-(sent|error)$/.exec(location.hash);
+    if (res) {
+        var box = $('#enquire') || (modal && $('.gv-form', modal));
+        if (!$('#enquire')) openModal();
+        if (box) {
+            var m = $(res[1] === 'sent' ? '.gv-form__ok' : '.gv-form__err', box);
+            if (m) m.hidden = false;
+            box.scrollIntoView({ block: 'center' });
+        }
+        history.replaceState(null, '', location.pathname);
+    }
+
+    /* Stop double submits */
+    $$('.gv-form').forEach(function (f) {
+        on(f, 'submit', function () { var b = $('button[type=submit]', f); if (b) { b.disabled = true; b.textContent = 'Sending...'; } });
+    });
+
+    /* "We're online" bubble: shows once a visit after a few seconds, closable */
+    var chat = $('.gv-chat');
+    if (chat) {
+        var seen = false;
+        try { seen = sessionStorage.getItem('gvChat') === '1'; } catch (e) {}
+        if (!seen) setTimeout(function () { chat.hidden = false; }, 6000);
+        on($('.gv-chat__x', chat), 'click', function () { chat.hidden = true; try { sessionStorage.setItem('gvChat', '1'); } catch (e) {} });
+    }
+})();
