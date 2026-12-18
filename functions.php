@@ -6,7 +6,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('GV_VER', '2.7.0');
+define('GV_VER', '2.8.0');
 define('GV_PHONE', '+918088330330');
 define('GV_PHONE_TXT', '+91 80883 30330');
 define('GV_WA', '918069156374');
@@ -383,6 +383,13 @@ function gv_finder($init = '', $title = 'Find a Home That Fits Your Life') {
     foreach ($cities as $c => $s) if ($s === $init) $initCity = $c;
     $initStatus = in_array($init, ['ongoing', 'completed', 'upcoming'], true) ? $init : '';
     $initCat = in_array($init, ['residential', 'commercial', 'land', 'estate'], true) ? $init : '';
+    // Listing pages open on completed projects first (when there are any); visitors switch with the chips.
+    if ($init && !$initStatus) {
+        foreach ($all as $p) {
+            if ($p['status'] !== 'completed') continue;
+            if (($initCat && $p['cat'] === $initCat) || ($initCity && $p['city'] === $initCity)) { $initStatus = 'completed'; break; }
+        }
+    }
  ?>
     <section class="gv-finder" id="projects" data-base="<?php echo esc_attr(gv_url()); ?>" data-city="<?php echo esc_attr($initCity); ?>" data-status="<?php echo esc_attr($initStatus); ?>" data-cat="<?php echo esc_attr($initCat); ?>">
         <div class="gv-wrap">
@@ -392,6 +399,11 @@ function gv_finder($init = '', $title = 'Find a Home That Fits Your Life') {
                 <input type="search" class="js-fq" placeholder="Search by project, area, city or BHK – e.g. Sahakar Nagar, Mysuru, 3 BHK" aria-label="Search projects" autocomplete="off">
                 <button type="submit" class="gv-btn gv-btn--gold js-fsearch">Search</button>
             </form>
+            <div class="gv-chips" role="tablist" aria-label="Project status">
+                <?php foreach (['completed' => 'Completed', 'ongoing' => 'Ongoing', 'upcoming' => 'Upcoming', '' => 'All'] as $k => $v) : ?>
+                    <button type="button" role="tab" data-status="<?php echo esc_attr($k); ?>"><?php echo esc_html($v); ?> <span class="js-chipn"></span></button>
+                <?php endforeach; ?>
+            </div>
             <div class="gv-finder__bar">
                 <p><strong class="js-fcount"><?php echo count($all); ?></strong> projects <span class="js-fwhere"></span></p>
                 <label class="gv-switch"><input type="checkbox" class="js-favail"> <span></span> Available only</label>
@@ -635,3 +647,63 @@ add_action('template_redirect', function () {
     $moved = isset(gv_data()['moved']) ? gv_data()['moved'] : [];
     if (isset($moved[$slug])) { wp_safe_redirect(gv_url($moved[$slug]), 301); exit; }
 }, 2);
+
+/* ---------- Showcase: big photo slides (like the coffee-estate banner) ---------- */
+function gv_showcase_items($slugs_or_filter, $max = 8) {
+    if (is_array($slugs_or_filter)) {
+        $out = [];
+        foreach ($slugs_or_filter as $s) { $p = gv_project($s); $img = $p ? gv_img($p, 0) : ''; if ($img) $out[] = [$p, $img]; }
+        return $out;
+    }
+    return gv_hero_filter_slides($slugs_or_filter, $max);
+}
+function gv_showcase($items, $eyebrow = '', $id = '') {
+    if (!$items) return;
+    $items = array_slice($items, 0, 8); ?>
+<section class="gv-show"<?php echo $id ? ' id="' . esc_attr($id) . '"' : ''; ?> aria-roledescription="carousel" aria-label="<?php echo esc_attr($eyebrow ?: 'Projects'); ?>">
+    <?php foreach ($items as $i => $s) : $p = $s[0]; $pr = gv_price_short($p); ?>
+    <div class="gv-show__slide<?php echo $i ? '' : ' is-on'; ?>" style="background-image:url('<?php echo esc_url($s[1]); ?>')"<?php echo $i ? ' aria-hidden="true"' : ''; ?>>
+        <div class="gv-wrap gv-show__in">
+            <p class="gv-eyebrow"><?php echo esc_html($eyebrow ? $eyebrow : gv_status_label($p['status'])); ?></p>
+            <h2><?php echo esc_html($p['name']); ?></h2>
+            <p class="gv-show__where"><?php echo gv_icon('pin'); ?> <?php echo esc_html(gv_where($p)); ?> · <?php echo esc_html(gv_status_label($p['status'])); ?></p>
+            <p><?php echo esc_html($p['tagline']); ?><?php echo $pr ? ' – ' . esc_html($pr) : ''; ?></p>
+            <div class="gv-hero__btns">
+                <a class="gv-btn gv-btn--gold gv-btn--lg" href="<?php echo esc_url(gv_url($p['slug'])); ?>">Explore <?php echo esc_html(preg_replace('/^Govianu\s+/', '', $p['name'])); ?></a>
+                <a class="gv-btn gv-btn--glass gv-btn--lg js-enquire" href="#enquire" data-project="<?php echo esc_attr($p['name']); ?>">Book a site visit</a>
+            </div>
+        </div>
+        <?php if (!empty($p['ai'])) : ?><span class="gv-hero__ai">Representative image</span><?php endif; ?>
+    </div>
+    <?php endforeach; ?>
+    <?php if (count($items) > 1) : ?>
+    <button type="button" class="gv-show__arrow gv-show__arrow--prev" aria-label="Previous"><?php echo gv_icon('left'); ?></button>
+    <button type="button" class="gv-show__arrow gv-show__arrow--next" aria-label="Next"><?php echo gv_icon('right'); ?></button>
+    <div class="gv-show__dots"><?php foreach ($items as $i => $s) : ?><button type="button" aria-label="<?php echo esc_attr($s[0]['name']); ?>"<?php echo $i ? '' : ' class="is-on"'; ?>></button><?php endforeach; ?></div>
+    <?php endif; ?>
+</section>
+<?php }
+
+function gv_about_block() {
+    $p = gv_project('grace-garden'); $img = $p ? gv_img($p, 0) : ''; ?>
+<section class="gv-about gv-about--home" id="about">
+    <div class="gv-wrap gv-about__in">
+        <div class="gv-about__img gv-reveal"><?php if ($img) : ?><img src="<?php echo esc_url($img); ?>" alt="<?php echo esc_attr($p['name']); ?>" loading="lazy"><?php endif; ?><span class="gv-about__badge"><b>Since</b>2010</span></div>
+        <div class="gv-about__text gv-reveal">
+            <p class="gv-eyebrow">About Govianu</p>
+            <h2>Boutique homes in the city's best addresses</h2>
+            <p>Govianu Group has delivered over 1 million sq ft of homes and commercial space across Bengaluru and Mysuru. Our buildings are small by design – few homes per floor and open space on three sides – so every family gets light, air and privacy.</p>
+            <p>Alongside homes we offer ready commercial floors, approved plots and land, and coffee estate investments in Chikmagalur.</p>
+            <ul class="gv-ticks">
+                <li><?php echo gv_icon('check'); ?> <?php echo count(gv_projects('completed')); ?> completed projects</li>
+                <li><?php echo gv_icon('check'); ?> OC and CC approved buildings</li>
+                <li><?php echo gv_icon('check'); ?> Documents shared before you book</li>
+            </ul>
+            <div class="gv-hero__btns">
+                <a class="gv-btn gv-btn--gold" href="<?php echo esc_url(home_url('/about-us/')); ?>">More about us</a>
+                <a class="gv-btn gv-btn--outline" href="<?php echo esc_url(gv_url('completed')); ?>">See completed projects</a>
+            </div>
+        </div>
+    </div>
+</section>
+<?php }

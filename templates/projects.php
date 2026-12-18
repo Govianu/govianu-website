@@ -10,6 +10,8 @@ $title = isset($names[$f]) ? $names[$f] : 'All projects';
 <h1 class="gv-sr"><?php echo esc_html($title); ?></h1>
 <?php gv_finder($f, ''); ?>
 
+<?php gv_showcase(gv_showcase_items($f, 8), '', 'featured'); ?>
+
 <section class="gv-sec gv-contact">
     <div class="gv-wrap gv-contact__in">
         <div class="gv-contact__info">

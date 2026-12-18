@@ -167,6 +167,14 @@
             $('.gv-empty', finder).hidden = n > 0;
             var more = $('.js-fmore', finder); if (more) more.parentNode.hidden = n <= shown;
             if (fq && fq.value !== st.q && document.activeElement !== fq) fq.value = st.q;
+            $$('.gv-chips button', finder).forEach(function (b) {
+                b.classList.toggle('is-on', b.dataset.status === st.status);
+                var keep = st.status, k = 0; st.status = b.dataset.status;
+                cards.forEach(function (c) { if (match(c)) k++; });
+                st.status = keep;
+                var sp = $('.js-chipn', b); if (sp) sp.textContent = k;
+                b.disabled = !k && b.dataset.status !== st.status;
+            });
             var any = st.hand || st.bhk || st.price || st.avail || st.q || st.cat !== (finder.dataset.cat || '') || st.status !== (finder.dataset.status || '') || st.city !== (finder.dataset.city || '');
             $$('.js-freset', finder).forEach(function (b) { if (b.closest('.gv-finder__bar')) b.hidden = !any; });
             // Keep the choice in the link after "#" (the server blocks links with "?").
@@ -186,6 +194,7 @@
         };
         $$('.gv-citytabs button', finder).forEach(function (b) { on(b, 'click', function () { st.city = b.dataset.city; apply(); }); });
         $$('.gv-filters select', finder).forEach(function (s) { on(s, 'change', function () { st[s.dataset.f] = s.value; apply(); }); });
+        $$('.gv-chips button', finder).forEach(function (b) { on(b, 'click', function () { st.status = b.dataset.status; apply(); }); });
         var qt;
         on(fq, 'input', function () { clearTimeout(qt); qt = setTimeout(function () { st.q = fq.value.trim(); apply(); }, 150); });
         on($('.gv-fsearch', finder), 'submit', function () {
@@ -199,6 +208,62 @@
         });
         on($('.js-fmore', finder), 'click', function () { shown += PAGE; apply(true); });
         apply();
+    }
+
+    /* Showcase slides: fade every 6 s, arrows, dots, swipe */
+    $$('.gv-show').forEach(function (sh) {
+        var sl = $$('.gv-show__slide', sh), dt = $$('.gv-show__dots button', sh), i = 0, t;
+        if (sl.length < 2) return;
+        var show = function (k) {
+            i = (k + sl.length) % sl.length;
+            sl.forEach(function (s, j) { s.classList.toggle('is-on', j === i); s.setAttribute('aria-hidden', j === i ? 'false' : 'true'); });
+            dt.forEach(function (d, j) { d.classList.toggle('is-on', j === i); });
+        };
+        var run = function () { clearInterval(t); t = setInterval(function () { if (!document.hidden) show(i + 1); }, 6000); };
+        on($('.gv-show__arrow--prev', sh), 'click', function () { show(i - 1); run(); });
+        on($('.gv-show__arrow--next', sh), 'click', function () { show(i + 1); run(); });
+        dt.forEach(function (d, j) { on(d, 'click', function () { show(j); run(); }); });
+        var x0 = null;
+        on(sh, 'touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+        on(sh, 'touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) { show(i + (dx < 0 ? 1 : -1)); run(); } });
+        run();
+    });
+
+    /* Computers can't place a normal phone call: show the number instead of
+       letting the browser hand tel: links to WhatsApp Desktop or another app. */
+    if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        var pop = null;
+        var popClose = function () { if (pop) pop.hidden = true; };
+        on(document, 'click', function (e) {
+            var a = e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
+            if (!a) return;
+            e.preventDefault();
+            var num = a.getAttribute('href').replace(/^tel:/, '');
+            if (!pop) {
+                pop = document.createElement('div');
+                pop.className = 'gv-callpop';
+                pop.innerHTML = '<div class="gv-callpop__box" role="dialog" aria-modal="true" aria-label="Call Govianu">' +
+                    '<button type="button" class="gv-callpop__x" aria-label="Close">&times;</button>' +
+                    '<p class="gv-eyebrow">Call us</p><a class="gv-callpop__num"></a>' +
+                    '<p class="gv-callpop__sub">Dial this number from your phone, or let us call you back.</p>' +
+                    '<div class="gv-callpop__btns"><button type="button" class="gv-btn gv-btn--dark js-copy">Copy number</button>' +
+                    '<button type="button" class="gv-btn gv-btn--gold js-cb">Get a call back</button></div></div>';
+                document.body.appendChild(pop);
+                on(pop, 'click', function (ev) { if (ev.target === pop || ev.target.classList.contains('gv-callpop__x')) popClose(); });
+                on($('.js-copy', pop), 'click', function () {
+                    var b = this, n = $('.gv-callpop__num', pop).textContent;
+                    (navigator.clipboard ? navigator.clipboard.writeText(n) : Promise.reject()).then(function () { b.textContent = 'Copied'; }, function () { b.textContent = n; });
+                    setTimeout(function () { b.textContent = 'Copy number'; }, 2500);
+                });
+                on($('.js-cb', pop), 'click', function () { popClose(); openModal(''); });
+                on(document, 'keydown', function (ev) { if (ev.key === 'Escape') popClose(); });
+            }
+            var txt = a.textContent.match(/\+?[0-9][0-9 ]{9,}/);
+            var el = $('.gv-callpop__num', pop);
+            el.textContent = txt ? txt[0].trim() : num;
+            el.href = 'tel:' + num;
+            pop.hidden = false;
+        });
     }
 
     /* Count-up numbers + reveal on scroll */

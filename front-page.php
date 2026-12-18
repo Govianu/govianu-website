@@ -17,6 +17,8 @@ $d = gv_data();
     </div>
 </section>
 
+<?php gv_about_block(); ?>
+
 <?php $sp = gv_project('earthis'); if ($sp && gv_img($sp, 0)) : ?>
 <section class="gv-spot">
     <div class="gv-wrap gv-spot__in">
@@ -57,19 +59,7 @@ $d = gv_data();
     </div>
 </section>
 
-<?php $sv = gv_project('svaasa'); if ($sv && gv_img($sv, 0)) : ?>
-<section class="gv-invest" style="background-image:url('<?php echo esc_url(gv_img($sv, 0)); ?>')">
-    <div class="gv-wrap gv-invest__in gv-reveal">
-        <p class="gv-eyebrow">For investors</p>
-        <h2>Own a coffee estate in Chikmagalur</h2>
-        <p>Harvest-ready coffee plantation with resort access in the Western Ghats – ₹50 Lakhs per acre.</p>
-        <div class="gv-hero__btns">
-            <a class="gv-btn gv-btn--gold gv-btn--lg" href="<?php echo esc_url(gv_url('svaasa')); ?>">Explore Svaasa</a>
-            <a class="gv-btn gv-btn--glass gv-btn--lg" href="<?php echo esc_url(home_url('/investment-partnership-opportunities/')); ?>">Investment partnership</a>
-        </div>
-    </div>
-</section>
-<?php endif; ?>
+<?php gv_showcase(gv_showcase_items(['svaasa', 'earthis', 'gd21', 'gurikar-luxuria', 'grace-garden', 'gokulam', 'ace-grand', 'sangam']), '', 'featured'); ?>
 
 <section class="gv-why">
     <div class="gv-wrap">
