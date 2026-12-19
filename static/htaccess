@@ -1,6 +1,6 @@
 # govianu.com – plain HTML site (no WordPress). Copied to public_html/.htaccess by static/build.js.
-Options -Indexes
-DirectoryIndex index.html
+# No "Options" or "DirectoryIndex" lines: the hub (hub.govianu.com) lives in public_html/hub and its Apache
+# settings refuse them, which made every hub request fail with 500. Folder listings are blocked below instead.
 ErrorDocument 404 /404.html
 
 # Nothing on this site runs code: refuse any script, old WordPress path or hidden file.
@@ -10,6 +10,9 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteRule (^|/)\.(?!well-known/) - [F]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteCond %{REQUEST_FILENAME}/index.html !-f
+    RewriteRule ^ - [F]
     RewriteRule ^(wp-admin|wp-content|wp-includes|wp-json|xmlrpc\.php|wp-login\.php) - [G]
     RewriteCond %{HTTPS} !=on
     RewriteCond %{HTTP:X-Forwarded-Proto} !https
@@ -19,12 +22,14 @@ ErrorDocument 404 /404.html
 </IfModule>
 
 <IfModule mod_headers.c>
+<If "%{HTTP_HOST} !~ /^hub\./">
     Header always set X-Content-Type-Options "nosniff"
     Header always set X-Frame-Options "SAMEORIGIN"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
     Header always set Permissions-Policy "camera=(), microphone=(self), geolocation=()"
     Header always set Strict-Transport-Security "max-age=31536000"
     Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://maps.google.com https://www.google.com; form-action 'self' https://hub.govianu.com https://govianu.com https://drive.google.com; base-uri 'self'; object-src 'none'"
+</If>
 </IfModule>
 
 <IfModule mod_expires.c>
