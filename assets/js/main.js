@@ -359,6 +359,11 @@
             var h = $('input[name=gv_brochure]', f);
             if (!h) { h = document.createElement('input'); h.type = 'hidden'; h.name = 'gv_brochure'; f.appendChild(h); }
             h.value = btn.dataset.slug;
+            if (btn.dataset.fileid) {
+                var hf = $('input[name=gv_brochure_file]', f);
+                if (!hf) { hf = document.createElement('input'); hf.type = 'hidden'; hf.name = 'gv_brochure_file'; f.appendChild(hf); }
+                hf.value = btn.dataset.fileid;
+            }
             var em = $('input[name=gv_email]', f); if (em) em.required = true;
             var ms = $('textarea[name=gv_msg]', f); if (ms && !ms.value) ms.value = 'Please send me the brochure.';
             var tt = $('.gv-form__title', f); if (tt) tt.textContent = 'Get the full brochure';
