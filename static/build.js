@@ -43,18 +43,10 @@ const catLabel = (c) => ({ residential: 'Residential', commercial: 'Commercial',
 const where = (p) => (String(p.area).toLowerCase().includes(String(p.city).toLowerCase()) ? p.area : `${p.area}, ${p.city}`);
 const wa = (t = '') => `https://wa.me/${C.WA}${t ? '?text=' + encodeURIComponent(t) : ''}`;
 const mapEmbed = (q) => `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=15&output=embed`;
-const num = (n, d) => { const s = Number(n).toFixed(d); return s.includes('.') ? s.replace(/0+$/, '').replace(/\.$/, '') : s; };
-const money = (l) => (l >= 100 ? `₹${num(l / 100, 2)} Cr` : `₹${num(l, 1)} L`);
-function priceShort(p) {
-  if (!p.price) return '';
-  if (p.pmin) {
-    let t = money(p.pmin);
-    if (p.pmax && p.pmax > p.pmin) t += ' – ' + money(p.pmax);
-    if (/acre/i.test(p.price)) t += ' / acre'; else if (/onwards/i.test(p.price)) t += ' onwards';
-    return t;
-  }
-  return p.price.replace(/\s*\+.*$/, '').replace(/\s*\((base price|sale)\)/i, '');
-}
+// prices are not shown on the site any more: every project says "Price on request" and the sales team shares the price
+const POR = 'Price on request';
+const NO_PRICE = /₹|\brs\.?\s*\d|lakh|crore|\d\s*cr\b|per sq|\/\s*sq\s*ft/i;
+function priceShort(p) { return p.price ? POR : ''; }
 const VENTURES = [
   { name: 'JV Properties', url: 'https://jvprop.com/', tag: 'Joint development', text: 'Own land in Bengaluru? Partner with us in a joint venture – we design, approve, build and sell, and you share in the value.' },
   { name: 'RentMySite.ai', url: 'https://rentmysite.ai/', tag: 'Earn from idle space', text: 'List a vacant site, terrace, godown or shed for free. We plan, build and run it as a multi-use site – you keep the title and earn every month.' },
@@ -102,7 +94,7 @@ function enquiryForm(back, slug = '', id = 'enquire', title = 'Enquire now') {
 function card(p) {
   const im = img(p, 0, true), u = url(p.slug), price = priceShort(p);
   const q = [p.name, p.area, p.address, p.city, p.config, (p.bhk || []).join(' '), p.type, catLabel(p.cat), statusLabel(p.status), p.handover].filter(Boolean).join(' ').toLowerCase();
-  return `<article class="gv-card" data-q="${esc(q)}" data-status="${esc(p.status)}" data-cat="${esc(p.cat)}" data-city="${esc(p.city)}" data-hand="${esc(p.handover)}" data-bhk="${esc((p.bhk || []).join('|'))}" data-pmin="${esc(p.pmin ?? '')}" data-pmax="${esc(p.pmax ?? '')}" data-avail="${p.available ? 1 : 0}">
+  return `<article class="gv-card" data-q="${esc(q)}" data-status="${esc(p.status)}" data-cat="${esc(p.cat)}" data-city="${esc(p.city)}" data-hand="${esc(p.handover)}" data-bhk="${esc((p.bhk || []).join('|'))}" data-avail="${p.available ? 1 : 0}">
         <a class="gv-card__img" href="${u}" tabindex="-1">
             ${im ? `<img src="${esc(im)}" alt="${esc(p.name)}" loading="lazy">` : `<span class="gv-card__ph"><img src="/assets/img/logo.png" alt="" loading="lazy"><b>${esc(p.area)}</b><i>${p.status === 'upcoming' ? 'Launching soon' : 'Photos coming soon'}</i></span>`}
             ${p.ai ? '<span class="gv-card__ai">Representative image</span>' : ''}
@@ -452,7 +444,7 @@ ${sp && img(sp, 0) ? `<section class="gv-spot">
                 <div><b>P + 11</b><span>Floors</span></div>
                 <div><b>40 ft</b><span>Open space all round</span></div>
             </div>
-            <p>${esc(priceShort(sp))} base price · OC and CC · Gym, jogging track, kids' play area and garden.</p>
+            <p>${POR} · OC and CC · Gym, jogging track, kids' play area and garden.</p>
             <div class="gv-hero__btns">
                 <a class="gv-btn gv-btn--gold" href="${url(sp.slug)}">View project</a>
                 <a class="gv-btn gv-btn--outline js-enquire" href="#enquire" data-project="${esc(sp.name)}">Enquire now</a>
@@ -523,7 +515,7 @@ for (const p of D.projects) {
   const tabs = { overview: 'Overview' }; if (n) tabs.gallery = 'Gallery'; if ((p.highlights || []).length) tabs.amenities = 'Amenities'; tabs.location = 'Location'; tabs.brochure = 'Brochure';
   const b = p.brochure || null, hasB = Boolean(b && b.id);
   const intro = b && b.intro ? b.intro : `The brochure has the plans, specifications and location details of ${p.name}.`;
-  const points = b && b.points && b.points.length ? b.points : [...(p.highlights || []), ...(p.facts || [])].slice(0, 5);
+  const points = (b && b.points && b.points.length ? b.points : [...(p.highlights || []), ...(p.facts || [])].slice(0, 5)).filter((t) => !NO_PRICE.test(t));
   const th = img(p, 0, true);
   const cur = ['commercial', 'land'].includes(p.cat) ? p.cat : p.cat === 'estate' ? 'investors' : 'residential';
   const body = `${n ? hero(projectSlides(p)) : `<section class="gv-phero gv-phero--plain">
@@ -545,7 +537,7 @@ for (const p of D.projects) {
         <div><span>Property type</span><strong>${esc(p.type)}</strong></div>
         ${p.config ? `<div><span>Configuration</span><strong>${esc(p.config)}</strong></div>` : ''}
         <div><span>Location</span><strong>${esc(where(p))}</strong></div>
-        ${p.price ? `<div><span>Price</span><strong>${esc(p.price)}</strong></div>` : ''}
+        ${p.price ? `<div><span>Price</span><strong>${POR}</strong></div>` : ''}
         ${p.handover ? `<div><span>Status</span><strong>${esc(p.handover)}</strong></div>` : ''}
     </div>
 </section>
@@ -604,7 +596,6 @@ for (const p of D.projects) {
                 </div>
             </div>
         </section>
-        ${p.price ? '<p class="gv-note">Prices as listed; availability and the final price are confirmed by our sales team.</p>' : ''}
     </div>
     <aside class="gv-pside">
         <div class="gv-pside__sticky">
@@ -628,7 +619,7 @@ ${similar.length ? `<section class="gv-sec gv-sec--alt">
         <div class="gv-grid">${similar.slice(0, 3).map(card).join('\n')}</div>
     </div>
 </section>` : ''}`;
-  add(url(p.slug), { title: `${p.name} – ${p.area} | Govianu`, desc: `${p.name}: ${p.tagline}. ${p.type} in ${where(p)}${price ? ' – ' + price : ''}. Photos, amenities, location and brochure.`, body, cur, cls: 'gv-is-project', slug: p.slug, image: img(p, 0) });
+  add(url(p.slug), { title: `${p.name} – ${p.area} | Govianu`, desc: `${p.name}: ${p.tagline}. ${p.type} in ${where(p)}. Photos, amenities, location and brochure.`, body, cur, cls: 'gv-is-project', slug: p.slug, image: img(p, 0) });
 }
 
 // about
