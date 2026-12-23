@@ -15,6 +15,8 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT = path.resolve(process.argv[2] || path.join(ROOT, 'site'));
 const SITE = 'https://govianu.com';
 const FORM_URL = process.env.GV_FORM_URL || 'https://hub.govianu.com/site/enquiry';
+// Careers: the 3 application forms are on the Govianu Hub (answers go straight to HR's Interviews list)
+const APPLY_URL = process.env.GV_APPLY_URL || 'https://hub.govianu.com/crm/careers/apply';
 
 // contact details, version and icons come from functions.php so the two versions of the site never drift apart
 const fn = fs.readFileSync(path.join(ROOT, 'functions.php'), 'utf8');
@@ -66,6 +68,7 @@ function menu(cur) {
     + `<li class="has-sub"><a href="/#ventures">Our Ventures</a><ul class="sub-menu">${VENTURES.map((v) => li(v.url, v.name, true)).join('')}</ul></li>`
     + `${top('investors', 'has-sub')}<a href="/investment-partnership-opportunities/"${aria('investors')}>Investors</a><ul class="sub-menu">${li('/investment-partnership-opportunities/', 'Investment partnership')}${li(url('svaasa'), 'Coffee estate, Chikmagalur')}${li('/jv-property/', 'Joint venture with land owners')}</ul></li>`
     + `${top('about', 'gv-nav__more')}<a href="/about-us/"${aria('about')}>About</a></li>`
+    + `${top('careers', 'gv-nav__more')}<a href="/careers/"${aria('careers')}>Careers</a></li>`
     + `${top('contact', 'gv-nav__more')}<a href="/contact-us/"${aria('contact')}>Contact</a></li></ul>`;
 }
 
@@ -378,6 +381,7 @@ ${body}
             <h4>Company</h4>
             <ul>
                 <li><a href="/about-us/">About us</a></li>
+                <li><a href="/careers/">Careers</a></li>
                 <li><a href="/investment-partnership-opportunities/">Investors</a></li>
                 <li><a href="/jv-property/">Joint venture</a></li>
                 <li><a href="/contact-us/">Contact us</a></li>
@@ -803,6 +807,65 @@ ${showcase(showcaseItems(['svaasa', 'jaganathapura-land', 'antharasanahalli-plot
     </div>
 </section>`;
   add('/jv-property/', { title: 'Joint Venture with Govianu | Landowner & Investor JV', desc: 'Partner with Govianu on your land: landowner, investor and hospitality joint ventures with transparent sharing and LOIs within 48 hours.', body, cur: 'investors', cls: 'page' });
+}
+
+// careers: the teams we hire for → the 3 application forms on the Hub
+{
+  const TEAMS = [
+    ['sales', 'Sales', 'Call and meet home buyers and investors, take them on site visits and close bookings.'],
+    ['architecture', 'Architecture', 'Plan and draw residential and commercial buildings, from concept to working drawings and approvals.'],
+    ['siteeng', 'Site Engineering', 'Run our construction sites – drawings, quantities, quality, labour and contractors.'],
+    ['hrop', 'HR & Operations', 'Find and look after our people, and keep the office and operations running smoothly.'],
+    ['legal', 'Legal', 'Title checks, agreements, RERA, registrations, approvals and court matters.'],
+    ['digital', 'Digital Marketing', 'Social media, ads, content and video that bring in real leads.'],
+    ['webdev', 'Web Development', 'Build and run our websites and the tools our team uses every day.'],
+    ['accounts', 'Accounts', 'Books, GST, TDS, payments and the numbers behind every project.'],
+  ];
+  const apply = (k) => `${APPLY_URL}?dept=${k}`;
+  const body = `${pagehead('Careers', 'Build your career with Govianu', 'Join the Bengaluru team that designs, builds and sells homes and commercial spaces – since 2010.')}
+<style>
+.gv-teams{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.gv-team{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.05);transition:transform .15s,box-shadow .15s}
+.gv-team:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,0,0,.1)}.gv-team h3{margin:0;font-size:20px}.gv-team p{margin:0;color:var(--muted);flex:1}.gv-team .gv-btn{align-self:flex-start}
+.gv-hsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}.gv-hstep{background:var(--navy);color:#fff;border-radius:16px;padding:24px 22px;position:relative}.gv-hstep:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:800;margin-bottom:14px}
+.gv-hstep h3{color:#fff;font-size:18px;margin:0 0 6px}.gv-hstep p{margin:0;opacity:.8;font-size:15px}
+@media(max-width:1000px){.gv-teams,.gv-hsteps{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.gv-teams,.gv-hsteps{grid-template-columns:1fr}}
+</style>
+<section class="gv-ipillars">
+    <div class="gv-wrap">
+        <div class="gv-sec__head gv-reveal"><p class="gv-eyebrow">Why work with us</p><h2>Real projects, real responsibility</h2></div>
+        <div class="gv-ipillars__grid">
+            ${pillars([['home', 'Work on real buildings', 'From buying the land to handing over the keys – you see every stage of a project across Bengaluru, Mysuru, Chikmagalur and Tumakuru.'],
+    ['check', 'Learn on the job', 'Training for the skills you want to grow, and senior people who take time to teach.'],
+    ['form', 'Grow with us', 'A growing group with new projects every year – good work is noticed and rewarded.']])}
+        </div>
+    </div>
+</section>
+<section class="gv-sec gv-sec--alt" id="teams">
+    <div class="gv-wrap">
+        <div class="gv-sec__head gv-reveal"><p class="gv-eyebrow">Teams we hire for</p><h2>Choose your team and apply</h2><p>Applying takes about 10 minutes on your phone.</p></div>
+        <div class="gv-teams">
+${TEAMS.map(([k, n, t]) => `            <div class="gv-team gv-reveal"><h3>${esc(n)}</h3><p>${esc(t)}</p><a class="gv-btn gv-btn--gold" href="${esc(apply(k))}">Apply now</a></div>`).join('\n')}
+        </div>
+    </div>
+</section>
+<section class="gv-sec">
+    <div class="gv-wrap">
+        <div class="gv-sec__head gv-reveal"><p class="gv-eyebrow">How it works</p><h2>From application to offer</h2></div>
+        <div class="gv-hsteps">
+            <div class="gv-hstep gv-reveal"><h3>Interview &amp; background form</h3><p>Tell us about yourself, your education, your work and what you know about our field.</p></div>
+            <div class="gv-hstep gv-reveal"><h3>Self-assessment</h3><p>Rate your own skills for the team you chose – it helps us plan your training.</p></div>
+            <div class="gv-hstep gv-reveal"><h3>Networking form</h3><p>Who you know in the industry and how you would use your network.</p></div>
+            <div class="gv-hstep gv-reveal"><h3>Interview</h3><p>Our HR team calls you to fix an interview with the team lead.</p></div>
+        </div>
+    </div>
+</section>
+<section class="gv-cta">
+    <div class="gv-wrap gv-cta__in">
+        <div><h2>Not sure which team fits you?</h2><p>Apply anyway – we will find the right place for you.</p></div>
+        <div class="gv-cta__btns"><a class="gv-btn gv-btn--dark" href="${esc(APPLY_URL)}?dept=other">Apply now</a></div>
+    </div>
+</section>`;
+  add('/careers/', { title: 'Careers at Govianu | Jobs in real estate, Bengaluru', desc: 'Join Govianu: jobs in sales, architecture, site engineering, HR, legal, digital marketing, web development and accounts in Bengaluru. Apply online in 10 minutes.', body, cur: 'careers', cls: 'page' });
 }
 
 // privacy
