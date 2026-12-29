@@ -15,6 +15,9 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT = path.resolve(process.argv[2] || path.join(ROOT, 'site'));
 const SITE = 'https://govianu.com';
 const FORM_URL = process.env.GV_FORM_URL || 'https://hub.govianu.com/site/enquiry';
+const CAPTCHA_URL = FORM_URL.replace(/\/enquiry$/, '/captcha');
+// the security check on every form: a small sum from the hub (signed, works once); the page's script fills it in
+const CAPTCHA = `<label class="gv-form__full gv-cap"><span>Security check: what is <b class="js-capq">…</b>? *</span><input type="text" name="cap_a" inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" required autocomplete="off" placeholder="Type the answer in numbers"></label><input type="hidden" name="cap_k" value="" class="js-capk">`;
 // Careers: the 3 application forms are on the Govianu Hub (answers go straight to HR's Interviews list)
 const APPLY_URL = process.env.GV_APPLY_URL || 'https://hub.govianu.com/crm/careers/apply';
 
@@ -89,6 +92,7 @@ function enquiryForm(back, slug = '', id = 'enquire', title = 'Enquire now') {
             </select>
         </label>
         <label class="gv-form__full"><span>Message</span><textarea name="gv_msg" rows="3" maxlength="1000" placeholder="2 BHK / 3 BHK, budget, site visit date..."></textarea></label>
+        ${CAPTCHA}
         <button type="submit" class="gv-btn gv-btn--gold">Send enquiry</button>
         <p class="gv-form__note">By submitting, you agree to be contacted by Govianu. <a href="/privacy-policy/">Privacy policy</a></p>
     </form>`;
@@ -409,7 +413,11 @@ ${body}
     </div>
 </div>
 <script>window.GV_PROJECTS=${SEARCH_LIST};
-document.querySelectorAll('.js-t').forEach(function(i){i.value=Math.floor(Date.now()/1000)});</script>
+document.querySelectorAll('.js-t').forEach(function(i){i.value=Math.floor(Date.now()/1000)});
+(function(){var forms=document.querySelectorAll('.gv-form');if(!forms.length)return;
+if(location.hash==='#enquiry-check'){document.querySelectorAll('.gv-form__err').forEach(function(e){e.textContent='The security check answer was not right. Please answer the new sum and send again.'});history.replaceState(null,'',location.pathname+'#enquiry-error')}
+var at=0;function load(){at=Date.now();fetch(${JSON.stringify(CAPTCHA_URL)},{cache:'no-store'}).then(function(r){return r.json()}).then(function(c){forms.forEach(function(f){var q=f.querySelector('.js-capq'),k=f.querySelector('.js-capk'),a=f.querySelector('[name=cap_a]');if(q)q.textContent=c.q;if(k)k.value=c.k;if(a)a.value=''})}).catch(function(){forms.forEach(function(f){var q=f.querySelector('.js-capq');if(q)q.textContent='(could not load – please reload the page)'})})}
+load();forms.forEach(function(f){f.addEventListener('focusin',function(){if(Date.now()-at>90*60000)load()})})})();</script>
 <script src="/assets/${VER}/main.js"></script>
 </body>
 </html>
@@ -801,6 +809,7 @@ ${showcase(showcaseItems(['svaasa', 'jaganathapura-land', 'antharasanahalli-plot
             <label><span>Email *</span><input type="email" name="gv_email" required maxlength="120" autocomplete="email"></label>
             <label><span>LOI requirement *</span><select name="x_loi" required><option value="">Choose</option><option>Need to prepare</option><option>Already available</option><option>Not required at this stage</option></select></label>
             <label class="gv-form__full"><span>Strategic briefing *</span><textarea name="gv_msg" rows="4" maxlength="1000" required placeholder="Anything we should know – approvals, current use, timelines…"></textarea></label>
+            ${CAPTCHA}
             <button type="submit" class="gv-btn gv-btn--gold">Submit proposal</button>
             <p class="gv-form__note">By submitting, you confirm the details are accurate and agree to be contacted about this proposal. <a href="/privacy-policy/">Privacy policy</a></p>
         </form>
