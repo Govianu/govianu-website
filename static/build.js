@@ -17,7 +17,7 @@ const SITE = 'https://govianu.com';
 const FORM_URL = process.env.GV_FORM_URL || 'https://hub.govianu.com/site/enquiry';
 const CAPTCHA_URL = FORM_URL.replace(/\/enquiry$/, '/captcha');
 // the security check on every form: a small sum from the hub (signed, works once); the page's script fills it in
-const CAPTCHA = `<label class="gv-form__full gv-cap"><span>Security check: what is <b class="js-capq">…</b>? *</span><input type="text" name="cap_a" inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" required autocomplete="off" placeholder="Type the answer in numbers"></label><input type="hidden" name="cap_k" value="" class="js-capk">`;
+const CAPTCHA = `<div class="gv-form__full js-rc" hidden></div><label class="gv-form__full gv-cap"><span>Security check: what is <b class="js-capq">…</b>? *</span><input type="text" name="cap_a" inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" required autocomplete="off" placeholder="Type the answer in numbers"></label><input type="hidden" name="cap_k" value="" class="js-capk">`;
 // Careers: the 3 application forms are on the Govianu Hub (answers go straight to HR's Interviews list)
 const APPLY_URL = process.env.GV_APPLY_URL || 'https://hub.govianu.com/crm/careers/apply';
 
@@ -415,9 +415,14 @@ ${body}
 <script>window.GV_PROJECTS=${SEARCH_LIST};
 document.querySelectorAll('.js-t').forEach(function(i){i.value=Math.floor(Date.now()/1000)});
 (function(){var forms=document.querySelectorAll('.gv-form');if(!forms.length)return;
-if(location.hash==='#enquiry-check'){document.querySelectorAll('.gv-form__err').forEach(function(e){e.textContent='The security check answer was not right. Please answer the new sum and send again.'});history.replaceState(null,'',location.pathname+'#enquiry-error')}
-var at=0;function load(){at=Date.now();fetch(${JSON.stringify(CAPTCHA_URL)},{cache:'no-store'}).then(function(r){return r.json()}).then(function(c){forms.forEach(function(f){var q=f.querySelector('.js-capq'),k=f.querySelector('.js-capk'),a=f.querySelector('[name=cap_a]');if(q)q.textContent=c.q;if(k)k.value=c.k;if(a)a.value=''})}).catch(function(){forms.forEach(function(f){var q=f.querySelector('.js-capq');if(q)q.textContent='(could not load – please reload the page)'})})}
-load();forms.forEach(function(f){f.addEventListener('focusin',function(){if(Date.now()-at>90*60000)load()})})})();</script>
+if(location.hash==='#enquiry-check'){document.querySelectorAll('.gv-form__err').forEach(function(e){e.textContent='Please complete the security check (I am not a robot) and send again.'});history.replaceState(null,'',location.pathname+'#enquiry-error')}
+var each=function(fn){Array.prototype.forEach.call(forms,fn)},at=0;
+function sum(c){each(function(f){var q=f.querySelector('.js-capq'),k=f.querySelector('.js-capk'),a=f.querySelector('[name=cap_a]');if(q)q.textContent=c.q;if(k)k.value=c.k;if(a)a.value=''})}
+function robot(key){each(function(f){var l=f.querySelector('.gv-cap'),a=f.querySelector('[name=cap_a]');if(l)l.remove();var box=f.querySelector('.js-rc');if(box)box.hidden=false;f.addEventListener('submit',function(e){if(!f.querySelector('[name=g-recaptcha-response]')||!f.querySelector('[name=g-recaptcha-response]').value){e.preventDefault();e.stopImmediatePropagation();var b=f.querySelector('button[type=submit]');if(b){b.disabled=false;b.textContent=b.dataset.t||b.textContent}alert('Please tick "I am not a robot" first.')}},true)});
+window.gvRc=function(){each(function(f){var box=f.querySelector('.js-rc');if(box&&!box.dataset.done){box.dataset.done=1;grecaptcha.render(box,{sitekey:key})}})};
+var s=document.createElement('script');s.src='https://www.google.com/recaptcha/api.js?onload=gvRc&render=explicit';s.async=true;document.head.appendChild(s)}
+function load(){at=Date.now();fetch(${JSON.stringify(CAPTCHA_URL)},{cache:'no-store'}).then(function(r){return r.json()}).then(function(c){if(c.recaptcha)robot(c.recaptcha);else sum(c)}).catch(function(){each(function(f){var q=f.querySelector('.js-capq');if(q)q.textContent='(could not load – please reload the page)'})})}
+load();each(function(f){f.addEventListener('focusin',function(){if(!f.querySelector('.js-rc:not([hidden])')&&Date.now()-at>90*60000)load()})})})();</script>
 <script src="/assets/${VER}/main.js"></script>
 </body>
 </html>
